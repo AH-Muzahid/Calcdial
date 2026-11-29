@@ -54,30 +54,45 @@ const POPULAR_CALCULATORS = [
   },
 ];
 
-const GUIDES = [
+const FEATURED_GUIDES = [
+  {
+    slug: "how-much-does-etsy-take-from-a-25-dollar-sale",
+    title: "How Much Does Etsy Take From a $25 Sale?",
+    readTime: "10 min read",
+    type: "etsy" as const,
+  },
+  {
+    slug: "how-much-does-shopify-take-per-sale",
+    title: "How Much Does Shopify Take Per Sale?",
+    readTime: "9 min read",
+    type: "shopify" as const,
+  },
+  {
+    slug: "tiktok-shop-fees-2026",
+    title: "TikTok Shop Fees for Sellers 2026",
+    readTime: "9 min read",
+    type: "tiktok" as const,
+  },
   {
     slug: "how-to-calculate-etsy-fees-2026",
     title: "Etsy Fees Explained (2026 Guide)",
     readTime: "8 min read",
     type: "etsy" as const,
   },
+];
+
+const MORE_GUIDES = [
   {
     slug: "etsy-vs-shopify-vs-tiktok-shop-comparison",
-    title: "Shopify vs. Etsy: Which Is Better for You?",
-    readTime: "10 min read",
-    type: "shopify" as const,
+    title: "Etsy vs. Shopify vs. TikTok Shop: Which Platform Leaves Higher Margins?",
   },
   {
     slug: "pod-pricing-strategy-offsite-ads",
-    title: "How to Calculate Profit Margin (With Examples)",
-    readTime: "6 min read",
-    type: "margin" as const,
+    title: "Print-on-Demand Pricing Strategy: Avoiding Offsite Ads Losses",
   },
   {
     slug: "pass-payment-processing-fees-to-clients",
     title: "Passing Processing Fees to Clients (Gross-Up Guide)",
-    readTime: "6 min read",
-    type: "tax" as const,
   },
 ];
 
@@ -237,7 +252,7 @@ export function ToolsDirectory() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {GUIDES.map((guide) => (
+          {FEATURED_GUIDES.map((guide) => (
             <GuideCard
               key={guide.slug}
               slug={guide.slug}
@@ -245,6 +260,24 @@ export function ToolsDirectory() {
               readTime={guide.readTime}
               type={guide.type}
             />
+          ))}
+        </div>
+
+        {/* Additional Pillar Guides Links */}
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mr-1">
+            More Guides:
+          </span>
+          {MORE_GUIDES.map((guide) => (
+            <Link
+              key={guide.slug}
+              href={`/guides/${guide.slug}`}
+              prefetch={false}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-[#2b5cfd] hover:text-[#2b5cfd] transition-colors"
+            >
+              <span>{guide.title}</span>
+              <ArrowRight className="size-3 text-zinc-400" />
+            </Link>
           ))}
         </div>
       </section>

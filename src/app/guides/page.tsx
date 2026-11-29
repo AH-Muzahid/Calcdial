@@ -7,7 +7,7 @@ import { EmailCapture } from "@/components/layout/EmailCapture";
 export const metadata: Metadata = {
   title: "Seller Guides & Platform Fee Strategies",
   description:
-    "In-depth seller fee masterclasses, margin defense strategies, and payment gross-up tutorials verified for 2026. Avoid hidden platform deductions on Etsy, Shopify, TikTok, and Stripe.",
+    "In-depth 2026 seller fee guides, margin defense playbooks, and invoice gross-up tutorials for Etsy, Shopify, TikTok Shop, and Stripe.",
   alternates: {
     canonical: "https://calcdial.com/guides/",
   },
@@ -18,6 +18,21 @@ export const metadata: Metadata = {
     url: "https://calcdial.com/guides/",
     siteName: "CalcDial",
     type: "website",
+    images: [
+      {
+        url: "/og/calcdial-og.png",
+        width: 1200,
+        height: 630,
+        alt: "CalcDial Seller Guides & Fee Strategies",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Seller Guides & Platform Fee Strategies",
+    description:
+      "Verified 2026 fee breakdowns and margin guides for Etsy, Shopify, TikTok Shop, and Stripe.",
+    images: ["/og/calcdial-og.png"],
   },
 };
 
@@ -32,7 +47,7 @@ export default function GuidesPage() {
     publisher: {
       "@type": "Organization",
       name: "CalcDial",
-      url: "https://calcdial.com",
+      url: "https://calcdial.com/",
     },
   };
 
@@ -44,7 +59,7 @@ export default function GuidesPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://calcdial.com",
+        item: "https://calcdial.com/",
       },
       {
         "@type": "ListItem",

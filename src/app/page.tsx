@@ -1,8 +1,43 @@
+import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { EmailCapture } from "@/components/layout/EmailCapture";
 import { ToolsDirectory } from "@/components/home/ToolsDirectory";
 import { FeeTrapCard } from "@/components/home/FeeTrapCard";
 import { ToolIcon } from "@/components/common/ToolIcons";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "CalcDial — High-Accuracy Seller Fee & Profit Calculators",
+  },
+  description:
+    "Calculate Etsy, Shopify, TikTok Shop, POD, and Stripe fees instantly. Free client-side profit margin calculators updated for 2026 rates.",
+  alternates: {
+    canonical: "https://calcdial.com/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://calcdial.com/",
+    siteName: "CalcDial",
+    title: "CalcDial — High-Accuracy Seller Fee & Profit Calculators",
+    description:
+      "Calculate Etsy, Shopify, TikTok Shop, POD, and Stripe fees instantly. Free client-side profit margin calculators updated for 2026 rates.",
+    images: [
+      {
+        url: "/og/calcdial-og.png",
+        width: 1200,
+        height: 630,
+        alt: "CalcDial — Seller Fee & Profit Calculators",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CalcDial — Seller Fee & Profit Calculators",
+    description: "Calculate Etsy, Shopify, and TikTok Shop fees with 100% precision.",
+    images: ["/og/calcdial-og.png"],
+  },
+};
 
 const FEE_TRAPS = [
   {
@@ -42,20 +77,15 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "CalcDial",
-    url: "https://calcdial.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://calcdial.com/#tools",
-      "query-input": "required name=search_term_string",
-    },
+    url: "https://calcdial.com/",
   };
 
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "CalcDial",
-    url: "https://calcdial.com",
-    logo: "https://calcdial.com/favicon.ico",
+    url: "https://calcdial.com/",
+    logo: "https://calcdial.com/icon-512.png",
     description: "High-accuracy, client-side seller profit and platform fee calculators.",
   };
 

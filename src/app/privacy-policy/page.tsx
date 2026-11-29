@@ -5,6 +5,25 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "CalcDial Privacy Policy: Details on cookie usage, Google Analytics 4, advertising partners, and our 100% client-side data privacy architecture.",
+  alternates: {
+    canonical: "https://calcdial.com/privacy-policy/",
+  },
+  openGraph: {
+    title: "Privacy Policy",
+    description:
+      "CalcDial Privacy Policy: Details on cookie usage, analytics, advertising partners, and client-side privacy architecture.",
+    url: "https://calcdial.com/privacy-policy/",
+    siteName: "CalcDial",
+    type: "website",
+    images: [{ url: "/og/calcdial-og.png", width: 1200, height: 630, alt: "CalcDial Privacy Policy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy",
+    description:
+      "CalcDial Privacy Policy and client-side data privacy architecture.",
+    images: ["/og/calcdial-og.png"],
+  },
 };
 
 export default function PrivacyPolicyPage() {

@@ -5,6 +5,25 @@ export const metadata: Metadata = {
   title: "Terms of Service & Calculator Disclaimer",
   description:
     "Terms of service, calculator accuracy disclaimer, intellectual property notices, and limitations of liability for CalcDial users.",
+  alternates: {
+    canonical: "https://calcdial.com/terms/",
+  },
+  openGraph: {
+    title: "Terms of Service & Calculator Disclaimer",
+    description:
+      "Terms of service, calculator accuracy disclaimer, intellectual property notices, and limitations of liability for CalcDial users.",
+    url: "https://calcdial.com/terms/",
+    siteName: "CalcDial",
+    type: "website",
+    images: [{ url: "/og/calcdial-og.png", width: 1200, height: 630, alt: "CalcDial Terms of Service" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service & Calculator Disclaimer",
+    description:
+      "Terms of service and calculator accuracy disclaimer for CalcDial users.",
+    images: ["/og/calcdial-og.png"],
+  },
 };
 
 export default function TermsPage() {

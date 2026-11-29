@@ -6,6 +6,25 @@ export const metadata: Metadata = {
   title: "Contact Support & Inquiries",
   description:
     "Get in touch with the CalcDial team for calculator feedback, fee schedule corrections, partnerships, or tool suggestions.",
+  alternates: {
+    canonical: "https://calcdial.com/contact/",
+  },
+  openGraph: {
+    title: "Contact Support & Inquiries",
+    description:
+      "Get in touch with the CalcDial team for calculator feedback, fee schedule corrections, partnerships, or tool suggestions.",
+    url: "https://calcdial.com/contact/",
+    siteName: "CalcDial",
+    type: "website",
+    images: [{ url: "/og/calcdial-og.png", width: 1200, height: 630, alt: "Contact CalcDial" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Support & Inquiries",
+    description:
+      "Get in touch with the CalcDial team for calculator feedback and fee schedule updates.",
+    images: ["/og/calcdial-og.png"],
+  },
 };
 
 export default function ContactPage() {

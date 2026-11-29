@@ -86,7 +86,7 @@ export const GUIDES: GuideMeta[] = [
     description: "Master the complete Etsy fee schedule: listing fees, 6.5% transaction fees, country-specific payment processing, regulatory fees, and mandatory Offsite Ads tiers.",
     relatedTools: ["etsy-fee-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
     publishedAt: "2026-11-01T00:00:00Z",
-    updatedAt: "2026-11-01T00:00:00Z",
+    updatedAt: "2026-11-23T00:00:00Z",
     estimatedReadMinutes: 8,
   },
   {

@@ -6,14 +6,16 @@ import { cn } from "@/lib/utils";
 export interface GuideCardProps {
   slug: string;
   title: string;
+  description?: string;
   readTime: string;
-  type: "etsy" | "shopify" | "margin" | "tax";
+  type: "etsy" | "shopify" | "tiktok" | "margin" | "tax";
   className?: string;
 }
 
 export function GuideCard({
   slug,
   title,
+  description,
   readTime,
   type,
   className = "",
@@ -65,6 +67,24 @@ export function GuideCard({
             </div>
           )}
 
+          {type === "tiktok" && (
+            <div className="w-full h-full bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#1e1b2e] relative flex items-center justify-center">
+              <div className="flex flex-col items-center">
+                <div className="w-34 h-22 bg-zinc-950 rounded-t-lg p-1.5 shadow-md flex items-center justify-center border border-zinc-700/80">
+                  <div className="w-full h-full bg-[#090d16] rounded-xs flex flex-col items-center justify-center gap-1 shadow-inner border border-white/10">
+                    <span className="text-white font-sans font-semibold text-base tracking-tight">
+                      TikTok Shop
+                    </span>
+                    <span className="text-[10px] font-mono font-semibold text-[#25F4EE]">
+                      6% + 1.8%
+                    </span>
+                  </div>
+                </div>
+                <div className="w-42 h-2 bg-gradient-to-r from-[#25F4EE] via-zinc-300 to-[#FE2C55] rounded-b-md shadow-xs" />
+              </div>
+            </div>
+          )}
+
           {type === "margin" && (
             <div className="w-full h-full bg-gradient-to-br from-[#f8f5ee] via-[#efe9dd] to-[#ded4c1] relative flex items-center justify-center">
               <div className="w-24 h-30 bg-zinc-900 rounded-xl p-2 shadow-md border border-zinc-800 flex flex-col justify-between">
@@ -110,9 +130,16 @@ export function GuideCard({
 
       {/* Guide Card Footer Info */}
       <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between bg-white">
-        <h3 className="font-semibold text-base text-zinc-950 group-hover:text-[#2b5cfd] transition-colors duration-200 leading-snug line-clamp-2">
-          {title}
-        </h3>
+        <div>
+          <h3 className="font-semibold text-base text-zinc-950 group-hover:text-[#2b5cfd] transition-colors duration-200 leading-snug line-clamp-2">
+            {title}
+          </h3>
+          {description && (
+            <p className="mt-2 text-xs text-zinc-600 leading-relaxed line-clamp-2 font-normal">
+              {description}
+            </p>
+          )}
+        </div>
         <div className="mt-4 flex items-center justify-between text-xs text-zinc-500 font-normal">
           <div className="flex items-center gap-2 text-zinc-500">
             <Clock className="size-4 text-zinc-400" />

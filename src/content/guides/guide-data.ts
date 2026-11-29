@@ -4,6 +4,11 @@ export interface GuideSection {
   content: string[];
 }
 
+export interface GuideSource {
+  label: string;
+  url: string;
+}
+
 export interface GuideDetail {
   slug: string;
   title: string;
@@ -16,6 +21,7 @@ export interface GuideDetail {
   primaryToolSlug: string;
   sections: GuideSection[];
   faqs: { question: string; answer: string }[];
+  sources?: GuideSource[];
 }
 
 export const DETAILED_GUIDES: Record<string, GuideDetail> = {
@@ -106,6 +112,24 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
         answer: "Use our interactive Etsy Fee Calculator above to enter your selling price, shipping fee, country, and Offsite Ads status to see an instant itemized breakdown.",
       },
     ],
+    sources: [
+      {
+        label: "Etsy Help: Fees and Taxes for Selling on Etsy",
+        url: "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+      },
+      {
+        label: "Etsy Help: Payment Processing Fees",
+        url: "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+      },
+      {
+        label: "Etsy Help: Regulatory Operating Fee Schedule",
+        url: "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee",
+      },
+      {
+        label: "Etsy Help: How Offsite Ads Work",
+        url: "https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work",
+      },
+    ],
   },
 
   "etsy-vs-shopify-vs-tiktok-shop-comparison": {
@@ -156,6 +180,20 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
         answer: "Yes, the official TikTok Shop app for Shopify allows you to synchronize your product catalog, inventory, and order fulfillment directly while paying TikTok's standard category referral fee.",
       },
     ],
+    sources: [
+      {
+        label: "Etsy Help: Fees and Taxes for Selling on Etsy",
+        url: "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+      },
+      {
+        label: "Shopify Pricing & Card Processing Rates",
+        url: "https://www.shopify.com/pricing",
+      },
+      {
+        label: "TikTok Shop Academy (US Seller University)",
+        url: "https://seller-us.tiktok.com/university/",
+      },
+    ],
   },
 
   "pod-pricing-strategy-offsite-ads": {
@@ -190,6 +228,20 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
       {
         question: "What is the best print-on-demand product for high margins?",
         answer: "Heavyweight hoodies, canvas wall art, and embroidered tote bags consistently command higher perceived value and 45%+ net margins compared to standard basic t-shirts.",
+      },
+    ],
+    sources: [
+      {
+        label: "Etsy Help: How Offsite Ads Work",
+        url: "https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work",
+      },
+      {
+        label: "Printify Catalog & Fulfillment Pricing",
+        url: "https://printify.com/app/products",
+      },
+      {
+        label: "Shopify Pricing & Transaction Fees",
+        url: "https://www.shopify.com/pricing",
       },
     ],
   },
@@ -230,6 +282,16 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
         answer: "In most US states and international jurisdictions, merchant surcharging is legal provided you disclose the fee clearly prior to payment and do not surcharge more than your actual processing cost.",
       },
     ],
+    sources: [
+      {
+        label: "Stripe Pricing & Merchant Card Rates",
+        url: "https://stripe.com/pricing",
+      },
+      {
+        label: "PayPal US Commercial Merchant Fees",
+        url: "https://www.paypal.com/us/webapps/mpp/merchant-fees",
+      },
+    ],
   },
 
   "how-much-does-etsy-take-from-a-25-dollar-sale": {
@@ -240,7 +302,7 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
     publishedAt: "2026-11-28T00:00:00Z",
     updatedAt: "2026-11-28T00:00:00Z",
     readTime: "10 min read",
-    metaDescription: "Etsy takes $2.83 from a $25 sale in the US: $0.20 listing, $1.63 transaction, and $1.00 processing. See the full breakdown, shipping fees, Offsite Ads, and non-US rates.",
+    metaDescription: "Etsy takes $2.83 from a $25 US sale: $0.20 listing, $1.63 transaction, and $1.00 processing. Full breakdown with shipping, Offsite Ads & UK/EU.",
     primaryToolSlug: "etsy-fee-calculator",
     sections: [
       {
@@ -354,6 +416,24 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
         answer: "Use the Etsy Fee Calculator on this site. Enter your item price, shipping, product cost, and country, and it applies the current rates, including the June 2026 regulatory schedule.",
       },
     ],
+    sources: [
+      {
+        label: "Etsy Help: Fees and Taxes for Selling on Etsy",
+        url: "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+      },
+      {
+        label: "Etsy Help: What is a Regulatory Operating Fee?",
+        url: "https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee",
+      },
+      {
+        label: "Etsy Help: Payment Processing Fees for Selling on Etsy",
+        url: "https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy",
+      },
+      {
+        label: "Etsy Help: How Etsy's Offsite Ads Work",
+        url: "https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work",
+      },
+    ],
   },
 
   "how-much-does-shopify-take-per-sale": {
@@ -364,7 +444,7 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
     publishedAt: "2026-11-28T00:00:00Z",
     updatedAt: "2026-11-28T00:00:00Z",
     readTime: "9 min read",
-    metaDescription: "Shopify takes $1.75 from a $50 order and $3.20 from a $100 order on the Basic plan with Shopify Payments (2.9% + $0.30). See the full breakdown, external gateway costs, and payment comparisons.",
+    metaDescription: "Shopify takes $1.75 from a $50 order and $3.20 from a $100 order on Basic (2.9% + $0.30). Full fee breakdown, 2% gateway trap & plan math.",
     primaryToolSlug: "shopify-profit-calculator",
     sections: [
       {
@@ -476,6 +556,24 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
         answer: "Use the Shopify Profit Calculator on this site. Enter your order value, product cost, plan, and gateway, and it applies the current rates, including the third-party surcharge if you use an external gateway.",
       },
     ],
+    sources: [
+      {
+        label: "Shopify Pricing & Card Processing Rates",
+        url: "https://www.shopify.com/pricing",
+      },
+      {
+        label: "Shopify Help: Shopify Payments",
+        url: "https://help.shopify.com/en/manual/payments/shopify-payments",
+      },
+      {
+        label: "Stripe Pricing (US Standard Card Rate)",
+        url: "https://stripe.com/pricing",
+      },
+      {
+        label: "PayPal US Commercial Merchant Fees",
+        url: "https://www.paypal.com/us/webapps/mpp/merchant-fees",
+      },
+    ],
   },
 
   "tiktok-shop-fees-2026": {
@@ -486,7 +584,7 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
     publishedAt: "2026-11-28T00:00:00Z",
     updatedAt: "2026-11-28T00:00:00Z",
     readTime: "9 min read",
-    metaDescription: "TikTok Shop charges a 6% referral fee plus 1.8% + $0.30 processing. On a $30 sale that is $2.64, or $5.64 with a 10% creator affiliate. Full breakdown with examples.",
+    metaDescription: "TikTok Shop charges a 6% referral fee plus 1.8% + $0.30 processing: $2.64 on $30, or $5.64 with 10% creator affiliate. Full 2026 fee breakdown.",
     primaryToolSlug: "tiktok-shop-fee-calculator",
     sections: [
       {
@@ -586,6 +684,20 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
       {
         question: "How do I calculate my exact TikTok Shop fees?",
         answer: "Use the TikTok Shop Fee Calculator on this site. Enter your sale price, category, product cost, and affiliate rate, and it applies the current rates.",
+      },
+    ],
+    sources: [
+      {
+        label: "TikTok Shop Seller Center (US)",
+        url: "https://seller-us.tiktok.com/",
+      },
+      {
+        label: "TikTok Shop Academy: Referral & Commission Policy",
+        url: "https://seller-us.tiktok.com/university/",
+      },
+      {
+        label: "Shopify Pricing & Processing Rates",
+        url: "https://www.shopify.com/pricing",
       },
     ],
   },

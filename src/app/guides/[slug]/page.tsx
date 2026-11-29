@@ -21,6 +21,16 @@ export async function generateStaticParams() {
   }));
 }
 
+const GUIDE_OG_IMAGES: Record<string, string> = {
+  "how-to-calculate-etsy-fees-2026": "/og/etsy-guide-og.png",
+  "how-much-does-etsy-take-from-a-25-dollar-sale": "/og/etsy-guide-og.png",
+  "how-much-does-shopify-take-per-sale": "/og/shopify-guide-og.png",
+  "tiktok-shop-fees-2026": "/og/tiktok-guide-og.png",
+  "etsy-vs-shopify-vs-tiktok-shop-comparison": "/og/comparison-guide-og.png",
+  "pod-pricing-strategy-offsite-ads": "/og/pod-guide-og.png",
+  "pass-payment-processing-fees-to-clients": "/og/payments-guide-og.png",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -30,7 +40,8 @@ export async function generateMetadata({
   const guide = DETAILED_GUIDES[slug];
   if (!guide) return { title: "Guide Not Found" };
 
-  const canonicalUrl = `https://calcdial.com/guides/${slug}`;
+  const canonicalUrl = `https://calcdial.com/guides/${slug}/`;
+  const ogImage = GUIDE_OG_IMAGES[slug] || "/og/calcdial-og.png";
 
   return {
     title: guide.title,
@@ -44,11 +55,20 @@ export async function generateMetadata({
       publishedTime: guide.publishedAt,
       modifiedTime: guide.updatedAt,
       authors: [guide.author],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: guide.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: guide.title,
       description: guide.metaDescription,
+      images: [ogImage],
     },
   };
 }
@@ -62,12 +82,16 @@ export default async function GuidePage({
   const guide = DETAILED_GUIDES[slug];
   if (!guide) notFound();
 
+  const canonicalUrl = `https://calcdial.com/guides/${slug}/`;
+  const ogImage = GUIDE_OG_IMAGES[slug] || "/og/calcdial-og.png";
+
   // Article JSON-LD Schema
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
     description: guide.metaDescription,
+    image: `https://calcdial.com${ogImage}`,
     author: {
       "@type": "Organization",
       name: guide.author,
@@ -77,14 +101,14 @@ export default async function GuidePage({
       name: "CalcDial",
       logo: {
         "@type": "ImageObject",
-        url: "https://calcdial.com/favicon.ico",
+        url: "https://calcdial.com/icon-512.png",
       },
     },
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt,
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://calcdial.com/guides/${slug}`,
+      "@id": canonicalUrl,
     },
   };
 
@@ -211,6 +235,32 @@ export default async function GuidePage({
       <div id="frequently-asked-questions" className="scroll-mt-20">
         <FAQAccordion faqs={guide.faqs} />
       </div>
+
+      {/* Official Sources & References */}
+      {guide.sources && guide.sources.length > 0 && (
+        <section id="official-sources" className="my-8 rounded-2xl border border-zinc-200/90 bg-white p-5 sm:p-6 shadow-xs">
+          <h2 className="text-base font-bold text-zinc-950">
+            Official Sources &amp; Fee Schedules
+          </h2>
+          <p className="mt-1 text-xs text-zinc-500">
+            Rates verified directly against official platform documentation:
+          </p>
+          <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
+            {guide.sources.map((src) => (
+              <li key={src.url}>
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#2b5cfd] hover:underline font-medium"
+                >
+                  {src.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Contextual Link to Full Calculator */}
       <div className="my-8 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-6 sm:p-7 text-center print:hidden">

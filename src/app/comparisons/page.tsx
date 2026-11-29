@@ -7,7 +7,7 @@ import { EmailCapture } from "@/components/layout/EmailCapture";
 export const metadata: Metadata = {
   title: "Multi-Platform & Gateway Fee Comparisons",
   description:
-    "Compare seller fees side-by-side across Etsy, Shopify, and TikTok Shop, or evaluate payment processor take rates between Stripe and PayPal with invoice gross-up calculations.",
+    "Compare seller fees side-by-side across Etsy, Shopify, and TikTok Shop, or evaluate Stripe vs. PayPal take rates with gross-up math.",
   alternates: {
     canonical: "https://calcdial.com/comparisons/",
   },
@@ -18,6 +18,21 @@ export const metadata: Metadata = {
     url: "https://calcdial.com/comparisons/",
     siteName: "CalcDial",
     type: "website",
+    images: [
+      {
+        url: "/og/comparison-guide-og.png",
+        width: 1200,
+        height: 630,
+        alt: "Multi-Platform & Gateway Fee Comparisons",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Multi-Platform & Gateway Fee Comparisons",
+    description:
+      "Compare seller fees side-by-side across Etsy, Shopify, TikTok Shop, Stripe, and PayPal.",
+    images: ["/og/comparison-guide-og.png"],
   },
 };
 
@@ -32,7 +47,7 @@ export default function ComparisonsPage() {
     publisher: {
       "@type": "Organization",
       name: "CalcDial",
-      url: "https://calcdial.com",
+      url: "https://calcdial.com/",
     },
   };
 
@@ -44,7 +59,7 @@ export default function ComparisonsPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://calcdial.com",
+        item: "https://calcdial.com/",
       },
       {
         "@type": "ListItem",

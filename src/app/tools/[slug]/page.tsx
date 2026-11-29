@@ -32,6 +32,15 @@ export async function generateStaticParams() {
   ]);
 }
 
+const TOOL_OG_IMAGES: Record<string, string> = {
+  "etsy-fee-calculator": "/og/etsy-guide-og.png",
+  "shopify-profit-calculator": "/og/shopify-guide-og.png",
+  "tiktok-shop-fee-calculator": "/og/tiktok-guide-og.png",
+  "pod-profit-calculator": "/og/pod-guide-og.png",
+  "stripe-vs-paypal-fee-calculator": "/og/payments-guide-og.png",
+  "etsy-vs-shopify-vs-tiktok-shop-calculator": "/og/comparison-guide-og.png",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -48,7 +57,8 @@ export async function generateMetadata({
     pageTitle = `${tool.title} (${matchedPreset.toUpperCase()} Preset)`;
   }
 
-  const canonicalUrl = `https://calcdial.com/tools/${slug}`;
+  const canonicalUrl = `https://calcdial.com/tools/${slug}/`;
+  const ogImage = TOOL_OG_IMAGES[tool.slug] || "/og/calcdial-og.png";
 
   return {
     title: pageTitle,
@@ -60,11 +70,20 @@ export async function generateMetadata({
       description: tool.shortDescription,
       url: canonicalUrl,
       siteName: "CalcDial",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description: tool.shortDescription,
+      images: [ogImage],
     },
   };
 }

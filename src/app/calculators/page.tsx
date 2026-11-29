@@ -18,6 +18,21 @@ export const metadata: Metadata = {
     url: "https://calcdial.com/calculators/",
     siteName: "CalcDial",
     type: "website",
+    images: [
+      {
+        url: "/og/calcdial-og.png",
+        width: 1200,
+        height: 630,
+        alt: "CalcDial Seller Profit & Fee Calculators",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All Seller Profit & Fee Calculators",
+    description:
+      "High-accuracy, client-side seller fee and profit calculators for e-commerce, handmade, POD, and payment processing.",
+    images: ["/og/calcdial-og.png"],
   },
 };
 
@@ -32,7 +47,7 @@ export default function CalculatorsPage() {
     publisher: {
       "@type": "Organization",
       name: "CalcDial",
-      url: "https://calcdial.com",
+      url: "https://calcdial.com/",
     },
   };
 
@@ -44,7 +59,7 @@ export default function CalculatorsPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://calcdial.com",
+        item: "https://calcdial.com/",
       },
       {
         "@type": "ListItem",

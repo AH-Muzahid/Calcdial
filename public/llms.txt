@@ -1,0 +1,31 @@
+# CalcDial
+
+> High-accuracy, client-side seller fee and profit margin calculators for e-commerce sellers (Etsy, Shopify, TikTok Shop, Print-on-Demand, Stripe, and PayPal), updated for 2026 platform fee schedules.
+
+## Calculators
+
+- [All Seller Calculators](https://calcdial.com/calculators/): Directory of all seller fee and profit calculators.
+- [Etsy Fee Calculator](https://calcdial.com/tools/etsy-fee-calculator/): Listing ($0.20), 6.5% transaction, payment processing, June 2026 regulatory operating fees, and Offsite Ads (12%–15%).
+- [Shopify Profit & ROAS Calculator](https://calcdial.com/tools/shopify-profit-calculator/): Plan tiers (Basic, Grow, Advanced), Shopify Payments vs. external gateway surcharges, and ad ROAS.
+- [TikTok Shop Fee Calculator](https://calcdial.com/tools/tiktok-shop-fee-calculator/): 6% referral fee (5% electronics/selected categories), 1.8% + $0.30 processing, and creator affiliate commissions.
+- [Print-on-Demand Profit Calculator](https://calcdial.com/tools/pod-profit-calculator/): Printify/Gelato base cost vs. retail margin across Etsy and Shopify.
+- [Etsy vs. Shopify vs. TikTok Shop Comparison](https://calcdial.com/tools/etsy-vs-shopify-vs-tiktok-shop-calculator/): Side-by-side take-rate and net profit comparison.
+- [Stripe vs. PayPal Fee Calculator](https://calcdial.com/tools/stripe-vs-paypal-fee-calculator/): Processor fees and invoice gross-up calculations.
+
+## Guides (2026)
+
+- [Seller Guides Index](https://calcdial.com/guides/): Complete collection of 2026 fee breakdowns and margin guides.
+- [How Much Does Etsy Take From a $25 Sale?](https://calcdial.com/guides/how-much-does-etsy-take-from-a-25-dollar-sale/): US and international Etsy fee breakdowns, shipping deductions, and Offsite Ads examples.
+- [How Much Does Shopify Take Per Sale?](https://calcdial.com/guides/how-much-does-shopify-take-per-sale/): Per-order fees, 2% external gateway trap, monthly plan break-even math, and Stripe/PayPal comparison.
+- [TikTok Shop Fees for Sellers 2026](https://calcdial.com/guides/tiktok-shop-fees-2026/): Referral fees, processing rates, creator affiliate margin math, and refund fee rules.
+- [How to Calculate Etsy Fees in 2026](https://calcdial.com/guides/how-to-calculate-etsy-fees-2026/): Complete Etsy seller fee schedule and regulatory fee guide.
+- [Etsy vs. Shopify vs. TikTok Shop Comparison](https://calcdial.com/guides/etsy-vs-shopify-vs-tiktok-shop-comparison/): Margin analysis across all three channels.
+- [Print-on-Demand Pricing Strategy](https://calcdial.com/guides/pod-pricing-strategy-offsite-ads/): Pricing t-shirts, mugs, and hoodies for 30%+ margins.
+- [Passing Payment Processing Fees to Clients](https://calcdial.com/guides/pass-payment-processing-fees-to-clients/): Invoice gross-up formula for Stripe and PayPal.
+
+## Company & Policies
+
+- [About CalcDial](https://calcdial.com/about/): Calculation methodology and quarterly fee audit process.
+- [Contact](https://calcdial.com/contact/): Editorial corrections and fee update submissions.
+- [Privacy Policy](https://calcdial.com/privacy-policy/)
+- [Terms of Service](https://calcdial.com/terms/)

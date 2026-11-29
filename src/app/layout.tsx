@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | CalcDial",
   },
   description:
-    "Free, instant e-commerce fee and profit calculators for Etsy, Shopify, TikTok Shop, and Print-on-Demand sellers. Client-side math, with analytics that help us improve the site.",
+    "Free seller fee & profit calculators for Etsy, Shopify, TikTok Shop, and POD. Client-side math verified for 2026 platform fee schedules.",
   keywords: [
     "etsy fee calculator",
     "shopify profit calculator",
@@ -35,16 +35,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://calcdial.com",
+    url: "https://calcdial.com/",
     siteName: "CalcDial",
     title: "CalcDial — High-Accuracy Seller Fee & Profit Calculators",
     description:
       "Instant, client-side seller profit and platform fee calculators updated for 2026 platform fee schedules.",
+    images: [
+      {
+        url: "/og/calcdial-og.png",
+        width: 1200,
+        height: 630,
+        alt: "CalcDial — Seller Fee & Profit Calculators",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "CalcDial — Seller Fee & Profit Calculators",
     description: "Calculate Etsy, Shopify, and TikTok Shop fees with 100% precision.",
+    images: ["/og/calcdial-og.png"],
   },
   icons: {
     icon: [

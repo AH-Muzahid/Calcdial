@@ -9,48 +9,19 @@ import { AdSlot } from "@/components/layout/AdSlot";
 export interface GuideDirectoryItem {
   slug: string;
   title: string;
+  description: string;
   readTime: string;
   category: "all" | "marketplaces" | "comparisons" | "pricing" | "payments";
   categoryLabel: string;
-  type: "etsy" | "shopify" | "margin" | "tax";
+  type: "etsy" | "shopify" | "tiktok" | "margin" | "tax";
 }
 
 export const GUIDES_LIST: GuideDirectoryItem[] = [
   {
-    slug: "how-to-calculate-etsy-fees-2026",
-    title: "How to Calculate Etsy Fees in 2026 (Complete Seller Breakdown)",
-    readTime: "8 min read",
-    category: "marketplaces",
-    categoryLabel: "Marketplaces",
-    type: "etsy",
-  },
-  {
-    slug: "etsy-vs-shopify-vs-tiktok-shop-comparison",
-    title: "Etsy vs. Shopify vs. TikTok Shop: Which Platform Leaves Higher Margins?",
-    readTime: "10 min read",
-    category: "comparisons",
-    categoryLabel: "Comparisons",
-    type: "shopify",
-  },
-  {
-    slug: "pod-pricing-strategy-offsite-ads",
-    title: "Print-on-Demand Pricing Strategy: Avoiding Hidden Offsite Ads Losses",
-    readTime: "7 min read",
-    category: "pricing",
-    categoryLabel: "Pricing & Margins",
-    type: "margin",
-  },
-  {
-    slug: "pass-payment-processing-fees-to-clients",
-    title: "How to Pass Payment Processing Fees to Clients Without Losing Deals",
-    readTime: "6 min read",
-    category: "payments",
-    categoryLabel: "Payments & Invoicing",
-    type: "tax",
-  },
-  {
     slug: "how-much-does-etsy-take-from-a-25-dollar-sale",
     title: "How Much Does Etsy Take From a $25 Sale?",
+    description:
+      "Line-by-line US and international Etsy fee math ($2.83 on $25), shipping deductions, Offsite Ads tiers, and June 2026 regulatory rates.",
     readTime: "10 min read",
     category: "marketplaces",
     categoryLabel: "Marketplaces",
@@ -59,6 +30,8 @@ export const GUIDES_LIST: GuideDirectoryItem[] = [
   {
     slug: "how-much-does-shopify-take-per-sale",
     title: "How Much Does Shopify Take Per Sale?",
+    description:
+      "Basic 2.9% + $0.30 processing rates ($1.75 on $50), avoiding the 2% third-party gateway surcharge, and Grow plan break-even math.",
     readTime: "9 min read",
     category: "marketplaces",
     categoryLabel: "Marketplaces",
@@ -67,10 +40,52 @@ export const GUIDES_LIST: GuideDirectoryItem[] = [
   {
     slug: "tiktok-shop-fees-2026",
     title: "TikTok Shop Fees for Sellers 2026",
+    description:
+      "6% referral fee (5% electronics), 1.8% + $0.30 processing, creator affiliate margin examples, and refund administration fee rules.",
     readTime: "9 min read",
     category: "marketplaces",
     categoryLabel: "Marketplaces",
+    type: "tiktok",
+  },
+  {
+    slug: "how-to-calculate-etsy-fees-2026",
+    title: "How to Calculate Etsy Fees in 2026 (Complete Seller Breakdown)",
+    description:
+      "Master Etsy listing renewals, 6.5% transaction fees, country-specific payment processing, regulatory operating fees, and Offsite Ads.",
+    readTime: "8 min read",
+    category: "marketplaces",
+    categoryLabel: "Marketplaces",
+    type: "etsy",
+  },
+  {
+    slug: "etsy-vs-shopify-vs-tiktok-shop-comparison",
+    title: "Etsy vs. Shopify vs. TikTok Shop: Which Platform Leaves Higher Margins?",
+    description:
+      "Head-to-head payout and margin comparison across all three channels, weighing per-order fees against customer acquisition costs.",
+    readTime: "10 min read",
+    category: "comparisons",
+    categoryLabel: "Comparisons",
+    type: "shopify",
+  },
+  {
+    slug: "pod-pricing-strategy-offsite-ads",
+    title: "Print-on-Demand Pricing Strategy: Avoiding Hidden Offsite Ads Losses",
+    description:
+      "How to price POD shirts, hoodies, and mugs using the 40% minimum gross margin rule so printing and ad cuts never erase profit.",
+    readTime: "7 min read",
+    category: "pricing",
+    categoryLabel: "Pricing & Margins",
     type: "margin",
+  },
+  {
+    slug: "pass-payment-processing-fees-to-clients",
+    title: "How to Pass Payment Processing Fees to Clients Without Losing Deals",
+    description:
+      "The exact mathematical gross-up formula for freelancers and agencies to receive full target deposits after Stripe or PayPal fees.",
+    readTime: "6 min read",
+    category: "payments",
+    categoryLabel: "Payments & Invoicing",
+    type: "tax",
   },
 ];
 
@@ -156,6 +171,13 @@ export function GuidesDirectory() {
         </div>
       </div>
 
+      {/* Section Heading for Directory */}
+      <div className="mb-4 flex items-baseline justify-between">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 font-sans">
+          2026 Seller Fee &amp; Margin Guides
+        </h2>
+      </div>
+
       {/* Clean Guides Cards Grid using High-Craft GuideCard */}
       {filteredGuides.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4.5 sm:gap-5">
@@ -164,6 +186,7 @@ export function GuidesDirectory() {
               key={guide.slug}
               slug={guide.slug}
               title={guide.title}
+              description={guide.description}
               readTime={guide.readTime}
               type={guide.type}
             />
@@ -198,6 +221,19 @@ export function GuidesDirectory() {
       <div className="my-8 sm:my-10">
         <AdSlot position="in-content" />
       </div>
+
+      {/* Editorial Methodology Summary for Index Context */}
+      <section className="mt-10 rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-8 shadow-xs">
+        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-zinc-950 font-sans">
+          How CalcDial Verifies 2026 Marketplace Fee Schedules
+        </h2>
+        <p className="mt-2.5 text-sm text-zinc-600 leading-relaxed">
+          Every guide in our library pairs real worked order examples ($25, $30, $50, and $100 checkouts) with direct interactive calculators. Our research desk audits official seller documentation from Etsy, Shopify, TikTok Shop, Stripe, and PayPal quarterly—including Etsy&apos;s June 2026 Regulatory Operating Fee revisions, Shopify&apos;s third-party gateway surcharges, and TikTok Shop&apos;s referral and creator affiliate commission rules.
+        </p>
+        <p className="mt-2.5 text-sm text-zinc-600 leading-relaxed">
+          Use the marketplace fee guides above to understand fixed-plus-percentage fee drag on low-ticket items, compare net payouts before switching sales channels, and apply the invoice gross-up formula when passing merchant card fees to B2B clients.
+        </p>
+      </section>
     </div>
   );
 }

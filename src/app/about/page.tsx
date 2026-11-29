@@ -6,6 +6,25 @@ export const metadata: Metadata = {
   title: "About Us — Mission & Methodology",
   description:
     "Learn about CalcDial, our commitment to transparent e-commerce fee calculations, and how we audit marketplace fee updates for online sellers.",
+  alternates: {
+    canonical: "https://calcdial.com/about/",
+  },
+  openGraph: {
+    title: "About Us — Mission & Methodology",
+    description:
+      "Learn about CalcDial, our commitment to transparent e-commerce fee calculations, and how we audit marketplace fee updates.",
+    url: "https://calcdial.com/about/",
+    siteName: "CalcDial",
+    type: "website",
+    images: [{ url: "/og/calcdial-og.png", width: 1200, height: 630, alt: "About CalcDial" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us — Mission & Methodology",
+    description:
+      "Learn about CalcDial, our transparent e-commerce fee calculations, and 2026 fee audits.",
+    images: ["/og/calcdial-og.png"],
+  },
 };
 
 export default function AboutPage() {
