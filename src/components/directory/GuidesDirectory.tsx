@@ -48,6 +48,30 @@ export const GUIDES_LIST: GuideDirectoryItem[] = [
     categoryLabel: "Payments & Invoicing",
     type: "tax",
   },
+  {
+    slug: "how-much-does-etsy-take-from-a-25-dollar-sale",
+    title: "How Much Does Etsy Take From a $25 Sale?",
+    readTime: "10 min read",
+    category: "marketplaces",
+    categoryLabel: "Marketplaces",
+    type: "etsy",
+  },
+  {
+    slug: "how-much-does-shopify-take-per-sale",
+    title: "How Much Does Shopify Take Per Sale?",
+    readTime: "9 min read",
+    category: "marketplaces",
+    categoryLabel: "Marketplaces",
+    type: "shopify",
+  },
+  {
+    slug: "tiktok-shop-fees-2026",
+    title: "TikTok Shop Fees for Sellers 2026",
+    readTime: "9 min read",
+    category: "marketplaces",
+    categoryLabel: "Marketplaces",
+    type: "margin",
+  },
 ];
 
 const CATEGORIES = [

@@ -116,6 +116,33 @@ export const GUIDES: GuideMeta[] = [
     updatedAt: "2026-11-12T00:00:00Z",
     estimatedReadMinutes: 6,
   },
+  {
+    slug: "how-much-does-etsy-take-from-a-25-dollar-sale",
+    title: "How Much Does Etsy Take From a $25 Sale?",
+    description: "Etsy takes $2.83 from a $25 sale in the US: $0.20 listing, $1.63 transaction, and $1.00 processing. Full breakdown with shipping, Offsite Ads, and non-US rates.",
+    relatedTools: ["etsy-fee-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
+    publishedAt: "2026-11-28T00:00:00Z",
+    updatedAt: "2026-11-28T00:00:00Z",
+    estimatedReadMinutes: 10,
+  },
+  {
+    slug: "how-much-does-shopify-take-per-sale",
+    title: "How Much Does Shopify Take Per Sale?",
+    description: "Shopify takes $1.75 from a $50 order and $3.20 from a $100 order on Basic with Shopify Payments (2.9% + $0.30). Includes the external gateway trap and plan break-even math.",
+    relatedTools: ["shopify-profit-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
+    publishedAt: "2026-11-28T00:00:00Z",
+    updatedAt: "2026-11-28T00:00:00Z",
+    estimatedReadMinutes: 9,
+  },
+  {
+    slug: "tiktok-shop-fees-2026",
+    title: "TikTok Shop Fees for Sellers 2026",
+    description: "TikTok Shop charges a 6% referral fee plus 1.8% + $0.30 processing: $2.64 on a $30 sale, or $5.64 with a 10% creator affiliate. Full breakdown with examples.",
+    relatedTools: ["tiktok-shop-fee-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
+    publishedAt: "2026-11-28T00:00:00Z",
+    updatedAt: "2026-11-28T00:00:00Z",
+    estimatedReadMinutes: 9,
+  },
 ];
 
 export const TOOLS: ToolConfig[] = [
