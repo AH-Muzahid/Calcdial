@@ -60,7 +60,7 @@ export function ToolIcon({ slug, className = "", size = "md" }: ToolIconProps) {
   return (
     <div
       className={cn(
-        "flex items-center justify-center shrink-0 border border-zinc-200/80 bg-zinc-100 text-zinc-700",
+        "flex items-center justify-center shrink-0 border border-zinc-200/80 bg-zinc-100 text-zinc-700 group-hover:border-[#2b5cfd]/25 group-hover:bg-[#2b5cfd]/10 group-hover:text-[#2b5cfd] transition-colors duration-150",
         sizeClasses,
         className
       )}

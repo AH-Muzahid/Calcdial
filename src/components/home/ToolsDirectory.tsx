@@ -2,9 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Search, ArrowRight, BookOpen } from "lucide-react";
+import { Search, ArrowRight, BookOpen, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CalculatorCard } from "./CalculatorCard";
 import { GuideCard } from "./GuideCard";
 import { HeroShowcaseCard } from "./HeroShowcaseCard";
 import { AdSlot } from "@/components/layout/AdSlot";
@@ -33,6 +32,13 @@ const POPULAR_CALCULATORS = [
     icon: <ToolIcon slug="tiktok" size="md" />,
   },
   {
+    id: "ebay",
+    title: "eBay Fee Calculator",
+    subtitle: "2026 FVF tiers, $0.40 fixed fee & promoted ads.",
+    href: "/tools/ebay-fee-calculator",
+    icon: <ToolIcon slug="ebay" size="md" />,
+  },
+  {
     id: "pod",
     title: "Print-on-Demand (POD)",
     subtitle: "Printify base cost vs. retail margin.",
@@ -54,11 +60,16 @@ const POPULAR_CALCULATORS = [
     icon: <ToolIcon slug="stripe-paypal" size="md" />,
   },
   {
-    id: "ebay",
-    title: "eBay Fee Calculator",
-    subtitle: "2026 FVF tiers, $0.40 fixed fee & promoted ads.",
-    href: "/tools/ebay-fee-calculator",
-    icon: <ToolIcon slug="ebay" size="md" />,
+    id: "all",
+    title: "All Calculators & Regional Presets",
+    subtitle: "Browse every platform tool and country ratecard.",
+    href: "/calculators",
+    isViewAll: true,
+    icon: (
+      <div className="flex size-10 items-center justify-center rounded-xl shrink-0 border border-[#2b5cfd]/20 bg-[#2b5cfd]/10 text-[#2b5cfd]">
+        <LayoutGrid className="size-5" aria-hidden="true" />
+      </div>
+    ),
   },
 ];
 
@@ -255,24 +266,80 @@ export function ToolsDirectory() {
           <Link
             href="/calculators"
             prefetch={false}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg py-2 px-1 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-start sm:self-end transition-colors group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+            className="hidden md:inline-flex min-h-10 items-center gap-2 rounded-lg py-2 px-1 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-end transition-colors group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           >
             <span>View all calculators</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
 
-        {/* 3 Columns x 2 Rows Clean Responsive Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {POPULAR_CALCULATORS.map((item) => (
-            <CalculatorCard
-              key={item.id}
-              title={item.title}
-              subtitle={item.subtitle}
-              href={item.href}
-              icon={item.icon}
-            />
-          ))}
+        {/* Clean 2-Column Quick-Launch Panel */}
+        <div className="rounded-xl border border-zinc-200/80 bg-white overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {POPULAR_CALCULATORS.map((item, index) => {
+              const isLastMobile = index === POPULAR_CALCULATORS.length - 2;
+              const isLastDesktopRow = index >= POPULAR_CALCULATORS.length - 2;
+              const isLeftColumn = index % 2 === 0;
+
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  prefetch={false}
+                  className={cn(
+                    "group items-center justify-between gap-4 px-4 sm:px-6 py-4 border-b border-zinc-100 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2b5cfd]/40",
+                    item.isViewAll
+                      ? "hidden md:flex bg-zinc-50/70 hover:bg-[#2b5cfd]/5"
+                      : "flex hover:bg-zinc-50/80",
+                    isLeftColumn && "md:border-r md:border-zinc-100",
+                    isLastMobile && "border-b-0 md:border-b",
+                    isLastDesktopRow && "md:border-b-0"
+                  )}
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    {item.icon}
+                    <div className="min-w-0">
+                      <div
+                        className={cn(
+                          "text-sm sm:text-base font-semibold tracking-tight transition-colors duration-150 leading-snug",
+                          item.isViewAll
+                            ? "text-[#2b5cfd]"
+                            : "text-zinc-950 group-hover:text-[#2b5cfd]"
+                        )}
+                      >
+                        {item.title}
+                      </div>
+                      <p className="text-xs text-zinc-500 font-normal mt-0.5 leading-normal">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <ArrowRight
+                    className={cn(
+                      "size-4 shrink-0 transition-[color,transform] duration-150 group-hover:translate-x-0.5",
+                      item.isViewAll
+                        ? "text-[#2b5cfd]"
+                        : "text-zinc-400 group-hover:text-[#2b5cfd]"
+                    )}
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Mobile Bottom Centered View All CTA */}
+        <div className="mt-4 flex justify-center md:hidden">
+          <Link
+            href="/calculators"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-zinc-200/90 bg-white px-6 py-3 text-xs font-semibold text-[#2b5cfd] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#2b5cfd] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+          >
+            <span>View all calculators</span>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -296,7 +363,7 @@ export function ToolsDirectory() {
           <Link
             href="/guides"
             prefetch={false}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg py-2 px-1 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-start sm:self-end transition-colors group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+            className="hidden sm:inline-flex min-h-10 items-center gap-2 rounded-lg py-2 px-1 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-end transition-colors group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           >
             <span>View all guides</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -370,6 +437,17 @@ export function ToolsDirectory() {
               );
             })}
           </div>
+        </div>
+        {/* Mobile Bottom Centered View All Guides CTA */}
+        <div className="mt-4 flex justify-center sm:hidden">
+          <Link
+            href="/guides"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-zinc-200/90 bg-white px-6 py-3 text-xs font-semibold text-[#2b5cfd] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:border-[#2b5cfd] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+          >
+            <span>View all guides</span>
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
