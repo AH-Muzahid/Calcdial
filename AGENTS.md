@@ -50,9 +50,9 @@ Never jump straight into writing frontend code without verifying calculations an
   - **When:** Validating monetization potential, high-CPC intent, and user conversion loop (e.g., AdSense compliance, Journey by Mediavine 4-month requirements).
 
 ### Phase 3: Design & Anti-Slop Audit
-- **`/gstack-design-review` & `/gstack-design-html`:**
-  - **When:** Building or refining calculator UI components and mobile layouts.
-  - **Rule:** Prevent "generic AI slop". Ensure:
+- **`/gstack-design-review` & `/gstack-design-html` + `antislope` skill:**
+  - **When:** Building, editing, or refining any UI component, page, or mobile layout.
+  - **Rule:** Prevent "generic AI slop". ALWAYS consult `C:\Users\Muzahid\.gemini\config\skills\antislope\SKILL.md` (with `DESIGN.md` taking priority on project brand tokens) and run `node "C:\Users\Muzahid\.gemini\config\skills\antislope\scripts\scan-code.mjs" <modified-path>` to eliminate `SLOP-*` errors (`--fix` for safe deterministic auto-fixes). Ensure:
     - Mobile-first responsiveness (large touch targets for number steppers/sliders).
     - Instant reactive outputs (debounced calculation updates).
     - Clear tabular visual breakdowns (fee splits, net vs gross).
@@ -74,6 +74,7 @@ Never jump straight into writing frontend code without verifying calculations an
     - Click toggle switches, dropdowns, and presets.
     - Verify that output numbers update accurately and layout does not break on mobile/desktop viewports.
     - Assert zero console errors or hydration mismatches.
+    - Run `node "C:\Users\Muzahid\.gemini\config\skills\antislope\scripts\scan-dom.mjs" <url>` when verifying live UI pages to catch runtime typography, WCAG contrast, icon sizing, and mobile overflow regressions.
 
 ### Phase 6: Production Verification & Shipping
 - **`/gstack-ship`:**
@@ -87,5 +88,5 @@ Never jump straight into writing frontend code without verifying calculations an
 1. **Pure Calculation Engine:** UI components in `src/components/calculators/` must never contain raw calculation math. Math belongs in `src/lib/` and must be covered by unit tests in `vitest`.
 2. **Next.js 16 App Router Compliance:** Read documentation from `node_modules/next/dist/docs/` before implementing server actions or metadata handlers.
 3. **No Unreviewed Deployments:** Every PR or release slice must pass `/gstack-review` and `/gstack-qa` before deployment to Cloudflare or Vercel.
-4. **Design Token Compliance:** All pages, calculators, cards, and buttons must strictly adhere to `DESIGN.md` (Roobert typography, `#010918` cosmic header, `#2b5cfd` pixel buttons, `rounded-xl` border radii). Never introduce conflicting styles or generic AI-generated layouts.
+4. **Design Token & Anti-Slop Compliance:** All pages, calculators, cards, and buttons must strictly adhere to `DESIGN.md` (Roobert typography, `#010918` cosmic header, `#2b5cfd` pixel buttons, `rounded-xl` border radii) and pass the `antislope` skill checks (`scan-code.mjs` / `scan-dom.mjs`). Never introduce conflicting styles or generic AI-generated layouts.
 

@@ -1,11 +1,12 @@
 # CalcDial
 
-> High-accuracy, client-side seller fee and profit margin calculators for e-commerce sellers (Etsy, Shopify, TikTok Shop, Print-on-Demand, Stripe, and PayPal), updated for 2026 platform fee schedules.
+> High-accuracy, client-side seller fee and profit margin calculators for e-commerce sellers (Etsy, eBay, Shopify, TikTok Shop, Print-on-Demand, Stripe, and PayPal), updated for 2026 platform fee schedules.
 
 ## Calculators
 
 - [All Seller Calculators](https://calcdial.com/calculators/): Directory of all seller fee and profit calculators.
 - [Etsy Fee Calculator](https://calcdial.com/tools/etsy-fee-calculator/): Listing ($0.20), 6.5% transaction, payment processing, June 2026 regulatory operating fees, and Offsite Ads (12%–15%).
+- [eBay Fee Calculator](https://calcdial.com/tools/ebay-fee-calculator/): 2026 US Final Value Fees by category (13.6% standard, 9.35% electronics Store, 8% sneakers $150+, 6.7% guitars), $0.30/$0.40 fixed per-order fee, Promoted Listings, and Top Rated Plus discounts.
 - [Shopify Profit & ROAS Calculator](https://calcdial.com/tools/shopify-profit-calculator/): Plan tiers (Basic, Grow, Advanced), Shopify Payments vs. external gateway surcharges, and ad ROAS.
 - [TikTok Shop Fee Calculator](https://calcdial.com/tools/tiktok-shop-fee-calculator/): 6% referral fee (5% electronics/selected categories), 1.8% + $0.30 processing, and creator affiliate commissions.
 - [Print-on-Demand Profit Calculator](https://calcdial.com/tools/pod-profit-calculator/): Printify/Gelato base cost vs. retail margin across Etsy and Shopify.
@@ -22,6 +23,11 @@
 - [Etsy vs. Shopify vs. TikTok Shop Comparison](https://calcdial.com/guides/etsy-vs-shopify-vs-tiktok-shop-comparison/): Margin analysis across all three channels.
 - [Print-on-Demand Pricing Strategy](https://calcdial.com/guides/pod-pricing-strategy-offsite-ads/): Pricing t-shirts, mugs, and hoodies for 30%+ margins.
 - [Passing Payment Processing Fees to Clients](https://calcdial.com/guides/pass-payment-processing-fees-to-clients/): Invoice gross-up formula for Stripe and PayPal.
+- [Etsy Regulatory Operating Fee by Country (2026)](https://calcdial.com/guides/etsy-regulatory-operating-fee-by-country-2026/): June 2026 UK, EU, Canada, Türkiye, Vietnam, and India regulatory rates and payout math.
+- [Etsy $10,000 Offsite Ads Threshold Guide](https://calcdial.com/guides/etsy-10000-offsite-ads-threshold-guide/): 15% optional vs. 12% lifetime mandatory lock-in and SKU repricing math.
+- [Printify vs. Printful Profit Margins (2026)](https://calcdial.com/guides/printify-vs-printful-profit-margin-2026/): T-shirt and hoodie unit margins on Etsy vs. Shopify.
+- [TikTok Shop Refund Fees & Return Margin Math (2026)](https://calcdial.com/guides/tiktok-shop-refund-fee-and-return-losses-2026/): 20% refund admin fee ($5 cap) and non-refundable processing losses.
+- [Shopify PayPal 2% Transaction Fee Trap](https://calcdial.com/guides/shopify-paypal-2-percent-transaction-fee-trap/): 5.49% + $0.49 cost breakdown and Basic vs. Shopify plan break-even math.
 
 ## Company & Policies
 
