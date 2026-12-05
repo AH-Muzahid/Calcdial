@@ -105,9 +105,15 @@ const CALCULATORS_LIST: PaletteItem[] = [
   },
 ];
 
-export function CommandMenu() {
-  const [open, setOpen] = useState(false);
-  const [search, setSearch] = useState("");
+export function CommandMenu({
+  initialOpen = false,
+  initialQuery = "",
+}: {
+  initialOpen?: boolean;
+  initialQuery?: string;
+}) {
+  const [open, setOpen] = useState(initialOpen);
+  const [search, setSearch] = useState(initialQuery);
   const router = useRouter();
 
   // Lock body scroll and touch actions while command palette is active

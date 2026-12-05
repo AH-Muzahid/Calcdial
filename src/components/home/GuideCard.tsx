@@ -14,27 +14,27 @@ export interface GuideCardProps {
 }
 
 const SLUG_IMAGES: Record<string, string> = {
-  "how-much-does-etsy-take-from-a-25-dollar-sale": "/guides/etsy-25-sale.jpg",
-  "how-much-does-shopify-take-per-sale": "/guides/shopify-per-sale.jpg",
-  "tiktok-shop-fees-2026": "/guides/tiktok-shop-fees.jpg",
-  "etsy-vs-shopify-vs-tiktok-shop-comparison": "/guides/channel-comparison.jpg",
-  "how-to-calculate-etsy-fees-2026": "/guides/etsy-25-sale.jpg",
-  "etsy-regulatory-operating-fee-by-country-2026": "/guides/etsy-25-sale.jpg",
-  "etsy-10000-offsite-ads-threshold-guide": "/guides/etsy-25-sale.jpg",
-  "pod-pricing-strategy-offsite-ads": "/guides/pod-margins.jpg",
-  "printify-vs-printful-profit-margin-2026": "/guides/pod-margins.jpg",
-  "pass-payment-processing-fees-to-clients": "/guides/invoice-payments.jpg",
-  "tiktok-shop-refund-fee-and-return-losses-2026": "/guides/tiktok-shop-fees.jpg",
-  "shopify-paypal-2-percent-transaction-fee-trap": "/guides/shopify-per-sale.jpg",
+  "how-much-does-etsy-take-from-a-25-dollar-sale": "/guides/etsy-25-sale.webp",
+  "how-much-does-shopify-take-per-sale": "/guides/shopify-per-sale.webp",
+  "tiktok-shop-fees-2026": "/guides/tiktok-shop-fees.webp",
+  "etsy-vs-shopify-vs-tiktok-shop-comparison": "/guides/channel-comparison.webp",
+  "how-to-calculate-etsy-fees-2026": "/guides/etsy-25-sale.webp",
+  "etsy-regulatory-operating-fee-by-country-2026": "/guides/etsy-25-sale.webp",
+  "etsy-10000-offsite-ads-threshold-guide": "/guides/etsy-25-sale.webp",
+  "pod-pricing-strategy-offsite-ads": "/guides/pod-margins.webp",
+  "printify-vs-printful-profit-margin-2026": "/guides/pod-margins.webp",
+  "pass-payment-processing-fees-to-clients": "/guides/invoice-payments.webp",
+  "tiktok-shop-refund-fee-and-return-losses-2026": "/guides/tiktok-shop-fees.webp",
+  "shopify-paypal-2-percent-transaction-fee-trap": "/guides/shopify-per-sale.webp",
 };
 
 const TYPE_FALLBACK_IMAGES: Record<GuideCardProps["type"], string> = {
-  etsy: "/guides/etsy-25-sale.jpg",
-  shopify: "/guides/shopify-per-sale.jpg",
-  tiktok: "/guides/tiktok-shop-fees.jpg",
-  comparison: "/guides/channel-comparison.jpg",
-  margin: "/guides/pod-margins.jpg",
-  tax: "/guides/invoice-payments.jpg",
+  etsy: "/guides/etsy-25-sale.webp",
+  shopify: "/guides/shopify-per-sale.webp",
+  tiktok: "/guides/tiktok-shop-fees.webp",
+  comparison: "/guides/channel-comparison.webp",
+  margin: "/guides/pod-margins.webp",
+  tax: "/guides/invoice-payments.webp",
 };
 
 export function GuideCard({
@@ -64,8 +64,8 @@ export function GuideCard({
         <Image
           src={imageSrc}
           alt={title}
-          width={1200}
-          height={800}
+          width={720}
+          height={480}
           className="size-full object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />

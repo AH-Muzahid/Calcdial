@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { PixelLink } from "@/components/ui/PixelButton";
 import { DETAILED_GUIDES } from "@/content/guides/guide-data";
 import { GUIDES } from "@/data/tools-registry";
@@ -8,13 +9,28 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { FAQAccordion } from "@/components/seo/FAQAccordion";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { EmailCapture } from "@/components/layout/EmailCapture";
-import { EtsyFeeCalculator } from "@/components/calculators/EtsyFeeCalculator";
-import { MarketplaceComparison } from "@/components/calculators/MarketplaceComparison";
-import { PodProfitCalculator } from "@/components/calculators/PodProfitCalculator";
-import { PaymentComparison } from "@/components/calculators/PaymentComparison";
-import { ShopifyProfitCalculator } from "@/components/calculators/ShopifyProfitCalculator";
-import { TikTokFeeCalculator } from "@/components/calculators/TikTokFeeCalculator";
-import { EbayFeeCalculator } from "@/components/calculators/EbayFeeCalculator";
+
+const EtsyFeeCalculator = dynamic(() =>
+  import("@/components/calculators/EtsyFeeCalculator").then((m) => m.EtsyFeeCalculator)
+);
+const MarketplaceComparison = dynamic(() =>
+  import("@/components/calculators/MarketplaceComparison").then((m) => m.MarketplaceComparison)
+);
+const PodProfitCalculator = dynamic(() =>
+  import("@/components/calculators/PodProfitCalculator").then((m) => m.PodProfitCalculator)
+);
+const PaymentComparison = dynamic(() =>
+  import("@/components/calculators/PaymentComparison").then((m) => m.PaymentComparison)
+);
+const ShopifyProfitCalculator = dynamic(() =>
+  import("@/components/calculators/ShopifyProfitCalculator").then((m) => m.ShopifyProfitCalculator)
+);
+const TikTokFeeCalculator = dynamic(() =>
+  import("@/components/calculators/TikTokFeeCalculator").then((m) => m.TikTokFeeCalculator)
+);
+const EbayFeeCalculator = dynamic(() =>
+  import("@/components/calculators/EbayFeeCalculator").then((m) => m.EbayFeeCalculator)
+);
 
 export async function generateStaticParams() {
   return GUIDES.map((guide) => ({

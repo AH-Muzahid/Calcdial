@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { FAQItem } from "@/data/tools-registry";
 import { HelpCircle, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
@@ -21,7 +20,7 @@ export function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
       {/* Header - Clean, No outer card wrapper */}
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-1.5">
-          <HelpCircle className="size-5 text-zinc-900" />
+          <HelpCircle className="size-5 text-zinc-900" aria-hidden="true" />
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950">
             Frequently Asked Questions
           </h2>
@@ -31,7 +30,7 @@ export function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
         </p>
       </div>
 
-      {/* Clean Divider-Based Accordion List — Zero Box-in-Box, Zero Double Padding */}
+      {/* Clean Divider-Based Accordion List */}
       <div className="divide-y divide-zinc-200/80 border-y border-zinc-200/80">
         {faqs.map((faq, idx) => {
           const isOpen = openIndex === idx;
@@ -52,33 +51,30 @@ export function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
                   <span className="leading-snug">{faq.question}</span>
                   <span
                     className={cn(
-                      "size-7 shrink-0 grid place-items-center rounded-full bg-zinc-100 text-zinc-600 group-hover:bg-zinc-200 group-hover:text-zinc-950 transition-all duration-200",
+                      "size-7 shrink-0 grid place-items-center rounded-full bg-zinc-100 text-zinc-600 group-hover:bg-zinc-200 group-hover:text-zinc-950 transition-[transform,background-color,color] duration-200",
                       isOpen && "rotate-180 bg-zinc-950 text-white group-hover:bg-zinc-900 group-hover:text-white"
                     )}
                   >
-                    <ChevronDown className="size-4" />
+                    <ChevronDown className="size-4" aria-hidden="true" />
                   </span>
                 </button>
               </h3>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="pb-5 pt-0.5 text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium max-w-3xl">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                className={cn(
+                  "grid transition-[grid-template-rows,opacity] duration-200 ease-out",
+                  isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                 )}
-              </AnimatePresence>
+              >
+                <div className="overflow-hidden">
+                  <div className="pb-5 pt-0.5 text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium max-w-3xl">
+                    {faq.answer}
+                  </div>
+                </div>
+              </div>
             </div>
           );
         })}

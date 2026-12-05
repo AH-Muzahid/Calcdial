@@ -1,16 +1,31 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { TOOLS, getToolBySlug } from "@/data/tools-registry";
 
-// Calculators
-import { EtsyFeeCalculator } from "@/components/calculators/EtsyFeeCalculator";
-import { PodProfitCalculator } from "@/components/calculators/PodProfitCalculator";
-import { TikTokFeeCalculator } from "@/components/calculators/TikTokFeeCalculator";
-import { ShopifyProfitCalculator } from "@/components/calculators/ShopifyProfitCalculator";
-import { MarketplaceComparison } from "@/components/calculators/MarketplaceComparison";
-import { PaymentComparison } from "@/components/calculators/PaymentComparison";
-import { EbayFeeCalculator } from "@/components/calculators/EbayFeeCalculator";
+// Code-split Calculators per embed route
+const EtsyFeeCalculator = dynamic(() =>
+  import("@/components/calculators/EtsyFeeCalculator").then((m) => m.EtsyFeeCalculator)
+);
+const PodProfitCalculator = dynamic(() =>
+  import("@/components/calculators/PodProfitCalculator").then((m) => m.PodProfitCalculator)
+);
+const TikTokFeeCalculator = dynamic(() =>
+  import("@/components/calculators/TikTokFeeCalculator").then((m) => m.TikTokFeeCalculator)
+);
+const ShopifyProfitCalculator = dynamic(() =>
+  import("@/components/calculators/ShopifyProfitCalculator").then((m) => m.ShopifyProfitCalculator)
+);
+const MarketplaceComparison = dynamic(() =>
+  import("@/components/calculators/MarketplaceComparison").then((m) => m.MarketplaceComparison)
+);
+const PaymentComparison = dynamic(() =>
+  import("@/components/calculators/PaymentComparison").then((m) => m.PaymentComparison)
+);
+const EbayFeeCalculator = dynamic(() =>
+  import("@/components/calculators/EbayFeeCalculator").then((m) => m.EbayFeeCalculator)
+);
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ slug: t.slug }));

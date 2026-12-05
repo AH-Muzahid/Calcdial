@@ -96,13 +96,6 @@ export default function RootLayout({
         />
         <link
           rel="preload"
-          href="/fonts/Roobert-Medium.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
           href="/fonts/Roobert-SemiBold.woff2"
           as="font"
           type="font/woff2"
