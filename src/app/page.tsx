@@ -121,6 +121,9 @@ export default function HomePage() {
           <EmailCapture source="homepage" />
         </section>
       </div>
+      <span className="sr-only">
+        Impact-Site-Verification: ddf313c6-85a9-4b3e-a57f-d597caae095a
+      </span>
     </div>
   );
 }

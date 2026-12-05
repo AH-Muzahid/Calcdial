@@ -21,12 +21,21 @@ import {
   CreditCard,
 } from "lucide-react";
 
-export function PaymentComparison({ isEmbed = false }: { isEmbed?: boolean }) {
+export function PaymentComparison({
+  initialCurrency = "usd",
+  isEmbed = false,
+}: {
+  initialCurrency?: string;
+  isEmbed?: boolean;
+}) {
   // Mode switcher: direct payment vs gross-up
   const [mode, setMode] = useState<PaymentMode>("direct");
 
   // Currency
-  const [currency, setCurrency] = useState<string>("usd");
+  const [currency, setCurrency] = useState<string>(() => {
+    const normalized = initialCurrency.toLowerCase();
+    return PAYMENT_CURRENCY_PRESETS.some((p) => p.id === normalized) ? normalized : "usd";
+  });
 
   // Form State (Strings for clean input handling and cursor control)
   const [amountStr, setAmountStr] = useState<string>(() => {
@@ -148,9 +157,9 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                 type="button"
                 onClick={() => setMode("direct")}
                 className={cn(
-                  "flex-1 sm:flex-initial px-4 py-2 rounded-lg font-bold transition-all cursor-pointer text-xs whitespace-nowrap inline-flex items-center justify-center",
+                  "flex-1 sm:flex-initial min-h-9 px-4 py-2 rounded-lg font-semibold transition-colors cursor-pointer text-xs whitespace-nowrap inline-flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/40",
                   mode === "direct"
-                    ? "bg-[#2b5cfd] text-white shadow-sm shadow-blue-500/25"
+                    ? "bg-white text-blue-700 shadow-2xs ring-1 ring-zinc-200/80"
                     : "text-zinc-600 hover:text-zinc-950"
                 )}
               >
@@ -160,9 +169,9 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                 type="button"
                 onClick={() => setMode("gross-up")}
                 className={cn(
-                  "flex-1 sm:flex-initial px-4 py-2 rounded-lg font-bold transition-all cursor-pointer text-xs whitespace-nowrap inline-flex items-center justify-center",
+                  "flex-1 sm:flex-initial min-h-9 px-4 py-2 rounded-lg font-semibold transition-colors cursor-pointer text-xs whitespace-nowrap inline-flex items-center justify-center focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/40",
                   mode === "gross-up"
-                    ? "bg-[#2b5cfd] text-white shadow-sm shadow-blue-500/25"
+                    ? "bg-white text-blue-700 shadow-2xs ring-1 ring-zinc-200/80"
                     : "text-zinc-600 hover:text-zinc-950"
                 )}
               >
@@ -226,26 +235,24 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
               />
             </div>
 
-            {/* Quick Presets — Single line horizontal row without wrapping */}
-            <div className="overflow-x-auto no-scrollbar py-1">
-              <div className="flex items-center gap-1.5 whitespace-nowrap">
-                {amountPresets.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => setAmountStr(preset.toFixed(2))}
-                    className={cn(
-                      "px-3 py-2 min-h-11 min-w-11 rounded-lg border text-xs font-mono transition-all cursor-pointer shrink-0 flex items-center justify-center",
-                      Math.abs(amount - preset) < 0.01
-                        ? "border-[#2b5cfd] bg-[#2b5cfd] text-white font-bold shadow-xs"
-                        : "border-zinc-200/90 bg-white text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-                    )}
-                  >
-                    {result.currencySymbol}
-                    {preset >= 1000 ? `${preset / 1000}k` : preset}
-                  </button>
-                ))}
-              </div>
+            {/* Quick Presets — Responsive wrap so no pill clips on 375px mobile */}
+            <div className="flex flex-wrap items-center gap-1.5 py-0.5">
+              {amountPresets.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setAmountStr(preset.toFixed(2))}
+                  className={cn(
+                    "px-3 py-1.5 min-h-10 min-w-11 rounded-lg border text-xs font-mono transition-colors cursor-pointer flex items-center justify-center",
+                    Math.abs(amount - preset) < 0.01
+                      ? "border-blue-500/50 bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-500/20"
+                      : "border-zinc-200 bg-zinc-50/70 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
+                  )}
+                >
+                  {result.currencySymbol}
+                  {preset >= 1000 ? `${preset / 1000}k` : preset}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -267,9 +274,9 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                 type="button"
                 onClick={() => setTransactionType("checkout")}
                 className={cn(
-                  "min-h-11 py-2 px-3 rounded-md transition-all cursor-pointer text-center flex items-center justify-center gap-1.5",
+                  "min-h-10 py-2 px-3 rounded-md transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5",
                   transactionType === "checkout"
-                    ? "bg-[#2b5cfd] text-white font-bold shadow-2xs"
+                    ? "bg-white text-blue-700 font-semibold shadow-2xs ring-1 ring-zinc-200/80"
                     : "text-zinc-600 hover:text-zinc-950"
                 )}
               >
@@ -280,9 +287,9 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                 type="button"
                 onClick={() => setTransactionType("invoice")}
                 className={cn(
-                  "min-h-11 py-2 px-3 rounded-md transition-all cursor-pointer text-center flex items-center justify-center gap-1.5",
+                  "min-h-10 py-2 px-3 rounded-md transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5",
                   transactionType === "invoice"
-                    ? "bg-[#2b5cfd] text-white font-bold shadow-2xs"
+                    ? "bg-white text-blue-700 font-semibold shadow-2xs ring-1 ring-zinc-200/80"
                     : "text-zinc-600 hover:text-zinc-950"
                 )}
               >
@@ -293,13 +300,13 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
           </div>
 
           {/* Cross-Border & FX Surcharge Toggles */}
-          <div className="pt-2 border-t border-zinc-100 space-y-2.5">
+          <div className="pt-3 border-t border-zinc-100 space-y-3">
             <span className="text-[11px] font-bold text-zinc-950 block">
               Cross-Border &amp; Currency Surcharges
             </span>
 
             {/* International Card Toggle */}
-            <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/50 p-2.5 flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <label
                   htmlFor="toggle-international"
@@ -333,7 +340,7 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
             </div>
 
             {/* Currency Conversion Toggle */}
-            <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/50 p-2.5 flex items-center justify-between gap-3">
+            <div className="pt-2.5 border-t border-zinc-100 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <label
                   htmlFor="toggle-fx"
@@ -403,26 +410,24 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
               />
             </div>
 
-            {/* Quick Volume Presets — Single line horizontal row without wrapping */}
-            <div className="overflow-x-auto no-scrollbar py-0.5">
-              <div className="flex items-center gap-1.5 whitespace-nowrap">
-                {volumePresets.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => setMonthlyVolumeStr(preset.toString())}
-                    className={cn(
-                      "px-2.5 py-1 min-h-7 rounded-lg border text-[11px] font-mono transition-all cursor-pointer shrink-0",
-                      Math.abs(monthlyVolume - preset) < 0.01
-                        ? "border-[#2b5cfd] bg-[#2b5cfd] text-white font-bold shadow-xs"
-                        : "border-zinc-200/90 bg-white text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-                    )}
-                  >
-                    {result.currencySymbol}
-                    {preset / 1000}k/mo
-                  </button>
-                ))}
-              </div>
+            {/* Quick Volume Presets — Responsive wrap so no pill clips on 375px mobile */}
+            <div className="flex flex-wrap items-center gap-1.5 py-0.5">
+              {volumePresets.map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setMonthlyVolumeStr(preset.toString())}
+                  className={cn(
+                    "px-3 py-1.5 min-h-9 rounded-lg border text-xs font-mono transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/40",
+                    Math.abs(monthlyVolume - preset) < 0.01
+                      ? "border-blue-500/50 bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-500/20"
+                      : "border-zinc-200 bg-zinc-50/70 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
+                  )}
+                >
+                  {result.currencySymbol}
+                  {preset / 1000}k/mo
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -433,9 +438,9 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
         <div className="lg:col-span-6 rounded-xl sm:rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-5 shadow-xs lg:sticky lg:top-20 space-y-4">
           {/* Header & Copy Button */}
           <div className="flex items-center justify-between pb-2.5 border-b border-zinc-100">
-            <h3 className="text-sm sm:text-base font-bold tracking-tight text-zinc-950">
+            <h2 className="text-sm sm:text-base font-bold tracking-tight text-zinc-950">
               {mode === "gross-up" ? "Invoice Gross-Up Target" : "Comparison Results"}
-            </h3>
+            </h2>
             <button
               type="button"
               onClick={handleCopySummary}
@@ -534,14 +539,14 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                 </div>
               ) : (
                 <div>
-                  <span className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                  <span className="block text-xs font-semibold text-zinc-500">
                     Net Deposit
                   </span>
-                  <div className="text-lg sm:text-xl font-extrabold font-mono text-zinc-950 tracking-tight truncate">
+                  <div className="text-xl font-semibold font-mono text-zinc-950 tracking-tight truncate">
                     {formatCurrency(result.stripe.netPayoutOnCharge, result.currency)}
                   </div>
                   <div className="mt-2 pt-2 border-t border-zinc-100 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-600">
+                    <div className="flex items-center justify-between text-xs text-zinc-600">
                       <span>Fee cut:</span>
                       <span className="font-mono font-semibold text-rose-600">
                         -{formatCurrency(result.stripe.feeOnCharge, result.currency)}
@@ -608,14 +613,14 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                 </div>
               ) : (
                 <div>
-                  <span className="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                  <span className="block text-xs font-semibold text-zinc-500">
                     Net Deposit
                   </span>
-                  <div className="text-lg sm:text-xl font-extrabold font-mono text-zinc-950 tracking-tight truncate">
+                  <div className="text-xl font-semibold font-mono text-zinc-950 tracking-tight truncate">
                     {formatCurrency(result.paypal.netPayoutOnCharge, result.currency)}
                   </div>
                   <div className="mt-2 pt-2 border-t border-zinc-100 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] text-zinc-600">
+                    <div className="flex items-center justify-between text-xs text-zinc-600">
                       <span>Fee cut:</span>
                       <span className="font-mono font-semibold text-rose-600">
                         -{formatCurrency(result.paypal.feeOnCharge, result.currency)}
@@ -706,7 +711,7 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
           </div>
 
           {/* Monthly & Annual Volume Projection Box */}
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 space-y-2">
+          <div className="rounded-xl bg-zinc-50/80 p-3.5 space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-600">
                 Annual Volume Advantage
@@ -728,16 +733,16 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
               turnover.
             </p>
 
-            <div className="pt-2 border-t border-zinc-200/70 grid grid-cols-2 gap-2 text-[11px]">
-              <div className="rounded-lg bg-white/80 p-2 border border-zinc-200/60 shadow-2xs">
+            <div className="pt-2.5 border-t border-zinc-200/70 grid grid-cols-2 divide-x divide-zinc-200/70 text-[11px]">
+              <div className="pr-3">
                 <span className="text-[10px] font-mono uppercase text-zinc-500 block">Stripe Fee / Mo</span>
-                <span className="text-xs sm:text-sm font-mono font-bold text-zinc-950">
+                <span className="text-xs sm:text-sm font-mono font-bold text-zinc-950 tabular-nums">
                   {formatCurrency(result.stripe.monthlyFees, result.currency)}
                 </span>
               </div>
-              <div className="rounded-lg bg-white/80 p-2 border border-zinc-200/60 shadow-2xs text-right">
+              <div className="pl-3 text-right">
                 <span className="text-[10px] font-mono uppercase text-zinc-500 block">PayPal Fee / Mo</span>
-                <span className="text-xs sm:text-sm font-mono font-bold text-zinc-950">
+                <span className="text-xs sm:text-sm font-mono font-bold text-zinc-950 tabular-nums">
                   {formatCurrency(result.paypal.monthlyFees, result.currency)}
                 </span>
               </div>
@@ -749,7 +754,7 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
             <button
               type="button"
               onClick={() => setShowItemized(!showItemized)}
-              className="w-full flex items-center justify-between py-1.5 text-[11px] font-semibold text-zinc-600 hover:text-zinc-950 transition-colors cursor-pointer border-t border-zinc-100"
+              className="w-full min-h-9 flex items-center justify-between px-4 py-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950 transition-colors cursor-pointer border-t border-zinc-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
             >
               <span>Rate Components Breakdown</span>
               {showItemized ? (

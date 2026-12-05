@@ -61,11 +61,11 @@ export function FeeTrapCard({
       </div>
 
       {/* Bottom Link */}
-      <div className="mt-4">
+      <div className="mt-3">
         <Link
           href={href}
           prefetch={false}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors group/link"
+          className="inline-flex min-h-10 items-center gap-2 py-2 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors group/link"
         >
           <span>{actionText}</span>
           <ArrowRight className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" />

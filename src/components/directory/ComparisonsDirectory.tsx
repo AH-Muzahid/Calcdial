@@ -30,7 +30,7 @@ export const COMPARISONS: ComparisonItem[] = [
     href: "/tools/etsy-vs-shopify-vs-tiktok-shop-calculator",
     icons: (
       <div className="flex items-center -space-x-2 shrink-0">
-        <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl bg-[#F1641E] text-white shadow-2xs font-serif font-black text-base ring-2 ring-white select-none">
+        <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl bg-[#c2410c] text-white shadow-2xs font-sans font-semibold text-base ring-2 ring-white select-none">
           E
         </div>
         <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl bg-white border border-zinc-200/90 shadow-2xs p-1.5 ring-2 ring-white">
@@ -134,14 +134,14 @@ export function ComparisonsDirectory() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search comparisons by platform or feature..."
-            className="w-full h-11 sm:h-12 rounded-xl border border-zinc-200/90 bg-white pl-10 pr-9 text-xs sm:text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:outline-hidden focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 shadow-xs transition-all"
+            className="w-full h-11 sm:h-12 rounded-xl border border-zinc-200/90 bg-white pl-10 pr-9 text-xs sm:text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:outline-hidden focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 shadow-xs transition-colors"
           />
           <Search className="absolute left-3.5 top-3.5 size-4 sm:size-4.5 text-zinc-400 pointer-events-none" />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-3 sm:top-3.5 text-zinc-400 hover:text-zinc-700 cursor-pointer p-0.5"
+              className="absolute right-3 top-3 sm:top-3.5 rounded-md text-zinc-400 hover:text-zinc-700 cursor-pointer p-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
               aria-label="Clear search query"
             >
               <X className="size-4" />
@@ -150,8 +150,8 @@ export function ComparisonsDirectory() {
         </div>
 
         {/* Category Pills & Count */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
@@ -160,7 +160,7 @@ export function ComparisonsDirectory() {
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   className={cn(
-                    "px-3.5 sm:px-4 py-2 min-h-11 flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer select-none",
+                    "px-4 py-2 min-h-11 flex items-center justify-center rounded-lg text-xs font-bold transition-colors cursor-pointer select-none active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40",
                     isActive
                       ? "bg-[#2b5cfd] text-white shadow-sm shadow-blue-500/25 ring-1 ring-[#1b3cb5]"
                       : "bg-white text-zinc-700 border border-zinc-200/90 hover:bg-zinc-50 hover:text-zinc-950 hover:border-zinc-300"
@@ -180,29 +180,28 @@ export function ComparisonsDirectory() {
 
       {/* Comparison Cards Grid */}
       {filteredComparisons.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4.5 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {filteredComparisons.map((item) => (
             <Link
               key={item.id}
               href={item.href}
               prefetch={false}
               className={cn(
-                "group relative isolate flex items-center justify-between overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-5 sm:p-5.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] select-none transform-gpu",
-                "transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                "hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_14px_34px_-8px_rgba(43,92,253,0.14),0_2px_8px_rgba(0,0,0,0.03)]",
-                "active:scale-[0.99] active:translate-y-0",
-                "before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-[inherit] before:bg-[linear-gradient(180deg,rgba(43,92,253,0.03),transparent_45%)] before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300"
+                "group relative isolate flex items-center justify-between overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] select-none transform-gpu",
+                "transition-[transform,border-color,box-shadow] duration-200 ease-out",
+                "hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)]",
+                "active:translate-y-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
               )}
             >
               <div className="flex items-start gap-4 min-w-0 pr-3">
                 {/* Platform Icons */}
-                <div className="shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+                <div className="shrink-0 transition-transform duration-200 ease-out group-hover:scale-105">
                   {item.icons}
                 </div>
 
                 {/* Text Info */}
                 <div className="flex flex-col min-w-0">
-                  <span className="font-bold text-base sm:text-lg tracking-tight text-zinc-950 group-hover:text-[#2b5cfd] transition-colors duration-200 leading-snug">
+                  <span className="font-semibold text-base tracking-tight text-zinc-950 group-hover:text-[#2b5cfd] transition-colors duration-150 leading-snug">
                     {item.title}
                   </span>
                   <p className="text-xs text-zinc-500 font-normal leading-relaxed mt-1 line-clamp-2">
@@ -212,9 +211,9 @@ export function ComparisonsDirectory() {
               </div>
 
               {/* Action Button */}
-              <div className="shrink-0 pl-1">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-zinc-100/80 group-hover:bg-[#2b5cfd] text-zinc-400 group-hover:text-white transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:shadow-[0_2px_8px_rgba(43,92,253,0.35)]">
-                  <ArrowRight className="size-4 stroke-[2.2]" />
+              <div className="shrink-0 pl-2">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-zinc-100 group-hover:bg-[#2b5cfd] text-zinc-400 group-hover:text-white transition-colors duration-150">
+                  <ArrowRight className="size-4 stroke-[2.2] transition-transform duration-150 group-hover:translate-x-0.5" />
                 </span>
               </div>
             </Link>
@@ -238,7 +237,7 @@ export function ComparisonsDirectory() {
               setSearchQuery("");
               setSelectedCategory("all");
             }}
-            className="inline-flex items-center text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer"
+            className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           >
             Clear filters
           </button>
@@ -251,29 +250,29 @@ export function ComparisonsDirectory() {
       </div>
 
       {/* Popular Comparison Scenarios */}
-      <section className="rounded-xl border border-zinc-200/80 bg-white p-4.5 sm:p-6 shadow-xs">
-        <div className="pb-3.5 mb-4 border-b border-zinc-100">
+      <section className="rounded-xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-xs">
+        <div className="pb-4 mb-4 border-b border-zinc-100">
           <h2 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
             Pre-Configured Comparison Scenarios
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-1">
             Instant benchmarks for common selling scenarios, low vs. high order ticket values, and volume thresholds.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {SCENARIOS.map((group) => (
             <div key={group.category} className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block font-mono">
+              <span className="text-xs font-semibold text-zinc-500 block font-mono">
                 {group.category}
               </span>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
                     prefetch={false}
-                    className="text-[11px] font-medium text-zinc-700 hover:text-blue-600 bg-zinc-50 hover:bg-blue-50/70 border border-zinc-200/70 hover:border-blue-200 rounded-lg px-2.5 py-1 transition-colors"
+                    className="inline-flex min-h-9 items-center text-xs font-medium text-zinc-700 hover:text-blue-600 bg-zinc-50 hover:bg-blue-50/70 border border-zinc-200/70 hover:border-blue-200 rounded-lg px-3 py-1.5 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
                   >
                     {item.label}
                   </Link>

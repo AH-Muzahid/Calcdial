@@ -24,6 +24,7 @@ const TOOL_CATEGORIES: ToolCategory[] = [
     title: "Marketplace & Seller Fees",
     tools: [
       { slug: "etsy-fee-calculator", name: "Etsy Fee Calculator" },
+      { slug: "ebay-fee-calculator", name: "eBay Fee Calculator" },
       { slug: "tiktok-shop-fee-calculator", name: "TikTok Shop Fees" },
       { slug: "pod-profit-calculator", name: "Print-on-Demand Profit" },
     ],
@@ -69,13 +70,13 @@ export function DesktopToolSidebar({ currentSlug }: DesktopToolSidebarProps) {
       {/* Directory Block */}
       <div className="rounded-xl border border-zinc-200 bg-white p-3.5 shadow-2xs">
         <div className="pb-2 mb-2.5 border-b border-zinc-200 flex items-center justify-between">
-          <h4 className="text-xs font-bold text-zinc-950 tracking-tight">
+          <p className="text-xs font-bold text-zinc-950 tracking-tight">
             Seller Calculators
-          </h4>
+          </p>
           <Link
             href="/calculators"
             prefetch={false}
-            className="text-[11px] font-bold text-zinc-700 hover:text-blue-600 transition-colors"
+            className="text-xs font-bold text-zinc-700 hover:text-blue-600 transition-colors"
           >
             All &rarr;
           </Link>

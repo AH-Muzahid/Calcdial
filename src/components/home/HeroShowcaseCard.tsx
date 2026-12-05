@@ -132,7 +132,7 @@ export function HeroShowcaseCard() {
                 type="button"
                 onClick={() => handleSelectPlatform(id)}
                 className={cn(
-                  "h-8 px-3 rounded-md transition-all cursor-pointer text-xs flex items-center justify-center",
+                  "h-9 px-3 rounded-md transition-all cursor-pointer text-xs flex items-center justify-center active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40",
                   activePlatform === id
                     ? "bg-white text-[#2b5cfd] font-semibold shadow-xs"
                     : "text-zinc-500 hover:text-zinc-900"
@@ -156,31 +156,37 @@ export function HeroShowcaseCard() {
               {/* 2-Col Inputs */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-zinc-900 block mb-2">
+                  <label htmlFor="hero-sale-price" className="text-xs font-semibold text-zinc-900 block mb-2">
                     Sale Price
                   </label>
-                  <div className="relative flex items-center h-9 rounded-lg border border-zinc-300 bg-white px-3 transition-all focus-within:border-[#2b5cfd] focus-within:ring-1 focus-within:ring-[#2b5cfd]">
+                  <div className="relative flex items-center h-10 rounded-lg border border-zinc-300 bg-white px-3 transition-all focus-within:border-[#2b5cfd] focus-within:ring-1 focus-within:ring-[#2b5cfd]">
                     <span className="text-xs font-mono font-semibold text-zinc-400 select-none mr-1.5">$</span>
                     <input
+                      id="hero-sale-price"
                       type="number"
+                      min="0"
+                      step="0.01"
                       value={price}
                       onChange={(e) => setPrice(Math.max(0, parseFloat(e.target.value) || 0))}
-                      className="w-full bg-transparent font-mono font-semibold text-sm text-zinc-950 focus:outline-hidden"
+                      className="h-full w-full bg-transparent font-mono font-semibold text-sm text-zinc-950 tabular-nums focus:outline-hidden"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-zinc-900 block mb-2">
+                  <label htmlFor="hero-item-cost" className="text-xs font-semibold text-zinc-900 block mb-2">
                     Item Cost
                   </label>
-                  <div className="relative flex items-center h-9 rounded-lg border border-zinc-300 bg-white px-3 transition-all focus-within:border-[#2b5cfd] focus-within:ring-1 focus-within:ring-[#2b5cfd]">
+                  <div className="relative flex items-center h-10 rounded-lg border border-zinc-300 bg-white px-3 transition-all focus-within:border-[#2b5cfd] focus-within:ring-1 focus-within:ring-[#2b5cfd]">
                     <span className="text-xs font-mono font-semibold text-zinc-400 select-none mr-1.5">$</span>
                     <input
+                      id="hero-item-cost"
                       type="number"
+                      min="0"
+                      step="0.01"
                       value={cost}
                       onChange={(e) => setCost(Math.max(0, parseFloat(e.target.value) || 0))}
-                      className="w-full bg-transparent font-mono font-semibold text-sm text-zinc-950 focus:outline-hidden"
+                      className="h-full w-full bg-transparent font-mono font-semibold text-sm text-zinc-950 tabular-nums focus:outline-hidden"
                     />
                   </div>
                 </div>
@@ -194,7 +200,7 @@ export function HeroShowcaseCard() {
                     type="button"
                     onClick={() => setPrice(p)}
                     className={cn(
-                      "h-8 px-3 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer flex items-center justify-center",
+                      "h-9 px-3 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer flex items-center justify-center active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40",
                       price === p
                         ? "bg-[#2b5cfd]/10 text-[#2b5cfd] border-[#2b5cfd]/30"
                         : "bg-white border-zinc-200/90 text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950"
@@ -206,7 +212,14 @@ export function HeroShowcaseCard() {
               </div>
 
               {/* Optional Fee Toggle */}
-              <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={extraToggle}
+                aria-label="Toggle optional platform fee"
+                onClick={() => setExtraToggle(!extraToggle)}
+                className="w-full text-left rounded-xl border border-zinc-200/80 bg-zinc-50/70 px-4 py-2 flex items-center justify-between gap-4 cursor-pointer hover:border-zinc-300 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+              >
                 <div className="min-w-0">
                   <span className="text-xs font-semibold text-zinc-900 block truncate">
                     {activePlatform === "etsy" && "Include 15% Offsite Ads"}
@@ -220,14 +233,10 @@ export function HeroShowcaseCard() {
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={extraToggle}
-                  aria-label="Toggle optional platform fee"
-                  onClick={() => setExtraToggle(!extraToggle)}
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                    "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                     extraToggle ? "bg-[#2b5cfd]" : "bg-zinc-300"
                   )}
                 >
@@ -237,8 +246,8 @@ export function HeroShowcaseCard() {
                       extraToggle ? "translate-x-4" : "translate-x-0"
                     )}
                   />
-                </button>
-              </div>
+                </span>
+              </button>
             </div>
           </div>
 

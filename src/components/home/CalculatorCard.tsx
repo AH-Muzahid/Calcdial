@@ -27,7 +27,7 @@ export function CalculatorCard({
         "group relative isolate flex items-center justify-between overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] select-none transform-gpu",
         "transition-all duration-200 ease-out",
         "hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)]",
-        "active:translate-y-0",
+        "active:translate-y-0 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40",
         className
       )}
     >

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
-import { Search, BookOpen, Shirt, ArrowLeftRight, CreditCard, ArrowRight } from "lucide-react";
+import { Search, BookOpen, Shirt, ArrowLeftRight, CreditCard, ArrowRight, Tag } from "lucide-react";
 import { GUIDES } from "@/data/tools-registry";
 
 interface PaletteItem {
@@ -92,6 +92,17 @@ const CALCULATORS_LIST: PaletteItem[] = [
       </div>
     ),
   },
+  {
+    id: "ebay",
+    title: "eBay Fee Calculator (2026)",
+    subtitle: "Final Value Fee tiers, $0.40 per-order fee & promoted ads",
+    href: "/tools/ebay-fee-calculator",
+    icon: (
+      <div className="flex size-8 items-center justify-center rounded-lg bg-[#0064D2]/10 text-[#0064D2] shrink-0">
+        <Tag className="size-4" />
+      </div>
+    ),
+  },
 ];
 
 export function CommandMenu() {
@@ -167,12 +178,12 @@ export function CommandMenu() {
 
       {/* Modern Spotlight Dialog */}
       <div
-        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_24px_64px_-12px_rgba(0,0,0,0.35)] animate-in zoom-in-95 duration-150 z-10 font-sans"
+        className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_20px_48px_-12px_rgba(0,0,0,0.18)] animate-in zoom-in-95 duration-150 z-10 font-sans"
         onClick={(e) => e.stopPropagation()}
       >
         <Command className="flex flex-col w-full" loop label="Quick Search">
           {/* Header Search Input */}
-          <div className="flex items-center border-b border-zinc-100 px-4 py-3.5 gap-3 bg-white">
+          <div className="flex items-center border-b border-zinc-100 px-4 py-4 gap-3 bg-white">
             <Search className="size-5 text-zinc-400 shrink-0" />
             <Command.Input
               autoFocus
@@ -181,13 +192,13 @@ export function CommandMenu() {
               placeholder="Search 80+ calculators, platforms, or guides..."
               className="w-full bg-transparent text-sm sm:text-base font-semibold text-zinc-950 placeholder:text-zinc-400 focus:outline-hidden"
             />
-            <kbd className="hidden sm:inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100/80 px-2 py-0.5 text-[10px] font-mono font-semibold text-zinc-500 shadow-2xs">
+            <kbd className="hidden sm:inline-flex items-center rounded-md border border-zinc-200 bg-zinc-100/80 px-2 py-0.5 text-xs font-mono font-semibold text-zinc-500 shadow-2xs">
               ESC
             </kbd>
           </div>
 
           {/* Results List with Clean Custom Scrollbar */}
-          <Command.List className="max-h-[380px] overflow-y-auto px-2 py-2.5 focus:outline-hidden custom-scroll">
+          <Command.List className="max-h-[380px] overflow-y-auto px-2 py-2 focus:outline-hidden custom-scroll">
             <Command.Empty className="py-12 px-4 text-center">
               <Search className="size-8 text-zinc-300 mx-auto mb-2" />
               <p className="text-sm font-semibold text-zinc-800">
@@ -201,7 +212,7 @@ export function CommandMenu() {
             {/* Calculators Group */}
             <Command.Group
               heading="Calculators &amp; Tools"
-              className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-zinc-400 [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider"
+              className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-zinc-400 [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider"
             >
               {CALCULATORS_LIST.map((tool) => (
                 <Command.Item
@@ -230,7 +241,7 @@ export function CommandMenu() {
             {/* Guides Group */}
             <Command.Group
               heading="Seller Guides"
-              className="mt-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-zinc-400 [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider"
+              className="mt-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:text-zinc-400 [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider"
             >
               {GUIDES.map((guide) => (
                 <Command.Item
@@ -260,18 +271,18 @@ export function CommandMenu() {
           </Command.List>
 
           {/* Clean Minimal Keyboard Navigation Footer */}
-          <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/80 px-4 py-2.5 text-xs text-zinc-500 font-sans">
-            <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-mono text-zinc-600 font-semibold shadow-2xs">↑↓</kbd>
-                <span className="text-[11px]">Navigate</span>
+          <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/80 px-4 py-2 text-xs text-zinc-500 font-sans">
+            <div className="flex items-center gap-4">
+              <span className="flex items-center gap-2">
+                <kbd className="rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-mono text-zinc-600 font-semibold shadow-2xs">↑↓</kbd>
+                <span className="text-xs">Navigate</span>
               </span>
-              <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-mono text-zinc-600 font-semibold shadow-2xs">↵</kbd>
-                <span className="text-[11px]">Select</span>
+              <span className="flex items-center gap-2">
+                <kbd className="rounded border border-zinc-200 bg-white px-2 py-0.5 text-xs font-mono text-zinc-600 font-semibold shadow-2xs">↵</kbd>
+                <span className="text-xs">Select</span>
               </span>
             </div>
-            <span className="text-[11px] text-zinc-400">ESC to close</span>
+            <span className="text-xs text-zinc-400">ESC to close</span>
           </div>
         </Command>
       </div>

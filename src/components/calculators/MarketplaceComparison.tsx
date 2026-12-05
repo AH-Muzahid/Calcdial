@@ -23,18 +23,28 @@ const CURRENCIES: CurrencyConfig[] = [
   { value: "gbp", label: "GBP (£)", symbol: "£" },
   { value: "eur", label: "EUR (€)", symbol: "€" },
   { value: "aud", label: "AUD (A$)", symbol: "A$" },
+  { value: "inr", label: "INR (₹)", symbol: "₹" },
 ];
 
 export function sumFees(rows: { label: string; amount: number }[]): number {
   return Number(rows.reduce((s, r) => s + r.amount, 0).toFixed(2));
 }
 
-export function MarketplaceComparison({ isEmbed = false }: { isEmbed?: boolean }) {
+export function MarketplaceComparison({
+  initialCurrency = "usd",
+  isEmbed = false,
+}: {
+  initialCurrency?: string;
+  isEmbed?: boolean;
+}) {
   // Input states (strings for comfortable typing)
   const [itemPriceStr, setItemPriceStr] = useState("50.00");
   const [productCostStr, setProductCostStr] = useState("20.00");
   const [shippingBuyerStr, setShippingBuyerStr] = useState("5.00");
-  const [currency, setCurrency] = useState("usd");
+  const [currency, setCurrency] = useState(() => {
+    const normalized = initialCurrency.toLowerCase();
+    return CURRENCIES.some((c) => c.value === normalized) ? normalized : "usd";
+  });
 
   // Advanced settings toggle
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -339,7 +349,7 @@ export function MarketplaceComparison({ isEmbed = false }: { isEmbed?: boolean }
         </div>
 
         {showAdvanced && (
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 bg-zinc-50 rounded-xl border border-zinc-200/80 animate-in fade-in duration-150">
+            <div className="mt-3.5 pt-3.5 border-t border-zinc-100 grid grid-cols-1 sm:grid-cols-3 gap-3 animate-in fade-in duration-150">
               <label className="min-h-11 flex items-center gap-2 cursor-pointer text-xs font-medium text-zinc-800">
                 <input
                   type="checkbox"

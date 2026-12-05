@@ -13,6 +13,7 @@ export const MOBILE_TOOL_CATEGORIES = [
     title: "Marketplace & Seller Fees",
     tools: [
       { slug: "etsy-fee-calculator", name: "Etsy Fee Calculator", shortName: "Etsy Fees" },
+      { slug: "ebay-fee-calculator", name: "eBay Fee Calculator", shortName: "eBay Fees" },
       { slug: "tiktok-shop-fee-calculator", name: "TikTok Shop Fees", shortName: "TikTok Shop" },
       { slug: "pod-profit-calculator", name: "Print-on-Demand Profit", shortName: "POD Profit" },
     ],

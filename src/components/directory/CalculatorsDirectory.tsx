@@ -28,7 +28,7 @@ export const CALCULATORS: CalculatorItem[] = [
     categoryLabel: "Marketplace",
     href: "/tools/etsy-fee-calculator",
     icon: (
-      <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl bg-[#F1641E] text-white shrink-0 shadow-2xs font-serif font-black text-lg sm:text-xl select-none">
+      <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl bg-[#c2410c] text-white shrink-0 shadow-2xs font-sans font-semibold text-base select-none">
         E
       </div>
     ),
@@ -135,11 +135,25 @@ export const CALCULATORS: CalculatorItem[] = [
       </div>
     ),
   },
+  {
+    id: "ebay",
+    slug: "ebay-fee-calculator",
+    title: "eBay Fee Calculator",
+    subtitle: "Calculate 2026 US final value fees by category, $0.30/$0.40 per-order fee & promoted ads.",
+    category: "marketplace",
+    categoryLabel: "Marketplace",
+    href: "/tools/ebay-fee-calculator",
+    icon: (
+      <div className="flex size-9 sm:size-10 items-center justify-center rounded-xl bg-[#0064D2] text-white shrink-0 shadow-2xs font-bold text-sm select-none">
+        eB
+      </div>
+    ),
+  },
 ];
 
 const CATEGORIES = [
   { id: "all", label: "All Calculators" },
-  { id: "marketplace", label: "Marketplaces (Etsy, TikTok)" },
+  { id: "marketplace", label: "Marketplaces (Etsy, eBay, TikTok)" },
   { id: "ecommerce", label: "E-Commerce (Shopify)" },
   { id: "pod", label: "Print-on-Demand (POD)" },
   { id: "payments", label: "Payment Gateways" },
@@ -159,19 +173,21 @@ const POPULAR_PRESETS = [
   {
     platform: "Shopify Presets",
     items: [
-      { label: "Basic Plan (2.9% + $0.30)", href: "/tools/shopify-profit-calculator-basic" },
-      { label: "Shopify Plan (2.7% + $0.30)", href: "/tools/shopify-profit-calculator-shopify" },
-      { label: "Advanced Plan (2.5% + $0.30)", href: "/tools/shopify-profit-calculator-advanced" },
-      { label: "External Gateway (+2% Surcharge)", href: "/tools/shopify-profit-calculator-external" },
+      { label: "Shopify Payments (2.9% + $0.30)", href: "/tools/shopify-profit-calculator-shopify-payments" },
+      { label: "Stripe on Shopify (+2% Surcharge)", href: "/tools/shopify-profit-calculator-stripe" },
+      { label: "PayPal on Shopify (+2% Surcharge)", href: "/tools/shopify-profit-calculator-paypal" },
+      { label: "Klarna on Shopify (5.99% + $0.30)", href: "/tools/shopify-profit-calculator-klarna" },
     ],
   },
   {
-    platform: "TikTok & Payment Presets",
+    platform: "TikTok, eBay & Payments",
     items: [
+      { label: "eBay General Categories (13.6% + $0.40)", href: "/tools/ebay-fee-calculator-general" },
+      { label: "eBay Electronics Store (9.35%)", href: "/tools/ebay-fee-calculator-electronics" },
+      { label: "eBay Sneakers $150+ (8% + $0 Fixed)", href: "/tools/ebay-fee-calculator-sneakers" },
       { label: "TikTok Beauty & Health (6%)", href: "/tools/tiktok-shop-fee-calculator-beauty" },
       { label: "TikTok Electronics (5%)", href: "/tools/tiktok-shop-fee-calculator-electronics" },
       { label: "Stripe vs PayPal Direct Fee", href: "/tools/stripe-vs-paypal-fee-calculator" },
-      { label: "Invoice Gross-Up Target", href: "/tools/stripe-vs-paypal-fee-calculator" },
     ],
   },
 ];
@@ -207,14 +223,14 @@ export function CalculatorsDirectory() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by platform, payment rate, or fee type..."
-            className="w-full h-11 sm:h-12 rounded-xl border border-zinc-200/90 bg-white pl-10 pr-9 text-xs sm:text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:outline-hidden focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 shadow-xs transition-all"
+            className="w-full h-11 sm:h-12 rounded-xl border border-zinc-200/90 bg-white pl-10 pr-9 text-xs sm:text-sm font-medium text-zinc-950 placeholder:text-zinc-400 focus:outline-hidden focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 shadow-xs transition-colors"
           />
           <Search className="absolute left-3.5 top-3.5 size-4 sm:size-4.5 text-zinc-400 pointer-events-none" />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 top-3 sm:top-3.5 text-zinc-400 hover:text-zinc-700 cursor-pointer p-0.5"
+              className="absolute right-3 top-3 sm:top-3.5 rounded-md text-zinc-400 hover:text-zinc-700 cursor-pointer p-1 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
               aria-label="Clear search query"
             >
               <X className="size-4" />
@@ -223,8 +239,8 @@ export function CalculatorsDirectory() {
         </div>
 
         {/* Category Pills & Count */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-0.5">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2">
             {CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
@@ -233,7 +249,7 @@ export function CalculatorsDirectory() {
                   type="button"
                   onClick={() => setSelectedCategory(cat.id)}
                   className={cn(
-                    "px-3.5 sm:px-4 py-2 min-h-11 flex items-center justify-center rounded-lg text-xs font-bold transition-all cursor-pointer select-none",
+                    "px-4 py-2 min-h-11 flex items-center justify-center rounded-lg text-xs font-bold transition-colors cursor-pointer select-none active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40",
                     isActive
                       ? "bg-[#2b5cfd] text-white shadow-sm shadow-blue-500/25 ring-1 ring-[#1b3cb5]"
                       : "bg-white text-zinc-700 border border-zinc-200/90 hover:bg-zinc-50 hover:text-zinc-950 hover:border-zinc-300"
@@ -253,7 +269,7 @@ export function CalculatorsDirectory() {
 
       {/* Clean Calculator Cards Grid */}
       {filteredCalculators.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4.5 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {filteredCalculators.map((calc) => (
             <CalculatorCard
               key={calc.id}
@@ -283,7 +299,7 @@ export function CalculatorsDirectory() {
               setSearchQuery("");
               setSelectedCategory("all");
             }}
-            className="inline-flex items-center text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer"
+            className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           >
             Clear filters
           </button>
@@ -296,29 +312,29 @@ export function CalculatorsDirectory() {
       </div>
 
       {/* Popular Scenarios & Country Presets Jump Chips */}
-      <section className="rounded-xl border border-zinc-200/80 bg-white p-4.5 sm:p-6 shadow-xs">
-        <div className="pb-3.5 mb-4 border-b border-zinc-100">
+      <section className="rounded-xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-xs">
+        <div className="pb-4 mb-4 border-b border-zinc-100">
           <h2 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
-            Popular Presets & Quick Scenarios
+            Popular Presets &amp; Quick Scenarios
           </h2>
-          <p className="text-xs text-zinc-500 mt-0.5">
+          <p className="text-xs text-zinc-500 mt-1">
             Instant shortcuts to pre-configured regional rates, category rules, and payment modes.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {POPULAR_PRESETS.map((group) => (
             <div key={group.platform} className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block font-mono">
+              <span className="text-xs font-semibold text-zinc-500 block font-mono">
                 {group.platform}
               </span>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
                     prefetch={false}
-                    className="text-[11px] font-medium text-zinc-700 hover:text-blue-600 bg-zinc-50 hover:bg-blue-50/70 border border-zinc-200/70 hover:border-blue-200 rounded-lg px-2.5 py-1 transition-colors"
+                    className="inline-flex min-h-9 items-center text-xs font-medium text-zinc-700 hover:text-blue-600 bg-zinc-50 hover:bg-blue-50/70 border border-zinc-200/70 hover:border-blue-200 rounded-lg px-3 py-1.5 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
                   >
                     {item.label}
                   </Link>

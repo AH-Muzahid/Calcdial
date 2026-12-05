@@ -81,8 +81,8 @@ export function InputField({
                 onClick={() => onChange(preset)}
                 className={`min-h-11 min-w-11 px-3 py-2 rounded-lg text-xs font-mono transition-colors cursor-pointer flex items-center justify-center ${
                   isSelected
-                    ? "bg-blue-600 text-white font-semibold shadow-xs"
-                    : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-950"
+                    ? "border border-blue-500/50 bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-500/20"
+                    : "border border-zinc-200 bg-zinc-50/70 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950"
                 }`}
               >
                 {displayVal}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
 export interface BreadcrumbItem {
   label: string;
@@ -8,17 +9,17 @@ export interface BreadcrumbItem {
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-2 text-xs font-sans text-zinc-700 font-semibold print:hidden overflow-x-auto no-scrollbar whitespace-nowrap">
-      <ol className="flex items-center space-x-2">
+      <ol className="flex items-center gap-2">
         <li className="shrink-0">
-          <Link href="/" prefetch={false} className="hover:text-zinc-950 transition-colors">
+          <Link href="/" prefetch={false} className="inline-flex min-h-8 items-center hover:text-zinc-950 transition-colors">
             Home
           </Link>
         </li>
         {items.map((item, index) => (
-          <li key={index} className="flex items-center space-x-2 shrink-0">
-            <span className="text-zinc-500 select-none">&gt;</span>
+          <li key={index} className="flex items-center gap-2 shrink-0">
+            <ChevronRight className="size-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
             {item.href ? (
-              <Link href={item.href} prefetch={false} className="hover:text-zinc-950 transition-colors">
+              <Link href={item.href} prefetch={false} className="inline-flex min-h-8 items-center hover:text-zinc-950 transition-colors">
                 {item.label}
               </Link>
             ) : (

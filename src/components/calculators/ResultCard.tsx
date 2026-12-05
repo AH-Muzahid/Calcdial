@@ -261,9 +261,9 @@ export function ResultCard({
       {/* Itemized Fee Breakdown Table (Calculator.net Style) */}
       <div className="mt-5 border-t border-zinc-100 pt-4">
         <div className="flex items-center justify-between mb-3">
-          <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500">
             Itemized Deductions Table
-          </h4>
+          </p>
           <span className="text-[10px] font-mono text-zinc-400">Rate / Amount</span>
         </div>
 

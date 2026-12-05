@@ -87,6 +87,56 @@ export const GUIDES_LIST: GuideDirectoryItem[] = [
     categoryLabel: "Payments & Invoicing",
     type: "tax",
   },
+  {
+    slug: "etsy-regulatory-operating-fee-by-country-2026",
+    title: "Etsy Regulatory Operating Fee by Country (2026 Rates & Math)",
+    description:
+      "June 2026 Etsy regulatory rates across UK (0.48%), France (1.14%), Italy (0.80%), Spain (0.88%), Canada, Hungary, Türkiye, and Vietnam.",
+    readTime: "7 min read",
+    category: "marketplaces",
+    categoryLabel: "Marketplaces",
+    type: "etsy",
+  },
+  {
+    slug: "etsy-10000-offsite-ads-threshold-guide",
+    title: "Etsy $10,000 Offsite Ads Threshold: Mandatory Lock-In Math",
+    description:
+      "How Etsy's 12% lifetime Offsite Ads lock-in works once your trailing 365-day sales cross $10,000, plus SKU repricing math.",
+    readTime: "7 min read",
+    category: "pricing",
+    categoryLabel: "Pricing & Margins",
+    type: "etsy",
+  },
+  {
+    slug: "printify-vs-printful-profit-margin-2026",
+    title: "Printify vs. Printful Profit Margins in 2026 (Real Unit Math)",
+    description:
+      "Head-to-head t-shirt and hoodie margin breakdown comparing Printify vs. Printful base costs on Etsy and Shopify.",
+    readTime: "7 min read",
+    category: "comparisons",
+    categoryLabel: "Comparisons",
+    type: "margin",
+  },
+  {
+    slug: "tiktok-shop-refund-fee-and-return-losses-2026",
+    title: "TikTok Shop Refund Fees & Return Margin Math for Sellers (2026)",
+    description:
+      "How TikTok's 20% refund administration fee (max $5/item) and non-refundable 1.8% + $0.30 processing affect return losses.",
+    readTime: "6 min read",
+    category: "marketplaces",
+    categoryLabel: "Marketplaces",
+    type: "tiktok",
+  },
+  {
+    slug: "shopify-paypal-2-percent-transaction-fee-trap",
+    title: "Shopify PayPal 2% Transaction Fee Trap & Plan Break-Even Math",
+    description:
+      "Why Shopify Basic charges an extra 2.0% on PayPal and Stripe orders (5.49% + $0.49 total) and when upgrading plans pays off.",
+    readTime: "6 min read",
+    category: "payments",
+    categoryLabel: "Payments & Invoicing",
+    type: "shopify",
+  },
 ];
 
 const CATEGORIES = [

@@ -111,7 +111,7 @@ export function Header() {
             type="button"
             onClick={triggerGlobalSearch}
             className={cn(
-              "size-9 flex items-center justify-center rounded-lg transition-colors cursor-pointer",
+              "size-9 flex items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/50",
               isDarkNavbar
                 ? "text-white/80 hover:text-white hover:bg-white/10"
                 : "text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100"
@@ -127,7 +127,7 @@ export function Header() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className={cn(
-              "size-9 md:hidden flex items-center justify-center rounded-lg transition-colors cursor-pointer",
+              "size-9 md:hidden flex items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/50",
               isDarkNavbar
                 ? "text-white/80 hover:text-white hover:bg-white/10"
                 : "text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100"
@@ -160,7 +160,7 @@ export function Header() {
                 <Search className="size-4 text-zinc-400" />
                 <span>Search tools, fees, guides...</span>
               </div>
-              <span className="rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 text-[10px] font-mono text-zinc-400">
+              <span className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-xs font-mono text-zinc-500">
                 ⌘K
               </span>
             </button>

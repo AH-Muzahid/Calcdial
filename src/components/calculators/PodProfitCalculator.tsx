@@ -201,18 +201,18 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
 
   return (
     <div className="w-full">
-      {/* Outer Calculator Shell — Flat, Clean, Zero Gradients */}
-      <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-sm">
-        {/* Top Control Bar: Mode Switcher & Reset */}
-        <div className="flex flex-wrap items-center justify-between pb-4 mb-4 border-b border-zinc-100 gap-2">
+      {/* Single Outer Calculator Shell — Flat, Zero Card-in-Card Nesting */}
+      <div className="rounded-xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-xs">
+        {/* Top Control Bar: Mode Switcher & Currency */}
+        <div className="flex flex-wrap items-center justify-between pb-4 mb-5 border-b border-zinc-200/70 gap-3">
           <div className="inline-flex rounded-lg bg-zinc-100 p-1 text-xs font-sans font-semibold">
             <button
               type="button"
               onClick={() => setCalcMode("standard")}
               className={cn(
-                "min-h-11 px-3.5 py-2 rounded-md transition-all cursor-pointer text-xs flex items-center justify-center gap-1.5",
+                "min-h-10 px-3.5 py-2 rounded-md transition-colors cursor-pointer text-xs flex items-center justify-center gap-1.5",
                 calcMode === "standard"
-                  ? "bg-[#2b5cfd] text-white font-bold shadow-2xs"
+                  ? "bg-white text-blue-700 font-semibold shadow-2xs ring-1 ring-zinc-200/80"
                   : "text-zinc-600 hover:text-zinc-950"
               )}
             >
@@ -222,9 +222,9 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
               type="button"
               onClick={() => setCalcMode("target")}
               className={cn(
-                "min-h-11 px-3.5 py-2 rounded-md transition-all cursor-pointer text-xs flex items-center justify-center gap-1.5",
+                "min-h-10 px-3.5 py-2 rounded-md transition-colors cursor-pointer text-xs flex items-center justify-center gap-1.5",
                 calcMode === "target"
-                  ? "bg-[#2b5cfd] text-white font-bold shadow-2xs"
+                  ? "bg-white text-blue-700 font-semibold shadow-2xs ring-1 ring-zinc-200/80"
                   : "text-zinc-600 hover:text-zinc-950"
               )}
             >
@@ -239,21 +239,21 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
           </div>
         </div>
 
-        {/* 2-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        {/* 2-Column Responsive Layout: Flat Inputs (Left) | Tonal Summary (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* ========================================================= */}
-          {/* LEFT CARD: Pricing & Production Costs Inputs              */}
+          {/* LEFT PANE: Pricing & Production Costs (Zero Outer Box)    */}
           {/* ========================================================= */}
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/50 p-4 sm:p-5">
-            <div className="space-y-3.5">
-              <div className="flex items-center justify-between pb-2 border-b border-zinc-200/70">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <div className="flex flex-col justify-between pb-5 lg:pb-0 border-b lg:border-b-0 lg:pr-6 lg:border-r border-zinc-200/70">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
                   {calcMode === "standard" ? "Pricing & Production Costs" : "Target Margin Goal"}
                 </span>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="size-11 min-h-11 min-w-11 inline-flex items-center justify-center rounded-md text-zinc-400 hover:text-zinc-900 hover:bg-zinc-200/60 transition-colors cursor-pointer"
+                  className="size-10 min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
                   title="Reset to defaults"
                   aria-label="Reset to defaults"
                 >
@@ -306,7 +306,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                             else if (!priceStr) setPriceStr("0.00");
                           }}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -331,31 +331,29 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                             else if (!baseCostStr) setBaseCostStr("0.00");
                           }}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Presets — Single line horizontal row without wrapping, NO redundant "Presets:" label */}
-                  <div className="overflow-x-auto no-scrollbar py-1">
-                    <div className="flex items-center gap-1.5 whitespace-nowrap">
-                      {PRESETS.map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setPriceStr(p.toString())}
-                          className={cn(
-                            "px-3 py-2 min-h-11 min-w-11 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer shrink-0 flex items-center justify-center",
-                            salePrice === p
-                              ? "bg-[#2b5cfd] text-white shadow-xs font-bold"
-                              : "bg-white border border-zinc-200/90 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-                          )}
-                        >
-                          ${p}
-                        </button>
-                      ))}
-                    </div>
+                  {/* Presets — Responsive wrap so no pill clips on 375px mobile */}
+                  <div className="flex flex-wrap items-center gap-1.5 py-0.5">
+                    {PRESETS.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setPriceStr(p.toString())}
+                        className={cn(
+                          "px-3 py-1.5 min-h-10 min-w-11 rounded-lg border text-xs font-mono transition-colors cursor-pointer flex items-center justify-center",
+                          salePrice === p
+                            ? "border-blue-500/50 bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-500/20"
+                            : "border-zinc-200 bg-zinc-50/70 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 font-medium"
+                        )}
+                      >
+                        ${p}
+                      </button>
+                    ))}
                   </div>
 
                   {/* 2-Column Row: Buyer Shipping & Provider Shipping (1 col on mobile, 2 cols on sm+) */}
@@ -375,7 +373,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                           value={shippingChargedStr}
                           onChange={(e) => setShippingChargedStr(e.target.value)}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -395,7 +393,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                           value={providerShippingStr}
                           onChange={(e) => setProviderShippingStr(e.target.value)}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -403,10 +401,10 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                 </>
               ) : (
                 /* Target Margin Mode */
-                <div className="space-y-3">
-                  <div className="rounded-lg border border-zinc-200/80 bg-white p-3 space-y-2">
+                <div className="space-y-3.5">
+                  <div className="space-y-2">
                     <span className="text-xs font-bold text-zinc-900 block">Desired Net Profit Margin</span>
-                    <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                    <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">%</span>
                       <input
                         type="number"
@@ -416,7 +414,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                         value={targetMarginStr}
                         onChange={(e) => setTargetMarginStr(e.target.value)}
                         placeholder="35"
-                        className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                        className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -430,7 +428,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                           type="number"
                           value={baseCostStr}
                           onChange={(e) => setBaseCostStr(e.target.value)}
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -442,7 +440,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                           type="number"
                           value={providerShippingStr}
                           onChange={(e) => setProviderShippingStr(e.target.value)}
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -450,57 +448,59 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                 </div>
               )}
 
-              {/* Marketing Ad Spend Toggle Card */}
-              <div className="rounded-lg border border-zinc-200/80 bg-white p-2.5 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <span className="text-xs font-bold text-zinc-900 block truncate">
-                    Include Marketing Ad Spend per Order
-                  </span>
-                  <span className="text-[10px] text-zinc-500 font-sans block truncate">
-                    Etsy Ads or Social Media CAC
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={includeAds}
-                  onClick={() => setIncludeAds(!includeAds)}
-                  className={cn(
-                    "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
-                    includeAds ? "bg-blue-600" : "bg-zinc-200"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out",
-                      includeAds ? "translate-x-4" : "translate-x-0"
-                    )}
-                  />
-                </button>
-              </div>
-
-              {includeAds && (
-                <div className="flex items-center justify-between text-xs px-2.5 py-1.5 bg-white rounded-lg border border-zinc-200/70">
-                  <span className="text-zinc-700 font-semibold">Ad Spend per Order:</span>
-                  <div className="relative flex items-center w-28 h-8 rounded-md border border-zinc-300 bg-white px-2">
-                    <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
-                    <input
-                      type="number"
-                      value={adSpendStr}
-                      onChange={(e) => setAdSpendStr(e.target.value)}
-                      className="w-full bg-transparent font-mono font-bold text-xs text-zinc-950 focus:outline-hidden"
-                    />
+              {/* Marketing Ad Spend Flat Row */}
+              <div className="pt-3 border-t border-zinc-100 space-y-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-zinc-900 block truncate">
+                      Include Marketing Ad Spend per Order
+                    </span>
+                    <span className="text-[11px] text-zinc-500 font-sans block truncate">
+                      Etsy Ads or Social Media CAC
+                    </span>
                   </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={includeAds}
+                    onClick={() => setIncludeAds(!includeAds)}
+                    className={cn(
+                      "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                      includeAds ? "bg-blue-600" : "bg-zinc-200"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out",
+                        includeAds ? "translate-x-4" : "translate-x-0"
+                      )}
+                    />
+                  </button>
                 </div>
-              )}
+
+                {includeAds && (
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <span className="text-zinc-600 font-medium">Ad Spend per Order:</span>
+                    <div className="relative flex items-center w-28 h-9 rounded-lg border border-zinc-300 bg-white px-2.5 focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+                      <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
+                      <input
+                        type="number"
+                        value={adSpendStr}
+                        onChange={(e) => setAdSpendStr(e.target.value)}
+                        className="w-full bg-transparent font-mono font-bold text-xs text-zinc-950 focus:outline-hidden"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
           {/* ========================================================= */}
-          {/* RIGHT CARD: Live Results Card                             */}
+          {/* RIGHT PANE: Live Results Tonal Panel (No Double Borders)  */}
           {/* ========================================================= */}
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 sm:p-5">
+          <div className="flex flex-col justify-between rounded-xl bg-zinc-50/80 p-4 sm:p-5">
             {calcMode === "standard" ? (
               <div>
                 <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-200/70">
@@ -614,7 +614,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                   <button
                     type="button"
                     onClick={() => setShowItemized(!showItemized)}
-                    className="w-full min-h-11 flex items-center justify-between py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition-colors cursor-pointer border-t border-zinc-200/60"
+                    className="w-full min-h-11 flex items-center justify-between px-4 py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition-colors cursor-pointer border-t border-zinc-200/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
                   >
                     <span>Itemized Cost Details</span>
                     {showItemized ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
@@ -648,16 +648,16 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
               /* Target Margin Results */
               <div>
                 <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-200/70">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
                     Recommended Retail Price
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#2b5cfd]">
+                  <span className="text-xs font-mono font-bold text-zinc-900">
                     Target {reverseAnalysis.netMarginPct.toFixed(1)}% margin
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-mono tracking-tight text-blue-600 tabular-nums">
+                  <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-mono tracking-tight text-zinc-950 tabular-nums">
                     {formatMoney(recommendedPrice, "$")}
                   </div>
                   <span className="text-[11px] text-zinc-500 font-sans block mt-0.5 tabular-nums">
@@ -682,7 +682,7 @@ Calculated via CalcDial (https://calcdial.com/tools/pod-profit-calculator)`;
                     setPriceStr(recommendedPrice.toFixed(2));
                     setCalcMode("standard");
                   }}
-                  className="w-full py-2.5 px-3 min-h-11 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-bold font-sans flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                  className="w-full py-2.5 px-4 min-h-11 rounded-xl border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 text-xs font-semibold font-sans flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Apply {formatMoney(recommendedPrice, "$")} to Standard View</span>
                   <ArrowRight className="size-3.5" />

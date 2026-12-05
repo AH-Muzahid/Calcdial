@@ -196,13 +196,13 @@ export function EtsyFeeCalculator({ initialCountry = "us", isEmbed = false }: Et
     else params.delete("shipping");
     if (offsiteAds) params.set("ads", "true");
     else params.delete("ads");
-    if (country !== "us") params.set("country", country);
+    if (country !== initialCountry.toLowerCase()) params.set("country", country);
     else params.delete("country");
 
     const newQuery = params.toString();
     const newUrl = `${window.location.pathname}${newQuery ? `?${newQuery}` : ""}`;
     window.history.replaceState(null, "", newUrl);
-  }, [price, itemCost, shippingCharged, offsiteAds, country, isEmbed]);
+  }, [price, itemCost, shippingCharged, offsiteAds, country, initialCountry, isEmbed]);
 
   const handleCopySummary = () => {
     trackEvent({
@@ -250,18 +250,18 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
 
   return (
     <div className="w-full">
-      {/* Outer Calculator Shell — Flat, Clean, Zero Gradients */}
-      <div className="rounded-2xl border border-zinc-200/90 bg-white p-4 sm:p-6 shadow-sm">
-        {/* Top Control Bar: Calculation Modes & Reset */}
-        <div className="flex flex-wrap items-center justify-between pb-4 mb-4 border-b border-zinc-100 gap-2">
+      {/* Single Outer Calculator Shell — Flat, Zero Card-in-Card Nesting */}
+      <div className="rounded-xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-xs">
+        {/* Top Control Bar: Calculation Modes & Country */}
+        <div className="flex flex-wrap items-center justify-between pb-4 mb-5 border-b border-zinc-200/70 gap-3">
           <div className="inline-flex rounded-lg bg-zinc-100 p-1 text-xs font-sans font-semibold">
             <button
               type="button"
               onClick={() => setCalcMode("standard")}
               className={cn(
-                "min-h-11 px-3.5 py-2 rounded-md transition-all cursor-pointer text-xs flex items-center justify-center gap-1.5",
+                "min-h-10 px-3.5 py-2 rounded-md transition-colors cursor-pointer text-xs flex items-center justify-center gap-1.5",
                 calcMode === "standard"
-                  ? "bg-[#2b5cfd] text-white font-bold shadow-2xs"
+                  ? "bg-white text-blue-700 font-semibold shadow-2xs ring-1 ring-zinc-200/80"
                   : "text-zinc-600 hover:text-zinc-950"
               )}
             >
@@ -271,9 +271,9 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
               type="button"
               onClick={() => setCalcMode("reverse")}
               className={cn(
-                "min-h-11 px-3.5 py-2 rounded-md transition-all cursor-pointer text-xs flex items-center justify-center gap-1.5",
+                "min-h-10 px-3.5 py-2 rounded-md transition-colors cursor-pointer text-xs flex items-center justify-center gap-1.5",
                 calcMode === "reverse"
-                  ? "bg-[#2b5cfd] text-white font-bold shadow-2xs"
+                  ? "bg-white text-blue-700 font-semibold shadow-2xs ring-1 ring-zinc-200/80"
                   : "text-zinc-600 hover:text-zinc-950"
               )}
             >
@@ -290,21 +290,21 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
           </div>
         </div>
 
-        {/* 2-Column Responsive Layout: Inputs Card (Left) & Results Card (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        {/* 2-Column Responsive Layout: Flat Inputs (Left) | Tonal Summary (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* ========================================================= */}
-          {/* LEFT CARD: Pricing & Cost Inputs                          */}
+          {/* LEFT PANE: Pricing & Cost Inputs (Zero Outer Box)         */}
           {/* ========================================================= */}
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/50 p-4 sm:p-5">
-            <div className="space-y-3.5">
-              <div className="flex items-center justify-between pb-2 border-b border-zinc-200/70">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <div className="flex flex-col justify-between pb-5 lg:pb-0 border-b lg:border-b-0 lg:pr-6 lg:border-r border-zinc-200/70">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-zinc-100">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
                   {calcMode === "standard" ? "Pricing & Cost Inputs" : "Target Goal Inputs"}
                 </span>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="size-11 min-h-11 min-w-11 inline-flex items-center justify-center rounded-md text-zinc-400 hover:text-zinc-900 hover:bg-zinc-200/60 transition-colors cursor-pointer"
+                  className="size-10 min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
                   title="Reset to defaults"
                   aria-label="Reset to defaults"
                 >
@@ -341,7 +341,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                             else if (!priceStr) setPriceStr("0.00");
                           }}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -371,31 +371,29 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                             else if (!costStr) setCostStr("0.00");
                           }}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Quick Preset Buttons — Single line horizontal row without wrapping, NO redundant "Presets:" label */}
-                  <div className="overflow-x-auto no-scrollbar py-1">
-                    <div className="flex items-center gap-1.5 whitespace-nowrap">
-                      {PRESETS.map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setPriceStr(p.toFixed(2))}
-                          className={cn(
-                            "px-3 py-2 min-h-11 min-w-11 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer shrink-0 flex items-center justify-center",
-                            price === p
-                              ? "bg-[#2b5cfd] text-white shadow-xs font-bold"
-                              : "bg-white border border-zinc-200/90 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-                          )}
-                        >
-                          {curr.symbol}{p}
-                        </button>
-                      ))}
-                    </div>
+                  {/* Quick Preset Buttons — Responsive wrap so no pill clips on 375px mobile */}
+                  <div className="flex flex-wrap items-center gap-1.5 py-0.5">
+                    {PRESETS.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => setPriceStr(p.toFixed(2))}
+                        className={cn(
+                          "px-3 py-1.5 min-h-10 min-w-11 rounded-lg border text-xs font-mono transition-colors cursor-pointer flex items-center justify-center",
+                          price === p
+                            ? "border-blue-500/50 bg-blue-50 text-blue-700 font-semibold ring-1 ring-blue-500/20"
+                            : "border-zinc-200 bg-zinc-50/70 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 font-medium"
+                        )}
+                      >
+                        {curr.symbol}{p}
+                      </button>
+                    ))}
                   </div>
 
                   {/* 2-Column Row: Shipping Charged & Actual Postage (1 col on mobile, 2 cols on sm+) */}
@@ -422,7 +420,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                             else if (!shippingStr) setShippingStr("0.00");
                           }}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -449,7 +447,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                             else if (!shippingCostStr) setShippingCostStr("0.00");
                           }}
                           placeholder="0.00"
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -457,17 +455,19 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                 </>
               ) : (
                 /* Reverse Pricing Inputs */
-                <div className="space-y-3">
-                  <div className="rounded-lg border border-zinc-200/80 bg-white p-3 space-y-2">
-                    <div className="flex items-center justify-between">
+                <div className="space-y-3.5">
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-zinc-900">Target Profit Metric</span>
-                      <div className="inline-flex rounded-md bg-zinc-100 p-0.5 text-xs font-semibold">
+                      <div className="inline-flex rounded-lg bg-zinc-100 p-0.5 text-xs font-semibold">
                         <button
                           type="button"
                           onClick={() => setTargetType("dollar")}
                           className={cn(
-                            "px-2.5 py-1 rounded text-[11px] transition-all cursor-pointer",
-                            targetType === "dollar" ? "bg-[#2b5cfd] text-white shadow-2xs font-bold" : "text-zinc-600"
+                            "min-h-9 px-2.5 py-1 rounded-md text-xs transition-colors cursor-pointer",
+                            targetType === "dollar"
+                              ? "bg-white text-blue-700 shadow-2xs ring-1 ring-zinc-200/80 font-semibold"
+                              : "text-zinc-600 hover:text-zinc-950"
                           )}
                         >
                           Net Profit ({curr.symbol})
@@ -476,8 +476,10 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                           type="button"
                           onClick={() => setTargetType("margin")}
                           className={cn(
-                            "px-2.5 py-1 rounded text-[11px] transition-all cursor-pointer",
-                            targetType === "margin" ? "bg-[#2b5cfd] text-white shadow-2xs font-bold" : "text-zinc-600"
+                            "min-h-9 px-2.5 py-1 rounded-md text-xs transition-colors cursor-pointer",
+                            targetType === "margin"
+                              ? "bg-white text-blue-700 shadow-2xs ring-1 ring-zinc-200/80 font-semibold"
+                              : "text-zinc-600 hover:text-zinc-950"
                           )}
                         >
                           Margin (%)
@@ -485,7 +487,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       </div>
                     </div>
 
-                    <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                    <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                         {targetType === "dollar" ? curr.symbol : "%"}
                       </span>
@@ -497,7 +499,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                         value={targetValStr}
                         onChange={(e) => setTargetValStr(e.target.value)}
                         placeholder={targetType === "dollar" ? "15.00" : "30.00"}
-                        className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                        className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -512,7 +514,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                           type="number"
                           value={costStr}
                           onChange={(e) => setCostStr(e.target.value)}
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -524,7 +526,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                           type="number"
                           value={shippingCostStr}
                           onChange={(e) => setShippingCostStr(e.target.value)}
-                          className="w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
+                          className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
                         />
                       </div>
                     </div>
@@ -533,14 +535,14 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
               )}
 
               {/* Toggles: Flat, Clean, No Clutter */}
-              <div className="space-y-2 pt-1">
+              <div className="space-y-2.5 pt-3 border-t border-zinc-100">
                 {/* Toggle 1: Offsite Ads */}
-                <div className="rounded-lg border border-zinc-200/80 bg-white p-2.5 flex items-center justify-between gap-3">
+                <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-zinc-900 block truncate">
                       Include Offsite Ads ({adsTier === 0.15 ? "15%" : "12%"})
                     </span>
-                    <span className="text-[10px] text-zinc-500 font-sans block truncate">
+                    <span className="text-[11px] text-zinc-500 font-sans block truncate">
                       {adsTier === 0.15 ? "15% optional fee (under $10k sales)" : "12% mandatory fee (over $10k sales)"}
                     </span>
                   </div>
@@ -566,28 +568,32 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
 
                 {/* If Offsite Ads ON, select tier */}
                 {offsiteAds && (
-                  <div className="flex items-center justify-between text-xs px-2.5 py-1.5 bg-white rounded-lg border border-zinc-200/60">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
                     <span className="text-zinc-600 font-medium">Offsite Ad Rate:</span>
-                    <div className="inline-flex rounded-md bg-zinc-100 p-0.5">
+                    <div className="inline-flex rounded-lg bg-zinc-100 p-0.5">
                       <button
                         type="button"
                         onClick={() => setAdsTier(0.15)}
                         className={cn(
-                          "px-2 py-0.5 text-[10px] font-bold rounded cursor-pointer transition-all",
-                          adsTier === 0.15 ? "bg-[#2b5cfd] text-white shadow-2xs" : "text-zinc-600 hover:text-zinc-950"
+                          "px-2.5 py-1 text-[11px] font-semibold rounded-md cursor-pointer transition-colors",
+                          adsTier === 0.15
+                            ? "bg-white text-blue-700 shadow-2xs ring-1 ring-zinc-200/80"
+                            : "text-zinc-600 hover:text-zinc-950"
                         )}
                       >
-                        15% (Under $10k · Optional)
+                        15% (&lt;$10k)
                       </button>
                       <button
                         type="button"
                         onClick={() => setAdsTier(0.12)}
                         className={cn(
-                          "px-2 py-0.5 text-[10px] font-bold rounded cursor-pointer transition-all",
-                          adsTier === 0.12 ? "bg-[#2b5cfd] text-white shadow-2xs" : "text-zinc-600 hover:text-zinc-950"
+                          "px-2.5 py-1 text-[11px] font-semibold rounded-md cursor-pointer transition-colors",
+                          adsTier === 0.12
+                            ? "bg-white text-blue-700 shadow-2xs ring-1 ring-zinc-200/80"
+                            : "text-zinc-600 hover:text-zinc-950"
                         )}
                       >
-                        12% (Over $10k · Mandatory)
+                        12% ($10k+)
                       </button>
                     </div>
                   </div>
@@ -597,14 +603,14 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                 <button
                   type="button"
                   onClick={() => setShowAdvanced(!showAdvanced)}
-                  className="w-full flex items-center justify-between py-1.5 px-1 text-xs font-semibold text-zinc-600 hover:text-zinc-950 transition-colors cursor-pointer"
+                  className="w-full min-h-10 flex items-center justify-between pt-2 border-t border-zinc-100 text-xs font-semibold text-zinc-600 hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-zinc-400/40"
                 >
                   <span>{showAdvanced ? "Hide Advanced Options" : "More Options (Tax, Quantity, International)"}</span>
                   {showAdvanced ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
                 </button>
 
                 {showAdvanced && (
-                  <div className="rounded-lg border border-zinc-200/80 bg-white p-3 space-y-2.5">
+                  <div className="pt-2 space-y-2.5">
                     {/* Order Quantity */}
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-zinc-900">Order Quantity</span>
@@ -619,7 +625,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                     </div>
 
                     {/* Sales Tax */}
-                    <div className="flex items-center justify-between text-xs pt-1 border-t border-zinc-100">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-zinc-100">
                       <span className="font-semibold text-zinc-900">Sales Tax Calculation</span>
                       <button
                         type="button"
@@ -641,10 +647,10 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                     </div>
 
                     {/* International */}
-                    <div className="flex items-center justify-between text-xs pt-1 border-t border-zinc-100">
+                    <div className="flex items-center justify-between text-xs pt-2 border-t border-zinc-100">
                       <div>
                         <span className="font-semibold text-zinc-900 block">International Buyer</span>
-                        <span className="text-[10px] text-zinc-500">+1% cross-border processing</span>
+                        <span className="text-[11px] text-zinc-500">+1% cross-border processing</span>
                       </div>
                       <button
                         type="button"
@@ -671,9 +677,9 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
           </div>
 
           {/* ========================================================= */}
-          {/* RIGHT CARD: Live Results Card                             */}
+          {/* RIGHT PANE: Live Results Tonal Panel (No Double Borders)  */}
           {/* ========================================================= */}
-          <div className="flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/70 p-4 sm:p-5">
+          <div className="flex flex-col justify-between rounded-xl bg-zinc-50/80 p-4 sm:p-5">
             {calcMode === "standard" ? (
               <div>
                 <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-200/70">
@@ -787,7 +793,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                   <button
                     type="button"
                     onClick={() => setShowItemized(!showItemized)}
-                    className="w-full min-h-11 flex items-center justify-between py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition-colors cursor-pointer border-t border-zinc-200/60"
+                    className="w-full min-h-11 flex items-center justify-between px-4 py-2 text-xs font-semibold text-zinc-500 hover:text-zinc-950 transition-colors cursor-pointer border-t border-zinc-200/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
                   >
                     <span>Itemized Fee Details</span>
                     {showItemized ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
@@ -827,16 +833,16 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
               /* Reverse Pricing Result */
               <div>
                 <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-zinc-200/70">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
                     Recommended Listing Price
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#2b5cfd]">
+                  <span className="text-xs font-mono font-bold text-zinc-900">
                     Target {reverseResult.estimatedMarginPct.toFixed(1)}% margin
                   </span>
                 </div>
 
                 <div>
-                  <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-mono tracking-tight text-blue-600 tabular-nums">
+                  <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-mono tracking-tight text-zinc-950 tabular-nums">
                     {formatMoney(reverseResult.recommendedPrice, curr.symbol)}
                   </div>
                   <span className="text-[11px] text-zinc-500 font-sans block mt-0.5 tabular-nums">
@@ -865,7 +871,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                     setPriceStr(reverseResult.recommendedPrice.toFixed(2));
                     setCalcMode("standard");
                   }}
-                  className="w-full py-2.5 px-3 min-h-11 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-bold font-sans flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                  className="w-full py-2.5 px-4 min-h-11 rounded-xl border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 active:bg-zinc-200 text-xs font-semibold font-sans flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Apply {formatMoney(reverseResult.recommendedPrice, curr.symbol)} to Standard View</span>
                   <ArrowRight className="size-3.5" />

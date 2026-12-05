@@ -123,7 +123,7 @@ export function StickyResultBar({
           <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
             <div className="flex items-center gap-2">
               <span className={`size-2.5 rounded-full ${isLoss ? "bg-rose-500" : "bg-emerald-500"}`} />
-              <h4 className="text-sm font-bold text-zinc-950">Calculation Breakdown</h4>
+              <p className="text-sm font-bold text-zinc-950">Calculation Breakdown</p>
               {isLoss && (
                 <span className="text-xs font-mono font-bold text-rose-600">
                   (Loss)

@@ -41,9 +41,9 @@ export function AffiliateCallout({
             )}
           </div>
           <div className="min-w-0">
-            <h4 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
+            <h3 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
               {headline}
-            </h4>
+            </h3>
             <p className="mt-1 text-xs sm:text-sm text-zinc-600 leading-normal max-w-xl font-normal">
               {description}
             </p>

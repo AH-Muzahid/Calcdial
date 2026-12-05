@@ -46,7 +46,7 @@ export function ActionButtons({ toolSlug, title }: ActionButtonsProps) {
         <button
           type="button"
           onClick={handleCopyLink}
-          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-sans font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors cursor-pointer"
+          className="flex-1 sm:flex-none h-9 min-h-9 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-sans font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           title="Copy direct link to this calculator"
         >
           {copied ? (
@@ -66,7 +66,7 @@ export function ActionButtons({ toolSlug, title }: ActionButtonsProps) {
         <button
           type="button"
           onClick={handlePrint}
-          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-sans font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors cursor-pointer"
+          className="flex-1 sm:flex-none h-9 min-h-9 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-sans font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           title="Print or Save PDF"
         >
           <Printer className="size-4 text-zinc-500" />
@@ -77,7 +77,7 @@ export function ActionButtons({ toolSlug, title }: ActionButtonsProps) {
         <button
           type="button"
           onClick={() => setShowEmbed(true)}
-          className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 text-xs font-sans font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors cursor-pointer"
+          className="flex-1 sm:flex-none h-9 min-h-9 inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-sans font-medium text-zinc-700 shadow-2xs hover:bg-zinc-50 hover:text-zinc-950 transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           title="Embed this calculator widget on your website"
         >
           <Code className="size-4 text-zinc-500" />
@@ -106,7 +106,7 @@ function EmbedModalCustom({
   onClose: () => void;
 }) {
   const [copied, setCopied] = useState(false);
-  const embedCode = `<iframe src="https://calcdial.com/embed/${toolSlug}" width="100%" height="520" style="border:none;border-radius:12px;overflow:hidden;" title="${title}" loading="lazy"></iframe><p style="font-size:12px;color:#6b7280;text-align:right;">Powered by <a href="https://calcdial.com/tools/${toolSlug}" target="_blank" rel="noopener">CalcDial</a></p>`;
+  const embedCode = `<iframe src="https://calcdial.com/embed/${toolSlug}/" width="100%" height="520" style="border:none;border-radius:12px;overflow:hidden;" title="${title}" loading="lazy"></iframe><p style="font-size:12px;color:#6b7280;text-align:right;">Powered by <a href="https://calcdial.com/tools/${toolSlug}/" target="_blank" rel="noopener">CalcDial</a></p>`;
 
   const copyCode = async () => {
     try {

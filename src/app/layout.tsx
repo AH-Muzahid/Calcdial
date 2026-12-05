@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -67,6 +61,7 @@ export const metadata: Metadata = {
   },
   other: {
     "p:domain_verify": "ea321d2ff2fa1c3b671c40dcc36b977b",
+    "impact-site-verification": "ddf313c6-85a9-4b3e-a57f-d597caae095a",
   },
 };
 
@@ -87,17 +82,38 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${jetbrainsMono.variable} light`}
+      className={`${jetbrainsMono.variable} light`}
       style={{ colorScheme: "light" }}
       suppressHydrationWarning
     >
       <head>
-        {/* Grow by Mediavine Initializer (Must be raw HTML script tag for Grow crawler verification) */}
+        <link
+          rel="preload"
+          href="/fonts/Roobert-Regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/Roobert-Medium.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/Roobert-SemiBold.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {/* Grow by Mediavine Initializer (Must be raw HTML script tag for Grow crawler verification; deferred append after load to protect LCP) */}
         {GROW_SITE_ID && (
           <script
             data-grow-initializer=""
             dangerouslySetInnerHTML={{
-              __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","${GROW_SITE_ID}");var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t);})();`,
+              __html: `!(function(){window.growMe||((window.growMe=function(e){window.growMe._.push(e);}),(window.growMe._=[]));function loadGrow(){var e=document.createElement("script");(e.type="text/javascript"),(e.src="https://faves.grow.me/main.js"),(e.defer=!0),e.setAttribute("data-grow-faves-site-id","${GROW_SITE_ID}");document.head.appendChild(e);}if(document.readyState==="complete"){setTimeout(loadGrow,0);}else{window.addEventListener("load",loadGrow,{once:true});}})();`,
             }}
           />
         )}
@@ -111,11 +127,11 @@ export default function RootLayout({
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
             <Script
               id="google-analytics"
-              strategy="afterInteractive"
+              strategy="lazyOnload"
               dangerouslySetInnerHTML={{
                 __html: `
                   window.dataLayer = window.dataLayer || [];
@@ -132,7 +148,7 @@ export default function RootLayout({
         {GTM_ID && (
           <Script
             id="gtm-container"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
           />
         )}
@@ -141,7 +157,7 @@ export default function RootLayout({
         {CLARITY_ID && (
           <Script
             id="microsoft-clarity"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             dangerouslySetInnerHTML={{
               __html: `
                 (function(c,l,a,r,i,t,y){
@@ -158,7 +174,7 @@ export default function RootLayout({
         {AD_NETWORK === "adsense" && ADSENSE_ID && (
           <Script
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             crossOrigin="anonymous"
           />
         )}

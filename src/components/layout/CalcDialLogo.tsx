@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export function CalcDialLogo({ className = "", isDark = false }: { className?: string; isDark?: boolean }) {
   return (
-    <Link href="/" className={`group inline-flex items-center gap-2.5 ${className}`}>
+    <Link href="/" prefetch={false} className={`group inline-flex items-center gap-2.5 ${className}`}>
       <div className="relative size-9 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
         <Image
           src="/apple-touch-icon.png?v=2"
@@ -16,7 +16,7 @@ export function CalcDialLogo({ className = "", isDark = false }: { className?: s
       </div>
 
       <span className={`text-xl font-bold tracking-tight font-sans transition-colors ${isDark ? "text-white" : "text-zinc-950"}`}>
-        Calc<span className="text-[#2b5cfd]">Dial</span>
+        Calc<span className={isDark ? "text-[#6baaff]" : "text-[#2b5cfd]"}>Dial</span>
       </span>
     </Link>
   );
