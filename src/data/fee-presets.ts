@@ -258,10 +258,24 @@ export const PAYMENT_CURRENCY_PRESETS: FeePreset[] = [
   { id: "mxn", platform: "stripe", country: "Mexico", currency: "MXN", currencySymbol: "Mex$", fees: { domesticRate: 3.6, domesticFixed: 3.00, intlRate: 1.5, fxRate: 1.0 }, lastUpdated: "2026-11-01" },
 ];
 
+export const EBAY_CATEGORY_PRESETS: FeePreset[] = [
+  { id: "general", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 13.6, storeRatePct: 12.7, capThreshold: 7500, storeThreshold: 2500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "electronics", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 13.6, storeRatePct: 9.35, capThreshold: 7500, storeThreshold: 2500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "clothing", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 13.6, storeRatePct: 12.7, capThreshold: 7500, storeThreshold: 2500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "sneakers", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 13.6, storeRatePct: 12.7, sneakerRatePct: 8.0, sneakerThreshold: 150, capThreshold: 7500, storeThreshold: 2500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "trading-cards", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 13.25, storeRatePct: 13.25, capThreshold: 7500, storeThreshold: 7500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "jewelry", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 15.0, storeRatePct: 15.0, capThreshold: 5000, storeThreshold: 5000, overRatePct: 9.0 }, lastUpdated: "2026-12-05" },
+  { id: "watches", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 15.0, storeRatePct: 15.0, capThreshold: 1000, storeThreshold: 1000, midRatePct: 6.5, midThreshold: 7500, overRatePct: 3.0 }, lastUpdated: "2026-12-05" },
+  { id: "books-media", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 15.3, storeRatePct: 15.3, capThreshold: 7500, storeThreshold: 7500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "guitars", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 6.7, storeRatePct: 6.7, capThreshold: 7500, storeThreshold: 7500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+  { id: "home-garden", platform: "ebay", country: "US", currency: "USD", currencySymbol: "$", fees: { ratePct: 13.6, storeRatePct: 12.7, capThreshold: 7500, storeThreshold: 2500, overRatePct: 2.35 }, lastUpdated: "2026-12-05" },
+];
+
 export const ALL_PRESETS = [
   ...ETSY_FEE_PRESETS,
   ...POD_ITEM_PRESETS,
   ...TIKTOK_CATEGORY_PRESETS,
   ...SHOPIFY_GATEWAY_PRESETS,
   ...PAYMENT_CURRENCY_PRESETS,
+  ...EBAY_CATEGORY_PRESETS,
 ];

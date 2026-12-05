@@ -90,9 +90,9 @@ export function WorkedExample({ examples, config }: WorkedExampleProps) {
       >
         <div className="flex items-center gap-2">
           <Table className="size-4 text-zinc-800" />
-          <h3 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
+          <h2 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
             Worked Examples
-          </h3>
+          </h2>
         </div>
         <div className="text-zinc-500 hover:text-zinc-900">
           {isOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}

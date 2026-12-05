@@ -81,8 +81,8 @@ export default function CalculatorsPage() {
 
         {/* Page Hero Header */}
         <header className="mb-8 pt-2">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-950 font-sans">
-            Seller Profit & Fee Calculators
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950 font-sans">
+            Seller Profit &amp; Fee Calculators
           </h1>
           <p className="mt-1.5 text-sm sm:text-base text-zinc-500 font-normal leading-relaxed max-w-2xl">
             Precision financial calculators for marketplace sellers and e-commerce stores. Model transaction cuts and margins before you price.

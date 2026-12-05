@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { TOOLS, getToolBySlug } from "@/data/tools-registry";
+import { getPresetSeoData } from "@/lib/seo/preset-metadata";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FormulaBreakdown } from "@/components/seo/FormulaBreakdown";
 import { WorkedExample } from "@/components/seo/WorkedExample";
 import { FAQAccordion } from "@/components/seo/FAQAccordion";
-import { RelatedTools, RelatedGuides } from "@/components/seo/RelatedTools";
+import { RelatedTools, RelatedPresets, RelatedGuides } from "@/components/seo/RelatedTools";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { AffiliateCallout } from "@/components/layout/AffiliateCallout";
 import { EmailCapture } from "@/components/layout/EmailCapture";
@@ -14,6 +15,7 @@ import { ActionButtons } from "@/components/layout/ActionButtons";
 import { DesktopToolSidebar } from "@/components/layout/DesktopToolSidebar";
 import { FeeScheduleTable } from "@/components/seo/FeeScheduleTable";
 import { InDepthGuide } from "@/components/seo/InDepthGuide";
+import { PresetDeepDive } from "@/components/seo/PresetDeepDive";
 
 // Calculators
 import { EtsyFeeCalculator } from "@/components/calculators/EtsyFeeCalculator";
@@ -22,6 +24,7 @@ import { TikTokFeeCalculator } from "@/components/calculators/TikTokFeeCalculato
 import { ShopifyProfitCalculator } from "@/components/calculators/ShopifyProfitCalculator";
 import { MarketplaceComparison } from "@/components/calculators/MarketplaceComparison";
 import { PaymentComparison } from "@/components/calculators/PaymentComparison";
+import { EbayFeeCalculator } from "@/components/calculators/EbayFeeCalculator";
 
 export async function generateStaticParams() {
   return TOOLS.flatMap((tool) => [
@@ -39,6 +42,7 @@ const TOOL_OG_IMAGES: Record<string, string> = {
   "pod-profit-calculator": "/og/pod-guide-og.png",
   "stripe-vs-paypal-fee-calculator": "/og/payments-guide-og.png",
   "etsy-vs-shopify-vs-tiktok-shop-calculator": "/og/comparison-guide-og.png",
+  "ebay-fee-calculator": "/og/calcdial-og.png",
 };
 
 export async function generateMetadata({
@@ -50,24 +54,22 @@ export async function generateMetadata({
   const tool = getToolBySlug(slug);
   if (!tool) return { title: "Calculator Not Found" };
 
-  // Detect preset from slug suffix if applicable (e.g. etsy-fee-calculator-de)
-  let pageTitle = tool.title;
-  const matchedPreset = tool.pSEOPresets.find((p) => slug.endsWith(`-${p}`));
-  if (matchedPreset) {
-    pageTitle = `${tool.title} (${matchedPreset.toUpperCase()} Preset)`;
-  }
+  const matchedPreset = tool.pSEOPresets.find((p) => slug === `${tool.slug}-${p}`);
+  const presetData = getPresetSeoData(tool.slug, matchedPreset);
 
+  const pageTitle = presetData?.title || tool.title;
+  const pageDescription = presetData?.description || tool.shortDescription;
   const canonicalUrl = `https://calcdial.com/tools/${slug}/`;
   const ogImage = TOOL_OG_IMAGES[tool.slug] || "/og/calcdial-og.png";
 
   return {
     title: pageTitle,
-    description: tool.shortDescription,
+    description: pageDescription,
     alternates: { canonical: canonicalUrl },
     openGraph: {
       type: "website",
-      title: `${pageTitle} — Free Instant Calculator`,
-      description: tool.shortDescription,
+      title: presetData ? pageTitle : `${pageTitle} — Free Instant Calculator`,
+      description: pageDescription,
       url: canonicalUrl,
       siteName: "CalcDial",
       images: [
@@ -82,7 +84,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
-      description: tool.shortDescription,
+      description: pageDescription,
       images: [ogImage],
     },
   };
@@ -97,14 +99,21 @@ export default async function ToolPage({
   const tool = getToolBySlug(slug);
   if (!tool) notFound();
 
-  // Extract preset from slug if present (e.g. etsy-fee-calculator-uk -> uk)
-  const matchedPreset = tool.pSEOPresets.find((p) => slug.endsWith(`-${p}`));
+  const matchedPreset = tool.pSEOPresets.find((p) => slug === `${tool.slug}-${p}`);
+  const presetData = getPresetSeoData(tool.slug, matchedPreset);
+  const canonicalUrl = `https://calcdial.com/tools/${slug}/`;
 
-  // 1. SoftwareApplication JSON-LD Schema
+  const effectiveFaqs = presetData
+    ? [presetData.presetFaq, ...presetData.extraFaqs, ...tool.faqs.slice(0, 2)]
+    : tool.faqs;
+  const effectiveExamples = presetData ? [presetData.sampleWorkedExample] : tool.workedExamples;
+
+  // 1. SoftwareApplication JSON-LD Schema (strictly factual, no synthetic ratings)
   const softwareAppSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: tool.title,
+    name: presetData?.h1 || tool.title,
+    url: canonicalUrl,
     applicationCategory: "BusinessApplication",
     operatingSystem: "All",
     browserRequirements: "Requires JavaScript",
@@ -113,21 +122,14 @@ export default async function ToolPage({
       price: "0",
       priceCurrency: "USD",
     },
-    description: tool.shortDescription,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      ratingCount: "284",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    description: presetData?.description || tool.shortDescription,
   };
 
   // 2. FAQPage JSON-LD Schema
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: tool.faqs.map((f) => ({
+    mainEntity: effectiveFaqs.map((f) => ({
       "@type": "Question",
       name: f.question,
       acceptedAnswer: {
@@ -137,26 +139,57 @@ export default async function ToolPage({
     })),
   };
 
-  // 3. HowTo JSON-LD Schema
-  const howToSchema = {
+  // 3. BreadcrumbList JSON-LD Schema
+  const breadcrumbItems = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://calcdial.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: tool.isComparison ? "Comparisons" : "Calculators",
+      item: tool.isComparison ? "https://calcdial.com/comparisons/" : "https://calcdial.com/calculators/",
+    },
+    ...(presetData
+      ? [
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: tool.title,
+            item: `https://calcdial.com/tools/${tool.slug}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: presetData.presetLabel,
+            item: canonicalUrl,
+          },
+        ]
+      : [
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: tool.title,
+            item: canonicalUrl,
+          },
+        ]),
+  ];
+
+  const breadcrumbSchema = {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: `How to Use the ${tool.title}`,
-    description: `Step-by-step guide to calculating net seller profits using the ${tool.title}.`,
-    step: tool.howToSteps.map((step, idx) => ({
-      "@type": "HowToStep",
-      position: idx + 1,
-      name: step.name,
-      text: step.text,
-    })),
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbItems,
   };
 
   return (
     <div className="mx-auto max-w-7xl px-2 sm:px-4 lg:px-8 py-3 sm:py-5">
       {/* Schemas */}
       <JsonLd data={softwareAppSchema} />
-      {tool.faqs.length > 0 && <JsonLd data={faqSchema} />}
-      {tool.howToSteps.length > 0 && <JsonLd data={howToSchema} />}
+      {effectiveFaqs.length > 0 && <JsonLd data={faqSchema} />}
+      <JsonLd data={breadcrumbSchema} />
 
       <Breadcrumbs
         items={[
@@ -164,7 +197,15 @@ export default async function ToolPage({
             label: tool.isComparison ? "Comparisons" : "Calculators",
             href: tool.isComparison ? "/comparisons" : "/calculators",
           },
-          { label: tool.isComparison ? tool.title.replace(" Fee Comparison", "") : tool.title },
+          ...(presetData
+            ? [
+                {
+                  label: tool.isComparison ? tool.title.replace(" Fee Comparison", "") : tool.title,
+                  href: `/tools/${tool.slug}`,
+                },
+                { label: presetData.presetLabel },
+              ]
+            : [{ label: tool.isComparison ? tool.title.replace(" Fee Comparison", "") : tool.title }]),
         ]}
       />
 
@@ -175,19 +216,34 @@ export default async function ToolPage({
           <header className="mb-4">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
               <div>
-                <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-950">
-                  {tool.title} {matchedPreset && `(${matchedPreset.toUpperCase()})`}
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-zinc-950">
+                  {presetData ? presetData.h1 : tool.title}
                 </h1>
                 <p className="mt-1.5 text-xs sm:text-sm text-zinc-700 font-medium leading-normal max-w-2xl">
-                  {tool.shortDescription}
+                  {presetData ? presetData.introSummary : tool.shortDescription}
                 </p>
               </div>
 
               {/* Quick Actions (Desktop & Mobile) */}
               <div className="shrink-0 self-start md:self-auto">
-                <ActionButtons toolSlug={tool.slug} title={tool.title} />
+                <ActionButtons toolSlug={tool.slug} title={presetData ? presetData.h1 : tool.title} />
               </div>
             </div>
+
+            {presetData && (
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 rounded-xl border border-zinc-200/80 bg-white p-3 sm:p-4 shadow-2xs">
+                {presetData.ratesSummary.map((fact) => (
+                  <div key={fact.label} className="min-w-0">
+                    <span className="block text-xs font-medium text-zinc-500 truncate">
+                      {fact.label}
+                    </span>
+                    <span className="mt-0.5 block font-mono text-xs sm:text-sm font-bold text-zinc-950 tabular-nums truncate">
+                      {fact.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </header>
 
           {/* SECTION 2: Interactive Calculator Card (Above the Fold) */}
@@ -205,10 +261,13 @@ export default async function ToolPage({
               <ShopifyProfitCalculator initialGateway={matchedPreset || "shopify-payments"} />
             )}
             {tool.slug === "etsy-vs-shopify-vs-tiktok-shop-calculator" && (
-              <MarketplaceComparison />
+              <MarketplaceComparison initialCurrency={presetData?.mappedCurrency || "usd"} />
             )}
             {tool.slug === "stripe-vs-paypal-fee-calculator" && (
-              <PaymentComparison />
+              <PaymentComparison initialCurrency={presetData?.mappedCurrency || "usd"} />
+            )}
+            {tool.slug === "ebay-fee-calculator" && (
+              <EbayFeeCalculator initialCategory={matchedPreset || "general"} />
             )}
           </section>
 
@@ -216,21 +275,34 @@ export default async function ToolPage({
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 my-5 sm:my-8">
             <FormulaBreakdown
               formulaMarkdown={tool.formulaMarkdown}
-              toolTitle={tool.title}
+              toolTitle={presetData?.h1 || tool.title}
               toolSlug={tool.slug}
               config={tool.formulaConfig}
             />
             <WorkedExample
-              examples={tool.workedExamples}
+              examples={effectiveExamples}
               config={tool.workedExampleConfig}
             />
           </section>
 
-          {/* SECTION 4: Related Calculators (Compact minimal pills directly below formula & examples) */}
+          {/* SECTION 4: Related Calculators & Regional/Category Presets */}
           <RelatedTools relatedToolSlugs={tool.relatedTools} />
+          <RelatedPresets
+            toolSlug={tool.slug}
+            presets={tool.pSEOPresets}
+            currentPreset={matchedPreset}
+          />
 
-          {/* SECTION 5: In-Depth Authoritative Seller Guide & Hidden Traps Breakdown */}
-          <InDepthGuide toolSlug={tool.slug} />
+          {/* SECTION 5: Unique Preset Analysis OR Full Parent Handbook (Eliminates Duplicate Footprint) */}
+          {presetData ? (
+            <PresetDeepDive
+              presetData={presetData}
+              toolSlug={tool.slug}
+              toolTitle={tool.title}
+            />
+          ) : (
+            <InDepthGuide toolSlug={tool.slug} />
+          )}
 
           {/* Contextual Affiliate Recommendation Slot (Naturally placed following in-depth guide) */}
           {tool.affiliatePartner && tool.affiliateUrl && (
@@ -260,14 +332,14 @@ export default async function ToolPage({
             />
           )}
 
-          {/* SECTION 6: Comprehensive Platform Fee Reference Tables (Calculator.net style) */}
-          <FeeScheduleTable toolSlug={tool.slug} />
+          {/* SECTION 6: Comprehensive Platform Fee Reference Tables (Parent Pages Only) */}
+          {!presetData && <FeeScheduleTable toolSlug={tool.slug} />}
 
           {/* SECTION 7: High-Yield In-Content Ad Slot (Pre-FAQ Engagement) */}
           <AdSlot position="in-content" />
 
           {/* SECTION 8: FAQ Accordion + JSON-LD Schema */}
-          <FAQAccordion faqs={tool.faqs} />
+          <FAQAccordion faqs={effectiveFaqs} />
 
           {/* SECTION 10: Related Seller Guides (Clean minimal pills at the bottom) */}
           {tool.relatedGuides && tool.relatedGuides.length > 0 && (

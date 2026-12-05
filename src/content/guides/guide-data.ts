@@ -33,7 +33,7 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
     publishedAt: "2026-11-01T00:00:00Z",
     updatedAt: "2026-11-23T00:00:00Z",
     readTime: "8 min read",
-    metaDescription: "Master the complete Etsy fee schedule in 2026. Calculate exact net profit after listing, transaction, payment processing, regulatory, and Offsite Ads deductions.",
+    metaDescription: "Master Etsy's 2026 fee schedule: listing, 6.5% transaction, country payment processing, regulatory operating fees, and Offsite Ads deductions.",
     primaryToolSlug: "etsy-fee-calculator",
     sections: [
       {
@@ -698,6 +698,377 @@ export const DETAILED_GUIDES: Record<string, GuideDetail> = {
       {
         label: "Shopify Pricing & Processing Rates",
         url: "https://www.shopify.com/pricing",
+      },
+    ],
+  },
+  "etsy-regulatory-operating-fee-by-country-2026": {
+    slug: "etsy-regulatory-operating-fee-by-country-2026",
+    title: "Etsy Regulatory Operating Fee by Country (2026 Rates & Math)",
+    subtitle: "Complete breakdown of Etsy's June 2026 Regulatory Operating Fee rates across the UK, EU, Canada, Türkiye, India, and Vietnam—with exact order payout examples.",
+    author: "CalcDial Research Desk",
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    readTime: "7 min read",
+    metaDescription: "2026 Etsy Regulatory Operating Fee rates: UK 0.48%, France 1.14%, Italy 0.80%, Spain 0.88%, Canada 0.50%, Hungary 1.97%, Türkiye 1.67% & Vietnam 1.24%.",
+    primaryToolSlug: "etsy-fee-calculator",
+    sections: [
+      {
+        id: "what-is-regulatory-fee",
+        title: "1. What Is Etsy's Regulatory Operating Fee?",
+        content: [
+          "Etsy charges a country-specific Regulatory Operating Fee to sellers whose registered shop bank account is located in jurisdictions with local Digital Services Taxes (DST) or heightened e-commerce compliance mandates.",
+          "Etsy announced updated rates on 22 April 2026 (effective 22 June 2026), expanding the list to nine countries: the United Kingdom, France, Italy, Spain, Canada, Hungary, Türkiye, Vietnam, and India. Sellers in the United States, Germany, the Netherlands, and Australia remain at 0.00%.",
+          "Just like Etsy's 6.5% transaction fee, the Regulatory Operating Fee is calculated on the full buyer order total—including item price, buyer-paid shipping, gift wrap, and personalization fees—not just the item subtotal.",
+        ],
+      },
+      {
+        id: "country-schedule-2026",
+        title: "2. 2026 Etsy Regulatory Fee Schedule by Country",
+        content: [
+          "Below are the verified June 2026 Regulatory Operating Fee percentages alongside each country's local Etsy Payments processing rate:",
+          "• United Kingdom (GBP): 0.48% regulatory fee (up from 0.32%) + 4.0% + £0.20 processing.",
+          "• France (EUR): 1.14% regulatory fee (up from 0.47%) + 4.0% + €0.30 processing.",
+          "• Italy (EUR): 0.80% regulatory fee (up from 0.32%) + 4.0% + €0.30 processing.",
+          "• Spain (EUR): 0.88% regulatory fee (up from 0.40%) + 4.0% + €0.30 processing.",
+          "• Canada (CAD): 0.50% regulatory fee + 3.0% + CA$0.25 processing.",
+          "• Hungary (EUR): 1.97% regulatory fee + 4.0% + €0.30 processing.",
+          "• Türkiye (TRY): 1.67% regulatory fee + 6.5% + ₺14.00 processing.",
+          "• Vietnam (VND): 1.24% regulatory fee + 4.5% + ₫11,500 processing.",
+          "• India (INR): 0.05% regulatory fee + 5.0% + ₹25.00 processing.",
+        ],
+      },
+      {
+        id: "worked-country-examples",
+        title: "3. Worked Payout Examples in Local Currencies",
+        content: [
+          "On a £30.00 UK domestic order with free shipping (no Offsite Ads): £0.20 listing + £1.95 transaction (6.5%) + £1.40 payment processing (4% + £0.20) + £0.14 regulatory fee (0.48%) = £3.69 total Etsy fees (12.30%), leaving £26.31 before product costs.",
+          "On a €40.00 French order: €0.20 listing + €2.60 transaction + €1.90 processing + €0.46 regulatory fee (1.14%) = €5.16 total fees (12.90%), leaving €34.84. On the same €40.00 order in Hungary (1.97% regulatory), total fees rise to €5.49 (13.73%), leaving €34.51.",
+          "On a CA$40.00 Canadian order: CA$0.28 listing + CA$2.60 transaction + CA$1.45 processing + CA$0.20 regulatory fee (0.50%) = CA$4.53 total fees (11.33%), leaving CA$35.47.",
+          "In Türkiye, a ₺1,000 order incurs ₺7.00 listing + ₺65.00 transaction + ₺79.00 processing (6.5% + ₺14.00) + ₺16.70 regulatory (1.67%) = ₺167.70 total Etsy fees (16.77%) before Offsite Ads.",
+        ],
+      },
+      {
+        id: "protect-margins",
+        title: "4. How International Sellers Should Price for Regulatory Fees",
+        content: [
+          "Because regulatory surcharges scale directly with gross order total, international sellers in France (1.14%), Vietnam (1.24%), Türkiye (1.67%), and Hungary (1.97%) lose an extra 1.1% to 2.0% of gross revenue compared to US or German sellers.",
+          "Build the exact regional take rate into your base SKU pricing rather than absorbing it silently. If you offer 'Free Shipping' by rolling a €6.00 postage cost into your listing price, remember that Etsy applies the 6.5% transaction fee, 4% payment fee, and regulatory fee to that €6.00 as well—so mark up rolled-in shipping by at least 1.15x to break even on postage.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which countries pay the Etsy Regulatory Operating Fee in 2026?",
+        answer: "Nine countries pay the fee under the June 2026 schedule: Hungary (1.97%), Türkiye (1.67%), Vietnam (1.24%), France (1.14%), Spain (0.88%), Italy (0.80%), Canada (0.50%), United Kingdom (0.48%), and India (0.05%). US, German, Dutch, and Australian sellers pay 0%.",
+      },
+      {
+        question: "Is the Etsy Regulatory Operating Fee charged on shipping?",
+        answer: "Yes. Etsy applies the percentage to the total order value—item price plus shipping, gift wrap, and personalization—excluding sales tax/VAT collected and remitted by Etsy.",
+      },
+      {
+        question: "Does it matter where my buyer lives or where my shop is located?",
+        answer: "The Regulatory Operating Fee is determined by your shop's registered country (seller bank location), regardless of whether the customer orders domestically or internationally.",
+      },
+      {
+        question: "Can I pass Etsy's regulatory fee to buyers as a separate line item?",
+        answer: "No, Etsy does not allow adding a separate regulatory surcharge at checkout. You must bake the 0.05%–1.97% cost into your retail item price.",
+      },
+    ],
+    sources: [
+      {
+        label: "Etsy Help: Regulatory Operating Fee by Country",
+        url: "https://help.etsy.com/hc/en-us/articles/13199911975959-What-is-Etsy-s-Regulatory-Operating-Fee",
+      },
+      {
+        label: "Etsy Help: Fees and Taxes for Selling on Etsy",
+        url: "https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy",
+      },
+    ],
+  },
+  "etsy-10000-offsite-ads-threshold-guide": {
+    slug: "etsy-10000-offsite-ads-threshold-guide",
+    title: "Etsy $10,000 Offsite Ads Threshold: Mandatory Lock-In Math",
+    subtitle: "What happens when your Etsy shop crosses $10,000 in trailing 365-day sales, how the 12% lifetime mandatory fee hits unit margins, and how to reprice safely.",
+    author: "CalcDial Research Desk",
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    readTime: "7 min read",
+    metaDescription: "Understand Etsy's $10,000 Offsite Ads threshold: 15% optional vs. 12% lifetime mandatory lock-in, $100 fee cap, and exact SKU repricing math for 2026.",
+    primaryToolSlug: "etsy-fee-calculator",
+    sections: [
+      {
+        id: "how-threshold-works",
+        title: "1. How the $10,000 Trailing 365-Day Threshold Works",
+        content: [
+          "Etsy enrolls all sellers in Offsite Ads, where Etsy promotes your listings across Google Shopping, Facebook, Instagram, Pinterest, and Bing. You only pay the ad fee when a shopper clicks an external ad and purchases from your shop within 30 days.",
+          "Your shop's participation status depends on your gross Etsy sales over any continuous 365-day period (calculated in USD):",
+          "• Under $10,000 USD: Offsite Ads cost 15% per attributed order, and you can opt out anytime in Shop Manager → Settings → Offsite Ads.",
+          "• $10,000 USD or more: The ad fee drops to 12% per attributed order, but participation becomes permanently mandatory for the lifetime of your shop.",
+          "Crucially, crossing $10,000 once triggers a permanent lock-in—even if your annual sales drop to $4,000 next year, Etsy does not let you opt back out.",
+        ],
+      },
+      {
+        id: "margin-impact-math",
+        title: "2. Exact Margin Math on a $40 Sale (0% vs 12% vs 15% Ads)",
+        content: [
+          "Consider a US seller selling a $40.00 item with free shipping, $12.00 COGS, and $5.00 actual postage cost:",
+          "• Organic order (No Offsite Ads): $0.20 listing + $2.60 transaction (6.5%) + $1.45 processing (3% + $0.25) = $4.25 total Etsy fees. Net profit after $17.00 product/shipping cost is $18.75 (46.88% net margin).",
+          "• Mandatory 12% Offsite Ads order ($10k+ shop): Add $4.80 ad fee ($40 × 12%) = $9.05 total Etsy fees. Net profit drops to $13.95 (34.88% net margin).",
+          "• Optional 15% Offsite Ads order (under $10k): Add $6.00 ad fee ($40 × 15%) = $10.25 total Etsy fees. Net profit drops to $12.75 (31.87% net margin).",
+          "Notice that if your pre-ad net margin is under 15%, an Offsite Ads sale literally loses money on every attributed order.",
+        ],
+      },
+      {
+        id: "hundred-dollar-cap",
+        title: "3. The $100 Fee Cap & Attribution Rules",
+        content: [
+          "Etsy caps the Offsite Ads fee at $100.00 USD per order regardless of order size. On a $1,000 high-ticket furniture or jewelry order, 12% would equal $120.00, so the $100 cap lowers your effective ad fee to 10.0%.",
+          "However, attribution applies to the entire order total (item + shipping + gift wrap), and if a shopper clicks an ad for Listing A and buys Listing B from your shop within 30 days—or returns days later to place a multi-item bundle—the 12% or 15% fee applies to the whole cart.",
+        ],
+      },
+      {
+        id: "repricing-before-10k",
+        title: "4. How to Reprice Before You Hit $10,000",
+        content: [
+          "In practice, typically 10% to 25% of a shop's orders are attributed to Offsite Ads—meaning your blended ad overhead across all sales is usually 1.2% to 3.0% of gross revenue, not 12% on every order.",
+          "Before your trailing 12-month revenue crosses $9,000, audit your catalog in our Etsy Fee Calculator with Offsite Ads toggled ON at 12%. Raise prices by 3% to 5% on thin-margin items (under 25% net margin), or shift low-profit single items into higher-AOV 2-packs and bundles so an attributed ad click never puts you in the red.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can I ever opt out of Etsy Offsite Ads after reaching $10,000?",
+        answer: "No. Once your shop hits $10,000 USD in sales over any trailing 365-day window, Offsite Ads enrollment is permanent for the lifetime of the shop, even if revenue later falls below $10,000.",
+      },
+      {
+        question: "What percentage of Etsy orders usually come from Offsite Ads?",
+        answer: "Most established Etsy shops see between 10% and 25% of total orders attributed to Offsite Ads, depending on product category and keyword competition.",
+      },
+      {
+        question: "Is the 12% Offsite Ads fee charged on shipping too?",
+        answer: "Yes. Like the 6.5% transaction fee, the 12% or 15% Offsite Ads fee applies to the combined item price plus buyer-paid shipping and gift wrap, capped at $100 USD per order.",
+      },
+      {
+        question: "Does Etsy charge Offsite Ads if the shopper clicks my own Instagram link?",
+        answer: "No. Offsite Ads attribution only triggers when a buyer clicks an ad placed and paid for by Etsy—not your own organic social links or direct shop URLs.",
+      },
+    ],
+    sources: [
+      {
+        label: "Etsy Help: How Offsite Ads Work",
+        url: "https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work",
+      },
+    ],
+  },
+  "printify-vs-printful-profit-margin-2026": {
+    slug: "printify-vs-printful-profit-margin-2026",
+    title: "Printify vs. Printful Profit Margins in 2026 (Real Unit Math)",
+    subtitle: "Head-to-head POD unit economics comparing Printify and Printful base costs, shipping rates, and take-home margins on Etsy vs. Shopify.",
+    author: "CalcDial Research Desk",
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    readTime: "7 min read",
+    metaDescription: "Compare Printify vs. Printful profit margins in 2026 on t-shirts and hoodies across Etsy and Shopify, using real base print costs, shipping & platform fees.",
+    primaryToolSlug: "pod-profit-calculator",
+    sections: [
+      {
+        id: "base-cost-gap",
+        title: "1. Why Provider Base Cost Decides Your POD Margin",
+        content: [
+          "Most print-on-demand sellers focus on marketplace fees (Etsy vs. Shopify), when the biggest profit lever is actually the production invoice from your print provider.",
+          "Printify connects you to an open network of third-party print facilities (like Monster Digital and SwiftPOD), keeping blank + DTG print costs around $9.50 for standard unisex tees and $22.00 for heavyweight hoodies (even lower with Printify Premium at $29/mo).",
+          "Printful owns and operates its own fulfillment centers, charging roughly $14.50 for comparable Bella+Canvas 3001 tees and $29.50 for hoodies in exchange for consistent in-house QC and branded pack-ins.",
+        ],
+      },
+      {
+        id: "tshirt-margin-math",
+        title: "2. $28.00 T-Shirt Margin Comparison (Etsy vs. Shopify)",
+        content: [
+          "Assume you sell a graphic t-shirt for $28.00 with free shipping (no paid ads or Offsite Ads):",
+          "• Printify ($9.50 print + $4.50 shipping = $14.00 cost) on Etsy ($3.11 fees): Net profit is $10.89 (38.89% net margin).",
+          "• Printify on Shopify Basic ($1.11 payment fee): Net profit is $12.89 (46.04% net margin).",
+          "• Printful ($14.50 print + $4.75 shipping = $19.25 cost) on Etsy ($3.11 fees): Net profit is $5.64 (20.14% net margin).",
+          "• Printful on Shopify Basic ($1.11 payment fee): Net profit is $7.64 (27.29% net margin).",
+          "Even before any ad spend, Printify leaves $5.25 more net profit per t-shirt—a gap nearly 3x larger than the entire fee difference between Etsy and Shopify.",
+        ],
+      },
+      {
+        id: "hoodie-margin-math",
+        title: "3. $48.00 Hoodie Margin Comparison",
+        content: [
+          "On higher-ticket apparel like a $48.00 hoodie (free shipping), the gap widens further:",
+          "• Printify ($22.00 base + $7.50 shipping) on Etsy ($5.01 fees): Net profit is $13.49 (28.10% margin). On Shopify ($1.69 fees): $16.81 (35.02% margin).",
+          "• Printful ($29.50 base + $8.50 shipping) on Etsy ($5.01 fees): Net profit drops to $4.99 (10.40% margin). On Shopify ($1.69 fees): $8.31 (17.31% margin).",
+          "At a 10.4% margin on Etsy, a single 12% Offsite Ads click ($5.76) turns a Printful $48 hoodie into a net loss of -$0.77—requiring you to price Printful hoodies at $56–$62+ to stay safe.",
+        ],
+      },
+      {
+        id: "when-to-pick-each",
+        title: "4. When to Choose Printify vs. Printful",
+        content: [
+          "Choose Printify when competing on Etsy, TikTok Shop, or paid Meta/TikTok ads where you need 35%–45% pre-ad gross margins to absorb platform fees and customer acquisition costs.",
+          "Choose Printful when building a premium D2C Shopify brand that commands $34+ tees and $65+ hoodies, or when you need complex embroidery, inside neck labels, and zero split-cart shipments across multi-item orders.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Printify cheaper than Printful in 2026?",
+        answer: "Yes. Printify's decentralized print network is typically $4 to $8 cheaper per garment than Printful, especially on unisex t-shirts ($9.50 vs. ~$14.50) and hoodies ($22.00 vs. ~$29.50).",
+      },
+      {
+        question: "What retail price do I need for a Printful hoodie on Etsy?",
+        answer: "With ~$38.00 combined base print and shipping cost, pricing a Printful hoodie at $58–$64 keeps your net margin near 28%–35% even after standard Etsy fees.",
+      },
+      {
+        question: "Should I charge shipping separately or offer Free Shipping for POD?",
+        answer: "Total Etsy or Shopify fees are identical either way, because percentage fees apply to item price plus buyer shipping. Many sellers charge $4.99 shipping to keep base listing prices competitive, while testing Free Shipping thresholds ($35+) for Etsy search ranking.",
+      },
+    ],
+    sources: [
+      {
+        label: "Printify Product Catalog & Pricing",
+        url: "https://printify.com/app/products",
+      },
+      {
+        label: "Printful Product Catalog & Fulfillment Pricing",
+        url: "https://www.printful.com/custom-products",
+      },
+    ],
+  },
+  "tiktok-shop-refund-fee-and-return-losses-2026": {
+    slug: "tiktok-shop-refund-fee-and-return-losses-2026",
+    title: "TikTok Shop Refund Fees & Return Margin Math for Sellers (2026)",
+    subtitle: "How TikTok Shop's 20% refund administration fee, non-refundable payment processing, and return shipping silently erode net margins—plus how to budget for returns.",
+    author: "CalcDial Research Desk",
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    readTime: "6 min read",
+    metaDescription: "Learn how TikTok Shop refund fees work in 2026: 20% refund admin fee (capped at $5/item), non-refundable 1.8% + $0.30 processing, and real return loss math.",
+    primaryToolSlug: "tiktok-shop-fee-calculator",
+    sections: [
+      {
+        id: "refund-fee-rules",
+        title: "1. What Happens to Fees When a TikTok Shop Order Is Refunded?",
+        content: [
+          "Many new TikTok Shop merchants assume a full customer refund resets their fees to $0. In reality, a refunded order still costs you money out of pocket in two separate places:",
+          "• Refund Administration Fee: When TikTok refunds the 6% category referral fee back to your balance, it deducts a Refund Administration Fee equal to 20% of the original referral fee (capped at $5.00 per item).",
+          "• Non-Refundable Payment Processing: Like Stripe and Shopify Payments, the 1.8% + $0.30 payment processing fee is generally not returned on completed card settlements.",
+          "Only creator affiliate commissions are clawed back/not paid out on cancelled or fully refunded orders before payout settlement.",
+        ],
+      },
+      {
+        id: "exact-refund-math",
+        title: "2. Exact Out-of-Pocket Loss on $30, $60, and $500 Refunds",
+        content: [
+          "Here is the exact fee loss per refunded order (excluding outbound/return shipping postage and any damaged inventory):",
+          "• $30.00 Refund: Original 6% referral fee was $1.80. TikTok keeps 20% = $0.36 refund admin fee, plus $0.84 payment processing (1.8% + $0.30) = $1.20 lost in unrecovered fees.",
+          "• $60.00 Refund: Original referral fee was $3.60. Refund admin fee = $0.72, plus $1.38 processing = $2.10 lost in fees.",
+          "• $500.00 Refund: Original referral fee was $30.00. 20% would be $6.00, so the $5.00 per-item cap kicks in. Total fee loss = $5.00 + $9.30 processing = $14.30.",
+          "Add $4.50 outbound postage and $4.50 return label cost, and a single refunded $30 apparel order easily costs $10.20 in pure sunk cash—even if the item arrives back in resellable condition.",
+        ],
+      },
+      {
+        id: "budgeting-return-rate",
+        title: "3. Adjusting Your Target Margin for a 5%–10% Return Rate",
+        content: [
+          "Impulse-driven categories like Apparel, Beauty, and Viral Gadgets regularly experience 6% to 12% return rates on TikTok Shop.",
+          "If your SKU nets $10.00 profit on a fulfilled $30 order, and 1 out of 10 orders is returned with $10.20 in sunk shipping and refund fees, your true blended profit across 10 orders is (9 × $10.00) − $10.20 = $79.80 ($7.98 per order instead of $10.00—a 20% drop in net profit).",
+          "Always add a 3% to 5% 'return reserve' into your COGS input in our TikTok Shop Fee Calculator before locking in a creator affiliate commission rate.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the TikTok Shop refund administration fee in 2026?",
+        answer: "When a seller refunds an order, TikTok Shop retains 20% of the refunded referral fee as a refund administration fee, capped at $5.00 USD per item.",
+      },
+      {
+        question: "Do I still pay creator affiliate commission on a refunded TikTok Shop order?",
+        answer: "No. If an order is cancelled or refunded, the creator's affiliate commission is reversed and not paid out.",
+      },
+      {
+        question: "How much fee money do I lose on a $30 TikTok Shop refund?",
+        answer: "You lose $0.36 in refund administration fees (20% of the $1.80 referral fee) plus $0.84 in non-refundable payment processing (1.8% + $0.30) = $1.20 total before any shipping costs.",
+      },
+    ],
+    sources: [
+      {
+        label: "TikTok Shop Seller Center (US)",
+        url: "https://seller-us.tiktok.com/",
+      },
+      {
+        label: "TikTok Shop Academy: Referral & Refund Policy",
+        url: "https://seller-us.tiktok.com/university/",
+      },
+    ],
+  },
+  "shopify-paypal-2-percent-transaction-fee-trap": {
+    slug: "shopify-paypal-2-percent-transaction-fee-trap",
+    title: "Shopify PayPal 2% Transaction Fee Trap & Plan Break-Even Math",
+    subtitle: "Why Shopify Basic charges an extra 2.0% surcharge on PayPal and Stripe orders—plus exact monthly volume math to avoid overpaying.",
+    author: "CalcDial Research Desk",
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    readTime: "6 min read",
+    metaDescription: "Avoid Shopify's 2% third-party transaction fee on PayPal & Stripe. See exact 5.49% + $0.49 cost math on $50/$100 orders and plan upgrade break-even math.",
+    primaryToolSlug: "shopify-profit-calculator",
+    sections: [
+      {
+        id: "the-2-percent-trap",
+        title: "1. How Shopify's Third-Party Gateway Surcharge Works",
+        content: [
+          "When you use Shopify's native processor (Shopify Payments), Shopify charges 0% platform transaction fees—you only pay standard card processing (2.9% + $0.30 on Basic).",
+          "However, if you deactivate Shopify Payments or route orders through an external gateway like PayPal Express, Stripe, Square, or Authorize.Net, Shopify assesses an added third-party transaction surcharge on top of that gateway's own processing fee:",
+          "• Basic Shopify ($39/mo): +2.0% extra Shopify surcharge.",
+          "• Shopify / Grow Plan ($105/mo): +1.0% extra Shopify surcharge.",
+          "• Advanced Shopify ($399/mo): +0.6% extra Shopify surcharge.",
+        ],
+      },
+      {
+        id: "paypal-double-fee-math",
+        title: "2. Exact Cost on $50 and $100 PayPal Orders",
+        content: [
+          "On Basic Shopify, PayPal checkout combines PayPal's merchant fee (3.49% + $0.49) plus Shopify's 2.0% surcharge = 5.49% + $0.49 total:",
+          "• $50.00 Order via Shopify Payments (Basic): $1.75 fee (3.50%).",
+          "• $50.00 Order via PayPal (Basic): $2.24 PayPal + $1.00 Shopify surcharge = $3.24 total fee (6.48%)—$1.49 more lost per order.",
+          "• $100.00 Order via Shopify Payments (Basic): $3.20 fee (3.20%).",
+          "• $100.00 Order via PayPal (Basic): $3.98 PayPal + $2.00 Shopify surcharge = $5.98 total fee (5.98%)—$2.78 more lost per order.",
+          "If your store generates $10,000/month and 40% of customers pick PayPal ($4,000/mo), that extra 2.0% surcharge + PayPal spread costs you ~$110+ every single month on Basic.",
+        ],
+      },
+      {
+        id: "how-to-avoid-or-break-even",
+        title: "3. How to Eliminate or Minimize the 2% Surcharge",
+        content: [
+          "1. Keep Shopify Payments enabled as your primary card processor: In supported countries, enabling Shopify Payments is what unlocks 0% Shopify transaction fees on card checkouts (note that PayPal Wallet orders in some regions still incur lower/waived third-party surcharges only when Shopify Payments is active, depending on your merchant agreement—check Settings → Payments in your Shopify admin).",
+          "2. If Shopify Payments isn't available in your country, calculate the plan upgrade break-even: Moving from Basic ($39/mo) to the Shopify plan ($105/mo) costs $66/month more, but cuts third-party fees from 2.0% down to 1.0% (a 1.0% savings). At $6,600/month in gross revenue ($66 ÷ 0.01), the upgrade pays for itself immediately.",
+          "3. Moving from Shopify ($105/mo) to Advanced ($399/mo) costs $294/month more and lowers external gateway fees from 1.0% to 0.6% (0.4% savings)—breaking even at $73,500/month in external-gateway volume.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is Shopify charging me an extra 2% on PayPal orders?",
+        answer: "On the Basic Shopify plan ($39/mo), Shopify charges a 2.0% third-party transaction fee when orders are processed through external payment providers instead of native Shopify Payments.",
+      },
+      {
+        question: "How much is Shopify + PayPal combined per transaction?",
+        answer: "On Basic Shopify, combining PayPal's 3.49% + $0.49 merchant rate with Shopify's 2.0% third-party surcharge equals 5.49% + $0.49 ($3.24 on a $50 order, or $5.98 on a $100 order).",
+      },
+      {
+        question: "When should I upgrade from Basic to the $105 Shopify plan to save on third-party fees?",
+        answer: "If you rely on a third-party gateway (saving 1.0% per order), upgrading pays for the $66/month plan difference once your store exceeds $6,600/month in sales.",
+      },
+    ],
+    sources: [
+      {
+        label: "Shopify Pricing & Third-Party Transaction Fees",
+        url: "https://www.shopify.com/pricing",
+      },
+      {
+        label: "Shopify Help: Third-Party Payment Providers",
+        url: "https://help.shopify.com/en/manual/payments/third-party-providers",
       },
     ],
   },

@@ -1,4 +1,12 @@
-import CalculatorsPage, { metadata } from "@/app/calculators/page";
+import type { Metadata } from "next";
+import CalculatorsPage, { metadata as calculatorsMetadata } from "@/app/calculators/page";
 
-export { metadata };
+export const metadata: Metadata = {
+  ...calculatorsMetadata,
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
 export default CalculatorsPage;

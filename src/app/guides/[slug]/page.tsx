@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PixelLink } from "@/components/ui/PixelButton";
 import { DETAILED_GUIDES } from "@/content/guides/guide-data";
 import { GUIDES } from "@/data/tools-registry";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -14,6 +14,7 @@ import { PodProfitCalculator } from "@/components/calculators/PodProfitCalculato
 import { PaymentComparison } from "@/components/calculators/PaymentComparison";
 import { ShopifyProfitCalculator } from "@/components/calculators/ShopifyProfitCalculator";
 import { TikTokFeeCalculator } from "@/components/calculators/TikTokFeeCalculator";
+import { EbayFeeCalculator } from "@/components/calculators/EbayFeeCalculator";
 
 export async function generateStaticParams() {
   return GUIDES.map((guide) => ({
@@ -24,10 +25,15 @@ export async function generateStaticParams() {
 const GUIDE_OG_IMAGES: Record<string, string> = {
   "how-to-calculate-etsy-fees-2026": "/og/etsy-guide-og.png",
   "how-much-does-etsy-take-from-a-25-dollar-sale": "/og/etsy-guide-og.png",
+  "etsy-regulatory-operating-fee-by-country-2026": "/og/etsy-guide-og.png",
+  "etsy-10000-offsite-ads-threshold-guide": "/og/etsy-guide-og.png",
   "how-much-does-shopify-take-per-sale": "/og/shopify-guide-og.png",
+  "shopify-paypal-2-percent-transaction-fee-trap": "/og/shopify-guide-og.png",
   "tiktok-shop-fees-2026": "/og/tiktok-guide-og.png",
+  "tiktok-shop-refund-fee-and-return-losses-2026": "/og/tiktok-guide-og.png",
   "etsy-vs-shopify-vs-tiktok-shop-comparison": "/og/comparison-guide-og.png",
   "pod-pricing-strategy-offsite-ads": "/og/pod-guide-og.png",
+  "printify-vs-printful-profit-margin-2026": "/og/pod-guide-og.png",
   "pass-payment-processing-fees-to-clients": "/og/payments-guide-og.png",
 };
 
@@ -126,10 +132,37 @@ export default async function GuidePage({
     })),
   };
 
+  // BreadcrumbList JSON-LD Schema
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://calcdial.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Guides",
+        item: "https://calcdial.com/guides/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: guide.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
   return (
     <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <JsonLd data={articleSchema} />
       {guide.faqs.length > 0 && <JsonLd data={faqSchema} />}
+      <JsonLd data={breadcrumbSchema} />
 
       <Breadcrumbs
         items={[
@@ -162,22 +195,22 @@ export default async function GuidePage({
         <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
           In This Guide
         </h2>
-        <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm text-zinc-700 font-medium">
+        <ul className="mt-2 space-y-0.5 text-xs sm:text-sm text-zinc-700 font-medium">
           {guide.sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="hover:text-zinc-950 hover:underline transition-colors">
+              <a href={`#${s.id}`} className="inline-flex min-h-8 items-center py-1 hover:text-zinc-950 hover:underline transition-colors">
                 {s.title}
               </a>
             </li>
           ))}
           <li>
-            <a href="#interactive-tool" className="inline-flex items-center gap-1 font-semibold text-blue-600 hover:text-blue-700 hover:underline">
+            <a href="#interactive-tool" className="inline-flex min-h-8 items-center gap-1 py-1 font-semibold text-blue-600 hover:text-blue-700 hover:underline">
               <span>Interactive Calculator</span>
               <span>&rarr;</span>
             </a>
           </li>
           <li>
-            <a href="#frequently-asked-questions" className="hover:text-zinc-950 hover:underline transition-colors">
+            <a href="#frequently-asked-questions" className="inline-flex min-h-8 items-center py-1 hover:text-zinc-950 hover:underline transition-colors">
               Frequently Asked Questions
             </a>
           </li>
@@ -202,30 +235,31 @@ export default async function GuidePage({
 
       {/* Embedded Mini-Calculator */}
       <section id="interactive-tool" className="my-10 scroll-mt-20">
-        <div className="rounded-2xl border border-zinc-200/90 bg-white p-3.5 sm:p-5 shadow-xs">
-          <div className="mb-4 px-1">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-zinc-700">
-              Live Calculator Tool
-            </span>
-            <h3 className="mt-1.5 text-lg font-bold text-zinc-950">
-              Try It with Your Product Numbers
-            </h3>
-          </div>
-          {guide.primaryToolSlug === "etsy-fee-calculator" && <EtsyFeeCalculator isEmbed={true} />}
-          {guide.primaryToolSlug === "shopify-profit-calculator" && (
-            <ShopifyProfitCalculator isEmbed={true} />
-          )}
-          {guide.primaryToolSlug === "tiktok-shop-fee-calculator" && (
-            <TikTokFeeCalculator isEmbed={true} />
-          )}
-          {guide.primaryToolSlug === "etsy-vs-shopify-vs-tiktok-shop-calculator" && (
-            <MarketplaceComparison isEmbed={true} />
-          )}
-          {guide.primaryToolSlug === "pod-profit-calculator" && <PodProfitCalculator isEmbed={true} />}
-          {guide.primaryToolSlug === "stripe-vs-paypal-fee-calculator" && (
-            <PaymentComparison isEmbed={true} />
-          )}
+        <div className="mb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-zinc-700">
+            Live Calculator Tool
+          </span>
+          <h3 className="mt-1.5 text-lg font-bold text-zinc-950">
+            Try It with Your Product Numbers
+          </h3>
         </div>
+        {guide.primaryToolSlug === "etsy-fee-calculator" && <EtsyFeeCalculator isEmbed={true} />}
+        {guide.primaryToolSlug === "shopify-profit-calculator" && (
+          <ShopifyProfitCalculator isEmbed={true} />
+        )}
+        {guide.primaryToolSlug === "tiktok-shop-fee-calculator" && (
+          <TikTokFeeCalculator isEmbed={true} />
+        )}
+        {guide.primaryToolSlug === "etsy-vs-shopify-vs-tiktok-shop-calculator" && (
+          <MarketplaceComparison isEmbed={true} />
+        )}
+        {guide.primaryToolSlug === "pod-profit-calculator" && <PodProfitCalculator isEmbed={true} />}
+        {guide.primaryToolSlug === "stripe-vs-paypal-fee-calculator" && (
+          <PaymentComparison isEmbed={true} />
+        )}
+        {guide.primaryToolSlug === "ebay-fee-calculator" && (
+          <EbayFeeCalculator isEmbed={true} />
+        )}
       </section>
 
       {/* Mid-Guide Ad Placement */}
@@ -245,14 +279,14 @@ export default async function GuidePage({
           <p className="mt-1 text-xs text-zinc-500">
             Rates verified directly against official platform documentation:
           </p>
-          <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
+          <ul className="mt-2.5 space-y-0.5 text-xs sm:text-sm">
             {guide.sources.map((src) => (
               <li key={src.url}>
                 <a
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#2b5cfd] hover:underline font-medium"
+                  className="inline-flex min-h-8 items-center py-1 text-[#2b5cfd] hover:underline font-medium"
                 >
                   {src.label} ↗
                 </a>
@@ -268,13 +302,13 @@ export default async function GuidePage({
         <p className="mt-1 text-xs sm:text-sm text-zinc-600">
           Open the full standalone calculator for additional currencies and worked examples.
         </p>
-        <Link
+        <PixelLink
           href={`/tools/${guide.primaryToolSlug}`}
           prefetch={false}
-          className="mt-3.5 inline-flex items-center gap-1.5 rounded-xl bg-zinc-950 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-zinc-800 transition-colors"
+          className="mt-4 px-5 py-2.5 text-xs sm:text-sm"
         >
           Open Full Calculator &rarr;
-        </Link>
+        </PixelLink>
       </div>
 
       <EmailCapture source="guide-footer" toolSlug={guide.primaryToolSlug} />

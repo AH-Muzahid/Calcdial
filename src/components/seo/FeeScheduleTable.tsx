@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ETSY_FEE_PRESETS, POD_ITEM_PRESETS, TIKTOK_CATEGORY_PRESETS, SHOPIFY_GATEWAY_PRESETS, PAYMENT_CURRENCY_PRESETS } from "@/data/fee-presets";
+import { ETSY_FEE_PRESETS, POD_ITEM_PRESETS, TIKTOK_CATEGORY_PRESETS, SHOPIFY_GATEWAY_PRESETS, PAYMENT_CURRENCY_PRESETS, EBAY_CATEGORY_PRESETS } from "@/data/fee-presets";
 
 interface FeeScheduleTableProps {
   toolSlug: string;
@@ -15,7 +15,8 @@ export function FeeScheduleTable({ toolSlug }: FeeScheduleTableProps) {
       toolSlug !== "tiktok-shop-fee-calculator" && 
       toolSlug !== "shopify-profit-calculator" &&
       toolSlug !== "etsy-vs-shopify-vs-tiktok-shop-calculator" &&
-      toolSlug !== "stripe-vs-paypal-fee-calculator") {
+      toolSlug !== "stripe-vs-paypal-fee-calculator" &&
+      toolSlug !== "ebay-fee-calculator") {
     return null;
   }
 
@@ -24,14 +25,15 @@ export function FeeScheduleTable({ toolSlug }: FeeScheduleTableProps) {
       {/* Header & Clean Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-zinc-100">
         <div>
-          <h3 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950">
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950">
             {toolSlug === "etsy-fee-calculator" && "2026 Etsy Fee Schedule & International Reference"}
             {toolSlug === "pod-profit-calculator" && "Print-on-Demand Base Costs & Target Margins"}
             {toolSlug === "tiktok-shop-fee-calculator" && "TikTok Shop Category Referral Rates"}
             {toolSlug === "shopify-profit-calculator" && "Shopify Gateway Processing Comparison"}
             {toolSlug === "etsy-vs-shopify-vs-tiktok-shop-calculator" && "2026 3-Way Platform Fee Schedule & Comparison Reference"}
             {toolSlug === "stripe-vs-paypal-fee-calculator" && "2026 Stripe vs PayPal Processing Fee Matrix & Surcharge Reference"}
-          </h3>
+            {toolSlug === "ebay-fee-calculator" && "2026 US eBay Final Value Fee Rates by Category"}
+          </h2>
           <p className="mt-0.5 text-xs text-zinc-500">
             Current verified seller fee rates and platform policies.
           </p>
@@ -749,6 +751,43 @@ export function FeeScheduleTable({ toolSlug }: FeeScheduleTableProps) {
                 <td className="py-2.5 px-3 font-mono text-zinc-700">$4,825.01</td>
                 <td className="py-2.5 px-3 text-right font-mono font-bold text-emerald-600">+$29.69 (+0.6%)</td>
               </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {toolSlug === "ebay-fee-calculator" && (
+        <div className="mt-4 overflow-x-auto no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-zinc-200 bg-zinc-50/80 text-zinc-700 font-semibold">
+                <th className="py-2.5 px-3 rounded-l-lg">Category</th>
+                <th className="py-2.5 px-3">Standard FVF</th>
+                <th className="py-2.5 px-3">Basic+ Store FVF</th>
+                <th className="py-2.5 px-3">Per-Order Fixed Fee</th>
+                <th className="py-2.5 px-3 text-right rounded-r-lg">Over-Cap Tier</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-100 text-zinc-800">
+              {EBAY_CATEGORY_PRESETS.map((preset) => (
+                <tr key={preset.id} className="hover:bg-zinc-50/60">
+                  <td className="py-2.5 px-3 font-semibold text-zinc-950 capitalize">
+                    {preset.id.replace("-", " & ")}
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-zinc-900">
+                    {preset.id === "sneakers" ? "8.0% ($150+) / 13.6%" : `${preset.fees.ratePct}%`}
+                  </td>
+                  <td className="py-2.5 px-3 font-mono font-semibold text-emerald-700">
+                    {preset.id === "sneakers" ? "8.0% ($150+) / 12.7%" : `${preset.fees.storeRatePct}%`}
+                  </td>
+                  <td className="py-2.5 px-3 font-mono text-zinc-600">
+                    {preset.id === "sneakers" ? "$0 ($150+) / $0.30-$0.40" : "$0.30 (≤$10) / $0.40"}
+                  </td>
+                  <td className="py-2.5 px-3 text-right font-mono text-zinc-600">
+                    {preset.fees.overRatePct}% above ${preset.fees.capThreshold.toLocaleString("en-US")}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

@@ -166,6 +166,31 @@ const TOOL_METHODOLOGIES: Record<string, ToolMethodology> = {
       },
     ],
   },
+  "ebay-fee-calculator": {
+    formulaHtml: (
+      <span>
+        <span className="text-emerald-700 font-extrabold">Net Profit</span> = (Sale Price + Shipping) − (Variable FVF % on Total + $0.30/$0.40 Fixed + Promoted Ads % + COGS + Postage)
+      </span>
+    ),
+    points: [
+      {
+        title: "Variable Final Value Fee:",
+        desc: "13.6% standard (12.7%–9.35% with Basic+ Store, 8% on $150+ sneakers, 6.7% on guitars) on price + shipping + tax.",
+      },
+      {
+        title: "Per-Order Fixed Fee:",
+        desc: "$0.30 on orders up to $10.00, and $0.40 on orders over $10.00 ($0 on qualifying $150+ sneakers).",
+      },
+      {
+        title: "Promoted Listings Ads:",
+        desc: "Optional ad rate percentage assessed on the total buyer payment amount (price + shipping + tax).",
+      },
+      {
+        title: "Top Rated Plus Discount:",
+        desc: "10% discount deducted directly from the variable final value fee component on qualifying listings.",
+      },
+    ],
+  },
 };
 
 function formatFormula(formula: string, colorClass: string) {
@@ -225,9 +250,9 @@ export function FormulaBreakdown({
       >
         <div className="flex items-center gap-2">
           <Calculator className="size-4 text-zinc-800" />
-          <h3 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
+          <h2 className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight">
             Formula &amp; Methodology
-          </h3>
+          </h2>
         </div>
         <div className="text-zinc-500 hover:text-zinc-900">
           {isOpen ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}

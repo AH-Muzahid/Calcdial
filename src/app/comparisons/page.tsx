@@ -81,8 +81,8 @@ export default function ComparisonsPage() {
 
         {/* Page Hero Header */}
         <header className="mb-8 pt-2">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-950 font-sans">
-            Platform & Gateway Comparisons
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950 font-sans">
+            Platform &amp; Gateway Comparisons
           </h1>
           <p className="mt-1.5 text-sm sm:text-base text-zinc-500 font-normal leading-relaxed max-w-2xl">
             Side-by-side fee take rates, tiered margins, and net seller profit across competing channels and payment gateways.

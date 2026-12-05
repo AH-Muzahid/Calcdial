@@ -143,6 +143,51 @@ export const GUIDES: GuideMeta[] = [
     updatedAt: "2026-11-28T00:00:00Z",
     estimatedReadMinutes: 9,
   },
+  {
+    slug: "etsy-regulatory-operating-fee-by-country-2026",
+    title: "Etsy Regulatory Operating Fee by Country (2026 Rates & Math)",
+    description: "2026 Etsy Regulatory Operating Fee rates: UK 0.48%, France 1.14%, Italy 0.80%, Spain 0.88%, Canada 0.50%, Hungary 1.97%, Türkiye 1.67% & Vietnam 1.24%.",
+    relatedTools: ["etsy-fee-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    estimatedReadMinutes: 7,
+  },
+  {
+    slug: "etsy-10000-offsite-ads-threshold-guide",
+    title: "Etsy $10,000 Offsite Ads Threshold: Mandatory Lock-In Math",
+    description: "Understand Etsy's $10,000 Offsite Ads threshold: 15% optional vs. 12% lifetime mandatory lock-in, $100 fee cap, and exact SKU repricing math for 2026.",
+    relatedTools: ["etsy-fee-calculator", "pod-profit-calculator"],
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    estimatedReadMinutes: 7,
+  },
+  {
+    slug: "printify-vs-printful-profit-margin-2026",
+    title: "Printify vs. Printful Profit Margins in 2026 (Real Unit Math)",
+    description: "Compare Printify vs. Printful profit margins in 2026 on t-shirts and hoodies across Etsy and Shopify, using real base print costs, shipping & platform fees.",
+    relatedTools: ["pod-profit-calculator", "etsy-fee-calculator", "shopify-profit-calculator"],
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    estimatedReadMinutes: 7,
+  },
+  {
+    slug: "tiktok-shop-refund-fee-and-return-losses-2026",
+    title: "TikTok Shop Refund Fees & Return Margin Math for Sellers (2026)",
+    description: "Learn how TikTok Shop refund fees work in 2026: 20% refund admin fee (capped at $5/item), non-refundable 1.8% + $0.30 processing, and real return loss math.",
+    relatedTools: ["tiktok-shop-fee-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    estimatedReadMinutes: 6,
+  },
+  {
+    slug: "shopify-paypal-2-percent-transaction-fee-trap",
+    title: "Shopify PayPal 2% Transaction Fee Trap & Plan Break-Even Math",
+    description: "Avoid Shopify's 2% third-party transaction fee on PayPal & Stripe. See exact 5.49% + $0.49 cost math on $50/$100 orders and plan upgrade break-even math.",
+    relatedTools: ["shopify-profit-calculator", "stripe-vs-paypal-fee-calculator"],
+    publishedAt: "2026-12-05T00:00:00Z",
+    updatedAt: "2026-12-05T00:00:00Z",
+    estimatedReadMinutes: 6,
+  },
 ];
 
 export const TOOLS: ToolConfig[] = [
@@ -212,7 +257,13 @@ export const TOOLS: ToolConfig[] = [
       { question: "Does Etsy charge fees on shipping charges?", answer: "Yes. Both the 6.5% transaction fee and the localized payment processing fee apply to the combined total of the item price plus shipping." },
     ],
     relatedTools: ["etsy-vs-shopify-vs-tiktok-shop-calculator", "pod-profit-calculator", "shopify-profit-calculator"],
-    relatedGuides: ["how-to-calculate-etsy-fees-2026", "etsy-vs-shopify-vs-tiktok-shop-comparison"],
+    relatedGuides: [
+      "how-much-does-etsy-take-from-a-25-dollar-sale",
+      "how-to-calculate-etsy-fees-2026",
+      "etsy-regulatory-operating-fee-by-country-2026",
+      "etsy-10000-offsite-ads-threshold-guide",
+      "etsy-vs-shopify-vs-tiktok-shop-comparison",
+    ],
   },
   {
     slug: "pod-profit-calculator",
@@ -272,7 +323,11 @@ export const TOOLS: ToolConfig[] = [
       { question: "How do platform fees affect POD profit?", answer: "Marketplaces like Etsy take 12-25% in total fees, while custom Shopify storefronts only take 2.9% + $0.30 payment fees, giving Shopify sellers superior margins at scale." },
     ],
     relatedTools: ["etsy-fee-calculator", "shopify-profit-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
-    relatedGuides: ["pod-pricing-strategy-offsite-ads", "how-to-calculate-etsy-fees-2026"],
+    relatedGuides: [
+      "printify-vs-printful-profit-margin-2026",
+      "pod-pricing-strategy-offsite-ads",
+      "how-to-calculate-etsy-fees-2026",
+    ],
   },
   {
     slug: "tiktok-shop-fee-calculator",
@@ -338,7 +393,11 @@ export const TOOLS: ToolConfig[] = [
       { question: "Do creators pay TikTok Shop fees?", answer: "No, fees and creator commissions are deducted from the seller's gross payout." },
     ],
     relatedTools: ["etsy-vs-shopify-vs-tiktok-shop-calculator", "shopify-profit-calculator", "etsy-fee-calculator"],
-    relatedGuides: ["etsy-vs-shopify-vs-tiktok-shop-comparison"],
+    relatedGuides: [
+      "tiktok-shop-fees-2026",
+      "tiktok-shop-refund-fee-and-return-losses-2026",
+      "etsy-vs-shopify-vs-tiktok-shop-comparison",
+    ],
   },
   {
     slug: "shopify-profit-calculator",
@@ -430,7 +489,11 @@ export const TOOLS: ToolConfig[] = [
       },
     ],
     relatedTools: ["etsy-vs-shopify-vs-tiktok-shop-calculator", "pod-profit-calculator", "tiktok-shop-fee-calculator"],
-    relatedGuides: ["etsy-vs-shopify-vs-tiktok-shop-comparison"],
+    relatedGuides: [
+      "how-much-does-shopify-take-per-sale",
+      "shopify-paypal-2-percent-transaction-fee-trap",
+      "etsy-vs-shopify-vs-tiktok-shop-comparison",
+    ],
   },
   {
     slug: "etsy-vs-shopify-vs-tiktok-shop-calculator",
@@ -564,6 +627,98 @@ export const TOOLS: ToolConfig[] = [
     ],
     relatedTools: ["shopify-profit-calculator", "etsy-fee-calculator"],
     relatedGuides: ["pass-payment-processing-fees-to-clients"],
+  },
+  {
+    slug: "ebay-fee-calculator",
+    title: "eBay Fee Calculator (2026 Final Value & Profit)",
+    shortDescription: "Calculate 2026 eBay US final value fees by category, $0.30/$0.40 per-order fee, Promoted Listings ads, Store discounts, and net profit.",
+    cluster: "A",
+    phase: 1,
+    targetKeywords: ["ebay fee calculator", "ebay seller fee calculator 2026", "ebay final value fee calculator"],
+    formulaMarkdown: "`Net Profit = (Sale Price + Buyer Shipping) − (Variable FVF % on Price+Ship+Tax + $0.30/$0.40 Fixed Fee + Promoted Ads % + COGS + Shipping)`",
+    formulaFn: "calculateEbayFees",
+    formulaConfig: {
+      primaryFormula: "Net Profit = Gross Revenue − (Variable FVF % + $0.30/$0.40 Fixed Fee + Promoted Ads + COGS + Postage)",
+      items: [
+        { title: "Variable Final Value Fee:", desc: "13.6% in most categories (12.7%–9.35% with Basic+ Store; 8% on $150+ sneakers; 6.7% on guitars) on price + shipping + tax." },
+        { title: "Per-Order Fixed Fee:", desc: "$0.30 on orders $10.00 or less, and $0.40 on orders over $10.00 ($0 on qualifying $150+ sneakers)." },
+        { title: "Promoted Listings Standard:", desc: "Optional ad rate % assessed on the same buyer payment total (item + shipping + tax)." },
+        { title: "Top Rated Plus Discount:", desc: "10% discount deducted from the variable final value fee percentage for qualifying TRS listings." },
+      ],
+    },
+    workedExampleConfig: {
+      columns: [
+        { header: "Scenario", key: "scenario", align: "left" },
+        { header: "Sale Price", key: "Sale Price", align: "right" },
+        { header: "eBay Fees", key: "eBay Fees", align: "right" },
+        { header: "eBay Payout", key: "eBay Payout", align: "right" },
+        { header: "Net Profit", key: "Net Profit", align: "right", isProfit: true },
+      ],
+    },
+    pSEOPresets: [
+      "general",
+      "electronics",
+      "clothing",
+      "sneakers",
+      "trading-cards",
+      "jewelry",
+      "watches",
+      "books-media",
+      "guitars",
+      "home-garden",
+    ],
+    lastUpdated: "2026-12-05",
+    isComparison: false,
+    dataSnippet: "On a $50.00 US eBay sale in general categories (no store), eBay deducts $7.20 total ($6.80 at 13.6% + $0.40 fixed), leaving $42.80 payout before COGS.",
+    affiliatePartner: "Shopify",
+    affiliateUrl: "https://shopify.pxf.io/c/calcdial",
+    affiliateCta: "Launch your own D2C brand on Shopify (0% marketplace commission)",
+    howToSteps: [
+      { name: "Choose Category & Store Tier", text: "Pick your eBay category and whether you have an active Basic+ Store subscription." },
+      { name: "Enter Sale Price & Costs", text: "Input your listing price, buyer shipping, item COGS, and carrier postage paid." },
+      { name: "Add Promoted Ads & Sales Tax", text: "Include optional Promoted Listings % and buyer sales tax % to model the true fee base." },
+    ],
+    workedExamples: [
+      {
+        label: "General Retail Item ($50.00 Sale, No Store, $15 COGS, $5.50 Postage)",
+        inputs: { "Sale Price": "$50.00", "COGS + Postage": "$20.50", "Category": "General (13.6%)" },
+        result: { "Sale Price": "$50.00", "eBay Fees": "$7.20", "eBay Payout": "$42.80", "Net Profit": "$22.30 (44.6%)" },
+      },
+      {
+        label: "Consumer Electronics ($200 Sale + $10 Shipping, Basic Store 9.35%, 3% Promoted)",
+        inputs: { "Sale Price": "$210.00", "COGS + Postage": "$122.00", "Category": "Electronics Store" },
+        result: { "Sale Price": "$210.00", "eBay Fees": "$26.34", "eBay Payout": "$183.66", "Net Profit": "$61.66 (29.4%)" },
+      },
+      {
+        label: "Collectible Sneakers ($220.00 Sale, Free Shipping, 8% Sneakers Tier)",
+        inputs: { "Sale Price": "$220.00", "COGS + Postage": "$154.00", "Category": "Sneakers $150+" },
+        result: { "Sale Price": "$220.00", "eBay Fees": "$17.60", "eBay Payout": "$202.40", "Net Profit": "$48.40 (22.0%)" },
+      },
+    ],
+    faqs: [
+      {
+        question: "How much does eBay take per sale in 2026?",
+        answer: "In most standard US categories without an eBay Store, eBay charges a 13.6% Final Value Fee (up to $7,500 per item) plus a fixed per-order fee of $0.30 for orders $10 or less, or $0.40 for orders over $10.",
+      },
+      {
+        question: "Does eBay charge final value fees on shipping and sales tax?",
+        answer: "Yes. eBay calculates the Final Value Fee percentage—and any Promoted Listings Standard ad fee—on the total amount of the sale, which includes the item price, buyer-paid shipping, handling, and state sales tax collected at checkout.",
+      },
+      {
+        question: "How much does a Basic eBay Store reduce seller fees?",
+        answer: "While a Starter Store does not reduce final value fees, Basic Stores and above cut general category fees from 13.6% to 12.7% (up to $2,500) and slash Consumer Electronics & Computers fees down to 9.35%.",
+      },
+      {
+        question: "What is eBay's sneaker fee rate for $150+ athletic shoes?",
+        answer: "Qualifying Men's and Women's Athletic Shoes priced at $150 or more total receive a discounted 8.0% Final Value Fee with $0 per-order fixed fee. Sneakers under $150 pay the standard category rate (13.6% no store, 12.7% with Store).",
+      },
+      {
+        question: "How does Top Rated Plus affect eBay fees?",
+        answer: "Qualifying Top Rated Plus listings (same or 1-day handling with 30-day free returns) earn a 10% discount on the variable Final Value Fee percentage. The $0.30/$0.40 per-order fee and Promoted Listings fee are not discounted.",
+      },
+    ],
+    relatedTools: ["etsy-fee-calculator", "shopify-profit-calculator", "etsy-vs-shopify-vs-tiktok-shop-calculator"],
+    relatedGuides: ["etsy-vs-shopify-vs-tiktok-shop-comparison", "how-to-calculate-etsy-fees-2026"],
   },
 ];
 
