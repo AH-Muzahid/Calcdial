@@ -125,7 +125,7 @@ export function EmailCapture({
                         : "border-zinc-300 focus-within:border-[#2b5cfd] focus-within:ring-[#2b5cfd]"
                     )}
                   >
-                    <Mail className="size-4 text-zinc-400 shrink-0 mr-2 select-none" />
+                    <Mail className="size-4 text-zinc-500 shrink-0 mr-2 select-none" aria-hidden="true" />
                     <input
                       type="email"
                       value={email}
@@ -137,7 +137,7 @@ export function EmailCapture({
                       aria-invalid={!!errorMessage}
                       disabled={isSubmitting}
                       required
-                      className="h-full w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none font-sans font-medium disabled:opacity-60"
+                      className="h-full w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-500 focus:outline-none font-sans font-medium disabled:opacity-60"
                     />
                   </div>
 
@@ -161,7 +161,7 @@ export function EmailCapture({
             )}
 
             {/* Privacy Subtext */}
-            <p className="mt-2 text-xs text-zinc-400 font-normal">
+            <p className="mt-2 text-xs text-zinc-500 font-normal">
               We respect your seller privacy. Zero spam, unsubscribe anytime.
             </p>
           </div>

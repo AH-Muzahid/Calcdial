@@ -205,7 +205,7 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-16 border-t border-zinc-200/80 pt-8 pb-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
           <p>© {new Date().getFullYear()} CalcDial. All rights reserved.</p>
-          <p className="text-zinc-400 text-xs text-center sm:text-right">
+          <p className="text-zinc-500 text-xs text-center sm:text-right">
             Independent utility. Not affiliated with Etsy, Shopify, TikTok, Stripe, or PayPal.
           </p>
         </div>

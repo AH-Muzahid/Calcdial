@@ -111,50 +111,42 @@ const MORE_GUIDES = [
   {
     slug: "how-to-calculate-etsy-fees-2026",
     title: "Etsy Fees Explained (2026 Complete Breakdown)",
-    tag: "Etsy",
-    readTime: "8 min",
+    tag: "Etsy 2026",
   },
   {
     slug: "pod-pricing-strategy-offsite-ads",
     title: "Print-on-Demand Pricing Strategy: Avoiding Offsite Ads Losses",
-    tag: "POD",
-    readTime: "7 min",
+    tag: "POD Margin",
   },
   {
     slug: "pass-payment-processing-fees-to-clients",
     title: "Passing Processing Fees to Clients (Gross-Up Guide)",
-    tag: "Payments",
-    readTime: "6 min",
+    tag: "Gross-Up",
   },
   {
     slug: "etsy-regulatory-operating-fee-by-country-2026",
     title: "Etsy Regulatory Operating Fee by Country (2026)",
-    tag: "Etsy",
-    readTime: "7 min",
+    tag: "Country Fees",
   },
   {
     slug: "etsy-10000-offsite-ads-threshold-guide",
     title: "Etsy $10,000 Offsite Ads Mandatory Lock-In Math",
-    tag: "Etsy",
-    readTime: "7 min",
+    tag: "$10K Rule",
   },
   {
     slug: "printify-vs-printful-profit-margin-2026",
     title: "Printify vs. Printful Profit Margins (2026)",
-    tag: "POD",
-    readTime: "7 min",
+    tag: "POD Compare",
   },
   {
     slug: "tiktok-shop-refund-fee-and-return-losses-2026",
     title: "TikTok Shop Refund Fees & Return Math (2026)",
-    tag: "TikTok",
-    readTime: "6 min",
+    tag: "Returns",
   },
   {
     slug: "shopify-paypal-2-percent-transaction-fee-trap",
     title: "Shopify PayPal 2% Fee Trap & Break-Even Math",
-    tag: "Shopify",
-    readTime: "6 min",
+    tag: "2% Trap",
   },
 ];
 
@@ -166,7 +158,7 @@ export function ToolsDirectory() {
         className="pt-32 pb-24 sm:pb-32 text-center px-4 sm:px-6 min-h-[640px] sm:min-h-[704px] flex flex-col justify-center items-center relative overflow-hidden"
         style={{
           backgroundColor: "#010918",
-          backgroundImage: `radial-gradient(ellipse 100% 60% at 50% 50%, rgba(22, 104, 254, 0.95) 0%, rgba(0, 50, 180, 0.45) 45%, transparent 75%), radial-gradient(ellipse 80% 35% at 50% 75%, rgba(255, 255, 255, 0.4) 0%, transparent 65%), linear-gradient(180deg, #010918 0%, #02123b 16%, #003294 34%, #0056ec 50%, #1a6efc 64%, #6baaff 78%, #bed8ff 88%, #eaeef5 95%, #f4f4f5 100%)`,
+          backgroundImage: `linear-gradient(180deg, #010918 0%, #02123b 16%, #003294 34%, #0056ec 50%, #1a6efc 64%, #6baaff 78%, #bed8ff 88%, #eaeef5 95%, #f4f4f5 100%)`,
           backgroundRepeat: "no-repeat",
         }}
         data-header-over-dark="true"
@@ -197,7 +189,7 @@ export function ToolsDirectory() {
         <div className="max-w-3xl mx-auto relative z-10 w-full">
           {/* Glassmorphic Pill Trust Badge */}
           <div className="hero-mindcloud-badge animate-hero-badge mb-6 select-none cursor-default">
-            <span className="size-2 rounded-full bg-emerald-400 animate-pulse relative z-10" />
+            <span className="size-2 rounded-full bg-emerald-400 relative z-10" />
             <span className="relative z-10 font-medium text-xs text-white">Official Rates Verified</span>
             <span className="w-px h-4 bg-white/20 relative z-10" />
             <span className="relative z-10 text-[#badfff] font-semibold text-xs">2026 Updated</span>
@@ -356,20 +348,21 @@ export function ToolsDirectory() {
           ))}
         </div>
 
-        {/* Structured Playbook Index */}
-        <div className="mt-6 rounded-xl border border-zinc-200/80 bg-white overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-          <div className="px-4 sm:px-6 py-4 border-b border-zinc-200/80 bg-zinc-50/80 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <BookOpen className="size-4 text-zinc-500" aria-hidden="true" />
-              <h3 className="text-sm font-semibold text-zinc-900">
-                More Seller Guides
-              </h3>
-            </div>
-            <span className="text-xs font-mono tabular-nums text-zinc-500">
-              {MORE_GUIDES.length} guides
-            </span>
+        {/* More Seller Guides Subheader */}
+        <div className="mt-8 mb-3 flex items-center justify-between gap-4 px-1">
+          <div className="flex items-center gap-2">
+            <BookOpen className="size-4 text-zinc-500" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-zinc-900">
+              More Seller Guides
+            </h3>
           </div>
+          <span className="text-xs font-mono tabular-nums text-zinc-500">
+            {MORE_GUIDES.length} guides
+          </span>
+        </div>
 
+        {/* Clean 2-Column Index */}
+        <div className="rounded-xl border border-zinc-200/80 bg-white overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2">
             {MORE_GUIDES.map((guide, index) => {
               const isLastMobile = index === MORE_GUIDES.length - 1;
@@ -389,7 +382,7 @@ export function ToolsDirectory() {
                   )}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-20 shrink-0 text-center rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-1 text-xs font-medium text-zinc-600 group-hover:border-[#2b5cfd]/30 group-hover:bg-[#2b5cfd]/5 group-hover:text-[#2b5cfd] transition-colors">
+                    <span className="w-28 shrink-0 text-center whitespace-nowrap rounded-md bg-zinc-100/90 px-2.5 py-1 text-xs font-medium text-zinc-600 group-hover:bg-[#2b5cfd]/10 group-hover:text-[#2b5cfd] transition-colors">
                       {guide.tag}
                     </span>
                     <span className="text-sm font-medium text-zinc-800 group-hover:text-[#2b5cfd] transition-colors leading-snug">
@@ -397,15 +390,10 @@ export function ToolsDirectory() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="hidden sm:inline text-xs font-mono tabular-nums text-zinc-500">
-                      {guide.readTime}
-                    </span>
-                    <ArrowRight
-                      className="size-4 text-zinc-400 group-hover:text-[#2b5cfd] transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
+                  <ArrowRight
+                    className="size-4 shrink-0 text-zinc-500 group-hover:text-[#2b5cfd] transition-transform duration-150 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </Link>
               );
             })}

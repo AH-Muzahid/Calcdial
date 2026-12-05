@@ -14,7 +14,7 @@ export function HeroSearchButton() {
             window.dispatchEvent(new CustomEvent("open-command-menu"));
           }
         }}
-        className="flex items-center w-full rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.18)] border border-white/80 p-2 pl-4 gap-2 transition-shadow hover:shadow-[0_16px_36px_rgba(0,0,0,0.22)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#2b5cfd]/30 cursor-pointer text-left group"
+        className="flex items-center w-full rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.18)] p-2 pl-4 gap-2 transition-shadow hover:shadow-[0_16px_36px_rgba(0,0,0,0.22)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#2b5cfd]/30 cursor-pointer text-left group"
         aria-label="Open search command palette"
       >
         <span className="flex-1 min-w-0 py-2 text-sm text-zinc-500 font-normal font-sans truncate select-none">

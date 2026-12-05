@@ -27,7 +27,7 @@ export function FeeTrapCard({
   return (
     <div
       className={cn(
-        "relative isolate flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-white p-4 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] font-sans",
+        "relative isolate flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] font-sans",
         className
       )}
     >
@@ -61,14 +61,14 @@ export function FeeTrapCard({
       </div>
 
       {/* Bottom Link */}
-      <div className="mt-3">
+      <div className="mt-4 pt-3 border-t border-zinc-100">
         <Link
           href={href}
           prefetch={false}
-          className="inline-flex min-h-10 items-center gap-2 py-2 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors group/link"
+          className="inline-flex min-h-10 items-center gap-2 py-2 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors group/link focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40 rounded-lg"
         >
           <span>{actionText}</span>
-          <ArrowRight className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" />
+          <ArrowRight className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" aria-hidden="true" />
         </Link>
       </div>
     </div>

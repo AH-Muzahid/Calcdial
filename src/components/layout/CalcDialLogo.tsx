@@ -4,7 +4,7 @@ import Image from "next/image";
 export function CalcDialLogo({ className = "", isDark = false }: { className?: string; isDark?: boolean }) {
   return (
     <Link href="/" prefetch={false} className={`group inline-flex items-center gap-2.5 ${className}`}>
-      <div className="relative size-9 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+      <div className="relative size-9 flex-shrink-0">
         <Image
           src="/apple-touch-icon.png?v=2"
           alt="CalcDial App Icon"

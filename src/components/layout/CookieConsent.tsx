@@ -42,13 +42,13 @@ export function CookieConsent() {
     <aside
       role="region"
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 animate-in fade-in slide-in-from-bottom-4 duration-300"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 transition-none animate-in fade-in slide-in-from-bottom-4 duration-300"
     >
-      <div className="relative rounded-2xl border border-zinc-200/90 bg-white/95 p-6 shadow-[0_12px_32px_rgba(0,0,0,0.10)] backdrop-blur-md">
+      <div className="relative rounded-2xl bg-white/95 p-6 shadow-[0_12px_32px_rgba(0,0,0,0.12)] backdrop-blur-md">
         <button
           type="button"
           onClick={() => handleConsent("essential")}
-          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40 cursor-pointer"
+          className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-700 hover:bg-zinc-100 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40 cursor-pointer"
           aria-label="Close cookie banner"
         >
           <X className="size-4" />

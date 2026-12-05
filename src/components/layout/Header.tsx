@@ -45,7 +45,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 z-50 w-full transition-all duration-300",
+        "fixed top-0 left-0 z-50 w-full transition-[background-color,border-color,color,box-shadow] duration-300",
         effectiveScrollState === "top" && "bg-transparent border-b border-transparent text-white",
         effectiveScrollState === "dark-scrolled" && "bg-[#010918]/85 backdrop-blur-md border-b border-white/10 text-white shadow-sm",
         effectiveScrollState === "light" && "bg-white/95 backdrop-blur-md border-b border-zinc-200/80 text-zinc-950 shadow-xs"
@@ -126,6 +126,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
             className={cn(
               "size-9 md:hidden flex items-center justify-center rounded-lg transition-colors cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/50",
               isDarkNavbar
@@ -157,23 +158,23 @@ export function Header() {
               className="h-10 flex w-full items-center justify-between rounded-xl border border-zinc-200/90 bg-zinc-50/80 px-3.5 text-xs text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <Search className="size-4 text-zinc-400" />
+                <Search className="size-4 text-zinc-500" aria-hidden="true" />
                 <span>Search tools, fees, guides...</span>
               </div>
-              <span className="rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-xs font-mono text-zinc-500">
+              <span className="hidden sm:inline-flex rounded-md border border-zinc-200 bg-white px-2 py-0.5 text-xs font-mono text-zinc-500">
                 ⌘K
               </span>
             </button>
           </div>
 
           {/* Main Navigation Items */}
-          <nav className="flex flex-col gap-1">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             <Link
               href="/calculators"
               prefetch={false}
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
-                "h-10 flex items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors",
+                "min-h-11 flex items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors",
                 pathname === "/calculators"
                   ? "bg-blue-50/70 text-[#2b5cfd]"
                   : "text-zinc-800 hover:bg-zinc-50"
@@ -188,7 +189,7 @@ export function Header() {
               prefetch={false}
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
-                "h-10 flex items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors",
+                "min-h-11 flex items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors",
                 pathname === "/comparisons"
                   ? "bg-blue-50/70 text-[#2b5cfd]"
                   : "text-zinc-800 hover:bg-zinc-50"
@@ -203,7 +204,7 @@ export function Header() {
               prefetch={false}
               onClick={() => setMobileMenuOpen(false)}
               className={cn(
-                "h-10 flex items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors",
+                "min-h-11 flex items-center justify-between rounded-xl px-4 text-sm font-semibold transition-colors",
                 pathname === "/guides"
                   ? "bg-blue-50/70 text-[#2b5cfd]"
                   : "text-zinc-800 hover:bg-zinc-50"
