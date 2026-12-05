@@ -10,6 +10,7 @@ import { TikTokFeeCalculator } from "@/components/calculators/TikTokFeeCalculato
 import { ShopifyProfitCalculator } from "@/components/calculators/ShopifyProfitCalculator";
 import { MarketplaceComparison } from "@/components/calculators/MarketplaceComparison";
 import { PaymentComparison } from "@/components/calculators/PaymentComparison";
+import { EbayFeeCalculator } from "@/components/calculators/EbayFeeCalculator";
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ slug: t.slug }));
@@ -62,6 +63,7 @@ export default async function EmbedPage({
         {tool.slug === "stripe-vs-paypal-fee-calculator" && (
           <PaymentComparison isEmbed={true} />
         )}
+        {tool.slug === "ebay-fee-calculator" && <EbayFeeCalculator isEmbed={true} />}
       </div>
 
       <footer className="mt-4 pt-2 border-t border-zinc-200/80 flex items-center justify-between text-[11px] text-zinc-500">

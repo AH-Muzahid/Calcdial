@@ -6,6 +6,7 @@ import {
   Shirt,
   ArrowLeftRight,
   CreditCard,
+  Tag,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +43,9 @@ export function ToolIcon({ slug, className = "", size = "md" }: ToolIconProps) {
       case "pod-profit-calculator":
       case "pod":
         return <Shirt className={iconClasses} aria-hidden="true" />;
+      case "ebay-fee-calculator":
+      case "ebay":
+        return <Tag className={iconClasses} aria-hidden="true" />;
       case "etsy-vs-shopify-vs-tiktok-shop-calculator":
       case "comparison":
         return <ArrowLeftRight className={iconClasses} aria-hidden="true" />;
