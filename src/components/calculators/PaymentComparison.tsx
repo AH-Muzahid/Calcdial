@@ -306,27 +306,28 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
             </span>
 
             {/* International Card Toggle */}
-            <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              id="toggle-international"
+              role="switch"
+              aria-checked={isInternational}
+              aria-label="International Payment Card (+1.50%)"
+              onClick={() => setIsInternational(!isInternational)}
+              className="w-full min-h-11 py-1 text-left flex items-center justify-between gap-3 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+            >
               <div className="min-w-0">
-                <label
-                  htmlFor="toggle-international"
-                  className="text-xs font-bold text-zinc-950 block cursor-pointer truncate"
-                >
+                <span className="text-xs font-bold text-zinc-950 block truncate">
                   International Payment Card (+1.50%)
-                </label>
-                <p className="text-[11px] text-zinc-500 font-sans leading-tight mt-0.5">
+                </span>
+                <p className="text-xs text-zinc-500 font-sans leading-tight mt-0.5">
                   Card issued in a country different from your merchant account
                 </p>
               </div>
 
-              <button
-                type="button"
-                id="toggle-international"
-                role="switch"
-                aria-checked={isInternational}
-                onClick={() => setIsInternational(!isInternational)}
+              <span
+                aria-hidden="true"
                 className={cn(
-                  "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                  "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                   isInternational ? "bg-blue-600" : "bg-zinc-200"
                 )}
               >
@@ -336,40 +337,43 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
                     isInternational ? "translate-x-4" : "translate-x-0"
                   )}
                 />
-              </button>
-            </div>
+              </span>
+            </button>
 
             {/* Currency Conversion Toggle */}
-            <div className="pt-2.5 border-t border-zinc-100 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <label
-                  htmlFor="toggle-fx"
-                  className="text-xs font-bold text-zinc-950 block cursor-pointer truncate"
-                >
-                  Cross-Border FX Conversion (+1% to 3%)
-                </label>
-                <p className="text-[11px] text-zinc-500 font-sans leading-tight mt-0.5">
-                  Settlement currency differs from buyer card currency (Stripe +1.0%, PayPal +3.0%)
-                </p>
-              </div>
-
+            <div className="pt-2.5 border-t border-zinc-100">
               <button
                 type="button"
                 id="toggle-fx"
                 role="switch"
                 aria-checked={currencyConversion}
+                aria-label="Cross-Border FX Conversion (+1% to 3%)"
                 onClick={() => setCurrencyConversion(!currencyConversion)}
-                className={cn(
-                  "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
-                  currencyConversion ? "bg-blue-600" : "bg-zinc-200"
-                )}
+                className="w-full min-h-11 py-1 text-left flex items-center justify-between gap-3 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
               >
+                <div className="min-w-0">
+                  <span className="text-xs font-bold text-zinc-950 block truncate">
+                    Cross-Border FX Conversion (+1% to 3%)
+                  </span>
+                  <p className="text-xs text-zinc-500 font-sans leading-tight mt-0.5">
+                    Settlement currency differs from buyer card currency (Stripe +1.0%, PayPal +3.0%)
+                  </p>
+                </div>
+
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-2xs ring-0 transition duration-200 ease-in-out",
-                    currencyConversion ? "translate-x-4" : "translate-x-0"
+                    "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
+                    currencyConversion ? "bg-blue-600" : "bg-zinc-200"
                   )}
-                />
+                >
+                  <span
+                    className={cn(
+                      "pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-2xs ring-0 transition duration-200 ease-in-out",
+                      currencyConversion ? "translate-x-4" : "translate-x-0"
+                    )}
+                  />
+                </span>
               </button>
             </div>
           </div>
@@ -377,15 +381,15 @@ Calculated on CalcDial: ${typeof window !== "undefined" ? window.location.href :
           {/* Monthly Turnover / Processing Volume Simulator */}
           <div className="pt-2 border-t border-zinc-100 space-y-1.5">
             <div className="flex items-center justify-between">
-              <label htmlFor="payment-monthly-volume" className="text-[11px] font-bold text-zinc-950 cursor-pointer">
+              <label htmlFor="payment-monthly-volume" className="text-xs font-bold text-zinc-950 cursor-pointer">
                 Monthly Processing Turnover
               </label>
-              <span className="text-[10px] text-zinc-400 font-sans">
+              <span className="text-xs text-zinc-500 font-sans">
                 Simulate annual cumulative fee impact
               </span>
             </div>
 
-            <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white transition-all hover:border-zinc-400 focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+            <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white transition-colors hover:border-zinc-400 focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
               <span className="pl-3 pr-1 text-xs sm:text-sm font-mono font-bold text-zinc-600 select-none">
                 {result.currencySymbol}
               </span>

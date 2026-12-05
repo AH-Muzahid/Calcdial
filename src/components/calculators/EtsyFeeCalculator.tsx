@@ -320,7 +320,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       <label htmlFor="etsy-sale-price" className="text-xs font-bold text-zinc-900 block mb-1">
                         Sale Price
                       </label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                           {curr.symbol}
                         </span>
@@ -350,7 +350,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       <label htmlFor="etsy-item-cost" className="text-xs font-bold text-zinc-900 block mb-1">
                         Item Cost (COGS)
                       </label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                           {curr.symbol}
                         </span>
@@ -402,7 +402,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       <label htmlFor="etsy-shipping-charged" className="text-xs font-bold text-zinc-900 block mb-1">
                         Buyer Shipping Fee
                       </label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                           {curr.symbol}
                         </span>
@@ -429,7 +429,7 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       <label htmlFor="etsy-shipping-cost" className="text-xs font-bold text-zinc-900 block mb-1">
                         Carrier Cost Paid
                       </label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                           {curr.symbol}
                         </span>
@@ -487,11 +487,13 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       </div>
                     </div>
 
-                    <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+                    <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                         {targetType === "dollar" ? curr.symbol : "%"}
                       </span>
                       <input
+                        id="etsy-target-value"
+                        aria-label={targetType === "dollar" ? "Target Net Profit" : "Target Profit Margin Percentage"}
                         type="number"
                         inputMode="decimal"
                         min={0}
@@ -507,11 +509,13 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                   {/* 2-Column Cost Inputs for Reverse Mode (1 col on mobile, 2 cols on sm+) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Item Cost</label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="etsy-rev-cost" className="text-xs font-bold text-zinc-900 block mb-1">Item Cost</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
+                          id="etsy-rev-cost"
                           type="number"
+                          inputMode="decimal"
                           value={costStr}
                           onChange={(e) => setCostStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -519,11 +523,13 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                       </div>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Carrier Cost</label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="etsy-rev-shipping" className="text-xs font-bold text-zinc-900 block mb-1">Carrier Cost</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
+                          id="etsy-rev-shipping"
                           type="number"
+                          inputMode="decimal"
                           value={shippingCostStr}
                           onChange={(e) => setShippingCostStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -537,23 +543,27 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
               {/* Toggles: Flat, Clean, No Clutter */}
               <div className="space-y-2.5 pt-3 border-t border-zinc-100">
                 {/* Toggle 1: Offsite Ads */}
-                <div className="flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={offsiteAds}
+                  aria-label={`Include Offsite Ads (${adsTier === 0.15 ? "15%" : "12%"})`}
+                  onClick={() => setOffsiteAds(!offsiteAds)}
+                  className="w-full min-h-11 py-1 text-left flex items-center justify-between gap-3 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+                >
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-zinc-900 block truncate">
                       Include Offsite Ads ({adsTier === 0.15 ? "15%" : "12%"})
                     </span>
-                    <span className="text-[11px] text-zinc-500 font-sans block truncate">
+                    <span className="text-xs text-zinc-500 font-sans block truncate">
                       {adsTier === 0.15 ? "15% optional fee (under $10k sales)" : "12% mandatory fee (over $10k sales)"}
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={offsiteAds}
-                    onClick={() => setOffsiteAds(!offsiteAds)}
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                      "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                       offsiteAds ? "bg-blue-600" : "bg-zinc-200"
                     )}
                   >
@@ -563,8 +573,8 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                         offsiteAds ? "translate-x-4" : "translate-x-0"
                       )}
                     />
-                  </button>
-                </div>
+                  </span>
+                </button>
 
                 {/* If Offsite Ads ON, select tier */}
                 {offsiteAds && (
@@ -612,28 +622,33 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                 {showAdvanced && (
                   <div className="pt-2 space-y-2.5">
                     {/* Order Quantity */}
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-zinc-900">Order Quantity</span>
+                    <div className="flex items-center justify-between text-xs min-h-11">
+                      <label htmlFor="etsy-order-quantity" className="font-semibold text-zinc-900">Order Quantity</label>
                       <input
+                        id="etsy-order-quantity"
                         type="number"
                         min={1}
                         max={100}
                         value={quantity}
                         onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-                        className="w-16 h-8 text-center rounded-md border border-zinc-300 font-mono font-bold text-xs"
+                        className="w-20 h-10 text-center rounded-md border border-zinc-300 font-mono font-bold text-xs"
                       />
                     </div>
 
                     {/* Sales Tax */}
-                    <div className="flex items-center justify-between text-xs pt-2 border-t border-zinc-100">
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={applySalesTax}
+                      aria-label="Sales Tax Calculation"
+                      onClick={() => setApplySalesTax(!applySalesTax)}
+                      className="w-full min-h-11 flex items-center justify-between text-xs pt-2 border-t border-zinc-100 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+                    >
                       <span className="font-semibold text-zinc-900">Sales Tax Calculation</span>
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={applySalesTax}
-                        onClick={() => setApplySalesTax(!applySalesTax)}
+                      <span
+                        aria-hidden="true"
                         className={cn(
-                          "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                          "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                           applySalesTax ? "bg-blue-600" : "bg-zinc-200"
                         )}
                       >
@@ -643,22 +658,26 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                             applySalesTax ? "translate-x-4" : "translate-x-0"
                           )}
                         />
-                      </button>
-                    </div>
+                      </span>
+                    </button>
 
                     {/* International */}
-                    <div className="flex items-center justify-between text-xs pt-2 border-t border-zinc-100">
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={isInternational}
+                      aria-label="International Buyer (+1% cross-border processing)"
+                      onClick={() => setIsInternational(!isInternational)}
+                      className="w-full min-h-11 text-left flex items-center justify-between text-xs pt-2 border-t border-zinc-100 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+                    >
                       <div>
                         <span className="font-semibold text-zinc-900 block">International Buyer</span>
-                        <span className="text-[11px] text-zinc-500">+1% cross-border processing</span>
+                        <span className="text-xs text-zinc-500">+1% cross-border processing</span>
                       </div>
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={isInternational}
-                        onClick={() => setIsInternational(!isInternational)}
+                      <span
+                        aria-hidden="true"
                         className={cn(
-                          "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                          "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                           isInternational ? "bg-blue-600" : "bg-zinc-200"
                         )}
                       >
@@ -668,8 +687,8 @@ Calculated via CalcDial (https://calcdial.com/tools/etsy-fee-calculator)`;
                             isInternational ? "translate-x-4" : "translate-x-0"
                           )}
                         />
-                      </button>
-                    </div>
+                      </span>
+                    </button>
                   </div>
                 )}
               </div>

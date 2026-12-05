@@ -244,7 +244,7 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                       <label htmlFor="tiktok-sale-price" className="text-xs font-bold text-zinc-900 block mb-1">
                         Sale Price
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{currSymbol}</span>
                         <input
                           id="tiktok-sale-price"
@@ -269,7 +269,7 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                       <label htmlFor="tiktok-cogs" className="text-xs font-bold text-zinc-900 block mb-1">
                         Item Cost (COGS)
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{currSymbol}</span>
                         <input
                           id="tiktok-cogs"
@@ -316,7 +316,7 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                       <label htmlFor="tiktok-shipping-charged" className="text-xs font-bold text-zinc-900 block mb-1">
                         Buyer Shipping Fee
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{currSymbol}</span>
                         <input
                           id="tiktok-shipping-charged"
@@ -336,7 +336,7 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                       <label htmlFor="tiktok-shipping-cost" className="text-xs font-bold text-zinc-900 block mb-1">
                         Carrier Cost Paid
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{currSymbol}</span>
                         <input
                           id="tiktok-shipping-cost"
@@ -357,10 +357,11 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                 /* Target Margin Mode */
                 <div className="space-y-3.5">
                   <div className="space-y-2">
-                    <span className="text-xs font-bold text-zinc-900 block">Desired Net Margin Goal</span>
-                    <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+                    <label htmlFor="tiktok-target-margin" className="text-xs font-bold text-zinc-900 block">Desired Net Margin Goal</label>
+                    <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">%</span>
                       <input
+                        id="tiktok-target-margin"
                         type="number"
                         inputMode="decimal"
                         min={1}
@@ -376,11 +377,13 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                   {/* 2-Column Row: Cost Inputs (1 col on mobile, 2 cols on sm+) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Item Cost (COGS)</label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="tiktok-rev-cogs" className="text-xs font-bold text-zinc-900 block mb-1">Item Cost (COGS)</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{currSymbol}</span>
                         <input
+                          id="tiktok-rev-cogs"
                           type="number"
+                          inputMode="decimal"
                           value={cogsStr}
                           onChange={(e) => setCogsStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -388,11 +391,13 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                       </div>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Carrier Postage</label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="tiktok-rev-shipping" className="text-xs font-bold text-zinc-900 block mb-1">Carrier Postage</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{currSymbol}</span>
                         <input
+                          id="tiktok-rev-shipping"
                           type="number"
+                          inputMode="decimal"
                           value={shippingCostStr}
                           onChange={(e) => setShippingCostStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -415,23 +420,27 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
 
               {/* Creator Affiliate Flat Row */}
               <div className="pt-3 border-t border-zinc-100 space-y-2.5">
-                <div className="flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={includeAffiliate}
+                  aria-label="Include Creator Affiliate Commission"
+                  onClick={() => setIncludeAffiliate(!includeAffiliate)}
+                  className="w-full min-h-11 py-1 text-left flex items-center justify-between gap-3 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+                >
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-zinc-900 block truncate">
                       Include Creator Affiliate Commission
                     </span>
-                    <span className="text-[11px] text-zinc-500 font-sans block truncate">
+                    <span className="text-xs text-zinc-500 font-sans block truncate">
                       TikTok Creator Marketplace cut
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={includeAffiliate}
-                    onClick={() => setIncludeAffiliate(!includeAffiliate)}
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                      "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                       includeAffiliate ? "bg-blue-600" : "bg-zinc-200"
                     )}
                   >
@@ -441,8 +450,8 @@ Calculated via CalcDial (https://calcdial.com/tools/tiktok-shop-fee-calculator)`
                         includeAffiliate ? "translate-x-4" : "translate-x-0"
                       )}
                     />
-                  </button>
-                </div>
+                  </span>
+                </button>
 
                 {/* Affiliate % options if active */}
                 {includeAffiliate && (

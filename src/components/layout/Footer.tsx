@@ -12,49 +12,49 @@ export function Footer() {
           {/* Column 1: Calculators */}
           <div>
             <p className="text-xs font-semibold text-zinc-950 font-sans">
-              <Link href="/calculators" prefetch={false} className="inline-flex min-h-8 items-center hover:text-[#2b5cfd] transition-colors">
+              <Link href="/calculators" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center hover:text-[#2b5cfd] transition-colors">
                 Calculators
               </Link>
             </p>
             <ul className="mt-2 space-y-1 text-sm">
               <li>
-                <Link href="/calculators" prefetch={false} className="inline-flex min-h-8 items-center gap-1 py-1 font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors">
+                <Link href="/calculators" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center gap-1 py-1 font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors">
                   <span>All Calculators Directory</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </li>
               <li>
-                <Link href="/tools/etsy-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/etsy-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Etsy Fee Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/ebay-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/ebay-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   eBay Fee Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/shopify-profit-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/shopify-profit-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Shopify Profit &amp; ROAS Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/tiktok-shop-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/tiktok-shop-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   TikTok Shop Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/tools/stripe-vs-paypal-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/stripe-vs-paypal-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Stripe vs PayPal
                 </Link>
               </li>
               <li>
-                <Link href="/tools/pod-profit-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/pod-profit-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Print-on-Demand Profit
                 </Link>
               </li>
               <li>
-                <Link href="/comparisons" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/comparisons" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   All Comparisons Hub
                 </Link>
               </li>
@@ -64,54 +64,54 @@ export function Footer() {
           {/* Column 2: Seller Guides */}
           <div>
             <p className="text-xs font-semibold text-zinc-950 font-sans">
-              <Link href="/guides" prefetch={false} className="inline-flex min-h-8 items-center hover:text-[#2b5cfd] transition-colors">
+              <Link href="/guides" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center hover:text-[#2b5cfd] transition-colors">
                 Seller Guides
               </Link>
             </p>
             <ul className="mt-2 space-y-1 text-sm">
               <li>
-                <Link href="/guides" prefetch={false} className="inline-flex min-h-8 items-center gap-1 py-1 font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors">
+                <Link href="/guides" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center gap-1 py-1 font-semibold text-[#2b5cfd] hover:text-[#2554f6] transition-colors">
                   <span>All Guides Directory</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </li>
               <li>
-                <Link href="/guides/how-much-does-etsy-take-from-a-25-dollar-sale" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/how-much-does-etsy-take-from-a-25-dollar-sale" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Etsy Fees on a $25 Sale
                 </Link>
               </li>
               <li>
-                <Link href="/guides/how-much-does-shopify-take-per-sale" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/how-much-does-shopify-take-per-sale" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Shopify Fees Per Sale
                 </Link>
               </li>
               <li>
-                <Link href="/guides/tiktok-shop-fees-2026" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/tiktok-shop-fees-2026" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   TikTok Shop Fees 2026
                 </Link>
               </li>
               <li>
-                <Link href="/guides/how-to-calculate-etsy-fees-2026" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/how-to-calculate-etsy-fees-2026" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Etsy Fees in 2026
                 </Link>
               </li>
               <li>
-                <Link href="/guides/etsy-vs-shopify-vs-tiktok-shop-comparison" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/etsy-vs-shopify-vs-tiktok-shop-comparison" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Etsy vs Shopify vs TikTok
                 </Link>
               </li>
               <li>
-                <Link href="/guides/pod-pricing-strategy-offsite-ads" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/pod-pricing-strategy-offsite-ads" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   POD Pricing Strategy
                 </Link>
               </li>
               <li>
-                <Link href="/guides/pass-payment-processing-fees-to-clients" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/guides/pass-payment-processing-fees-to-clients" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Invoice Gross-Up Guide
                 </Link>
               </li>
               <li>
-                <Link href="/#fee-traps" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/#fee-traps" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Platform Fee Traps
                 </Link>
               </li>
@@ -120,42 +120,42 @@ export function Footer() {
 
           {/* Column 3: Platforms */}
           <div>
-            <p className="text-xs font-semibold text-zinc-950 font-sans inline-flex min-h-8 items-center">
+            <p className="text-xs font-semibold text-zinc-950 font-sans inline-flex min-h-10 sm:min-h-9 items-center">
               Platforms
             </p>
             <ul className="mt-2 space-y-1 text-sm">
               <li>
-                <Link href="/tools/etsy-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/etsy-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Etsy Marketplace
                 </Link>
               </li>
               <li>
-                <Link href="/tools/ebay-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/ebay-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   eBay US Marketplace
                 </Link>
               </li>
               <li>
-                <Link href="/tools/shopify-profit-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/shopify-profit-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Shopify Stores
                 </Link>
               </li>
               <li>
-                <Link href="/tools/tiktok-shop-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/tiktok-shop-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   TikTok Shop
                 </Link>
               </li>
               <li>
-                <Link href="/tools/stripe-vs-paypal-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/stripe-vs-paypal-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Stripe Payments
                 </Link>
               </li>
               <li>
-                <Link href="/tools/stripe-vs-paypal-fee-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/stripe-vs-paypal-fee-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   PayPal Commerce
                 </Link>
               </li>
               <li>
-                <Link href="/tools/pod-profit-calculator" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/tools/pod-profit-calculator" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Printify POD
                 </Link>
               </li>
@@ -164,27 +164,27 @@ export function Footer() {
 
           {/* Column 4: Trust & Legal */}
           <div>
-            <p className="text-xs font-semibold text-zinc-950 font-sans inline-flex min-h-8 items-center">
+            <p className="text-xs font-semibold text-zinc-950 font-sans inline-flex min-h-10 sm:min-h-9 items-center">
               Trust &amp; Legal
             </p>
             <ul className="mt-2 space-y-1 text-sm">
               <li>
-                <Link href="/about" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/about" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   About CalcDial
                 </Link>
               </li>
               <li>
-                <Link href="/terms" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/terms" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Terms of Service &amp; Disclaimer
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/privacy-policy" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/contact" prefetch={false} className="inline-flex min-h-8 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
+                <Link href="/contact" prefetch={false} className="inline-flex min-h-10 sm:min-h-9 items-center py-1 text-zinc-600 hover:text-[#2b5cfd] transition-colors">
                   Contact Support
                 </Link>
               </li>

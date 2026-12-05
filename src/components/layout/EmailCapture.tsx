@@ -128,6 +128,7 @@ export function EmailCapture({
                     <Mail className="size-4 text-zinc-500 shrink-0 mr-2 select-none" aria-hidden="true" />
                     <input
                       type="email"
+                      aria-label="Email address"
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);

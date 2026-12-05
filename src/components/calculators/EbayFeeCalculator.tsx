@@ -284,7 +284,7 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                       <label htmlFor="ebay-sale-price" className="text-xs font-bold text-zinc-900 block mb-1">
                         Sale Price
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
                         <input
                           id="ebay-sale-price"
@@ -309,7 +309,7 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                       <label htmlFor="ebay-item-cost" className="text-xs font-bold text-zinc-900 block mb-1">
                         Item Cost (COGS)
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
                         <input
                           id="ebay-item-cost"
@@ -355,7 +355,7 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                       <label htmlFor="ebay-shipping-charged" className="text-xs font-bold text-zinc-900 block mb-1">
                         Buyer Shipping Paid
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
                         <input
                           id="ebay-shipping-charged"
@@ -375,7 +375,7 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                       <label htmlFor="ebay-shipping-cost" className="text-xs font-bold text-zinc-900 block mb-1">
                         Carrier Cost Paid
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
                         <input
                           id="ebay-shipping-cost"
@@ -425,11 +425,13 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                       </div>
                     </div>
 
-                    <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+                    <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                         {targetType === "dollar" ? "$" : "%"}
                       </span>
                       <input
+                        id="ebay-target-value"
+                        aria-label={targetType === "dollar" ? "Target Net Profit" : "Target Profit Margin Percentage"}
                         type="number"
                         inputMode="decimal"
                         min={0}
@@ -444,11 +446,13 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Item Cost (COGS)</label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="ebay-rev-cost" className="text-xs font-bold text-zinc-900 block mb-1">Item Cost (COGS)</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
                         <input
+                          id="ebay-rev-cost"
                           type="number"
+                          inputMode="decimal"
                           value={costStr}
                           onChange={(e) => setCostStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -456,11 +460,13 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                       </div>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Carrier Cost Paid</label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="ebay-rev-shipping" className="text-xs font-bold text-zinc-900 block mb-1">Carrier Cost Paid</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">$</span>
                         <input
+                          id="ebay-rev-shipping"
                           type="number"
+                          inputMode="decimal"
                           value={shippingCostStr}
                           onChange={(e) => setShippingCostStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -507,32 +513,38 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                 </div>
 
                 {/* Top Rated Plus Toggle */}
-                <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100">
-                  <div className="min-w-0">
-                    <span className="text-xs font-bold text-zinc-900 block truncate">
-                      Top Rated Plus Seller (-10% Variable FVF)
-                    </span>
-                    <span className="text-[11px] text-zinc-500 font-sans block truncate">
-                      1-day handling &amp; 30-day free returns
-                    </span>
-                  </div>
-
+                <div className="pt-2 border-t border-zinc-100">
                   <button
                     type="button"
                     role="switch"
                     aria-checked={topRatedPlus}
+                    aria-label="Top Rated Plus Seller (-10% Variable FVF)"
                     onClick={() => setTopRatedPlus(!topRatedPlus)}
-                    className={cn(
-                      "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
-                      topRatedPlus ? "bg-blue-600" : "bg-zinc-200"
-                    )}
+                    className="w-full min-h-11 py-1 text-left flex items-center justify-between gap-3 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
                   >
+                    <div className="min-w-0">
+                      <span className="text-xs font-bold text-zinc-900 block truncate">
+                        Top Rated Plus Seller (-10% Variable FVF)
+                      </span>
+                      <span className="text-xs text-zinc-500 font-sans block truncate">
+                        1-day handling &amp; 30-day free returns
+                      </span>
+                    </div>
+
                     <span
+                      aria-hidden="true"
                       className={cn(
-                        "pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out",
-                        topRatedPlus ? "translate-x-4" : "translate-x-0"
+                        "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
+                        topRatedPlus ? "bg-blue-600" : "bg-zinc-200"
                       )}
-                    />
+                    >
+                      <span
+                        className={cn(
+                          "pointer-events-none inline-block size-4 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out",
+                          topRatedPlus ? "translate-x-4" : "translate-x-0"
+                        )}
+                      />
+                    </span>
                   </button>
                 </div>
 
@@ -547,20 +559,22 @@ Calculated via CalcDial (https://calcdial.com/tools/ebay-fee-calculator)`;
                 </button>
 
                 {showAdvanced && (
-                  <div className="flex items-center justify-between text-xs pt-1">
+                  <div className="flex items-center justify-between text-xs pt-1 min-h-11">
                     <div>
-                      <span className="font-semibold text-zinc-900 block">Buyer State Sales Tax (%)</span>
-                      <span className="text-[11px] text-zinc-500">eBay charges FVF % on tax too</span>
+                      <label htmlFor="ebay-sales-tax" className="font-semibold text-zinc-900 block">Buyer State Sales Tax (%)</label>
+                      <span className="text-xs text-zinc-500">eBay charges FVF % on tax too</span>
                     </div>
-                    <div className="relative flex items-center w-24 h-9 rounded-lg border border-zinc-300 bg-white px-2.5">
+                    <div className="relative flex items-center w-24 h-10 rounded-lg border border-zinc-300 bg-white px-2.5">
                       <input
+                        id="ebay-sales-tax"
                         type="number"
+                        inputMode="decimal"
                         min={0}
                         max={20}
                         step="0.5"
                         value={salesTaxPctStr}
                         onChange={(e) => setSalesTaxPctStr(e.target.value)}
-                        className="w-full bg-transparent font-mono font-bold text-xs text-zinc-950 focus:outline-hidden"
+                        className="h-full w-full bg-transparent font-mono font-bold text-xs text-zinc-950 focus:outline-hidden"
                       />
                       <span className="text-xs font-mono font-bold text-zinc-500 ml-1">%</span>
                     </div>

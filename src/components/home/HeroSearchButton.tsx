@@ -17,8 +17,9 @@ export function HeroSearchButton() {
         className="flex items-center w-full rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.18)] p-2 pl-4 gap-2 transition-shadow hover:shadow-[0_16px_36px_rgba(0,0,0,0.22)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#2b5cfd]/30 cursor-pointer text-left group"
         aria-label="Open search command palette"
       >
-        <span className="flex-1 min-w-0 py-2 text-sm text-zinc-500 font-normal font-sans truncate select-none">
-          Search seller calculators (Etsy, Shopify, TikTok)...
+        <span className="flex-1 min-w-0 py-2 text-sm text-zinc-500 font-normal font-sans select-none">
+          <span className="sm:hidden">Search seller calculators...</span>
+          <span className="hidden sm:inline">Search seller calculators (Etsy, Shopify, TikTok)...</span>
         </span>
         <div className="hidden sm:inline-flex items-center gap-1 mr-1 px-2 py-1 rounded-lg bg-zinc-100 border border-zinc-200/80 text-xs font-mono font-semibold text-zinc-500">
           <span>⌘</span>

@@ -39,10 +39,10 @@ export function CalculatorCard({
 
         {/* Text Details */}
         <div className="flex flex-col min-w-0">
-          <span className="font-semibold text-base tracking-tight text-zinc-950 group-hover:text-[#2b5cfd] transition-colors duration-150 leading-snug truncate">
+          <span className="font-semibold text-base tracking-tight text-zinc-950 group-hover:text-[#2b5cfd] transition-colors duration-150 leading-snug">
             {title}
           </span>
-          <p className="text-xs text-zinc-500 font-normal leading-normal mt-0.5 truncate">
+          <p className="text-xs text-zinc-500 font-normal leading-normal mt-0.5 line-clamp-2">
             {subtitle}
           </p>
         </div>

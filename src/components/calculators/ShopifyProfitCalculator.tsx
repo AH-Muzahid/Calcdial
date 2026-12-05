@@ -259,7 +259,7 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                       <label htmlFor="shopify-price" className="text-xs font-bold text-zinc-900 block mb-1">
                         Retail Price
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
                           id="shopify-price"
@@ -284,7 +284,7 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                       <label htmlFor="shopify-cogs" className="text-xs font-bold text-zinc-900 block mb-1">
                         Item Cost (COGS)
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
                           id="shopify-cogs"
@@ -331,7 +331,7 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                       <label htmlFor="shopify-shipping-charged" className="text-xs font-bold text-zinc-900 block mb-1">
                         Buyer Shipping Fee
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
                           id="shopify-shipping-charged"
@@ -351,7 +351,7 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                       <label htmlFor="shopify-shipping-cost" className="text-xs font-bold text-zinc-900 block mb-1">
                         Carrier Cost Paid
                       </label>
-                      <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
                           id="shopify-shipping-cost"
@@ -402,11 +402,13 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                       </div>
                     </div>
 
-                    <div className="relative flex items-center min-h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+                    <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">
                         {targetType === "margin" ? "%" : curr.symbol}
                       </span>
                       <input
+                        id="shopify-target-value"
+                        aria-label={targetType === "margin" ? "Target Margin Percentage" : "Target Net Profit"}
                         type="number"
                         inputMode="decimal"
                         min={0}
@@ -422,11 +424,13 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                   {/* 2-Column Row: Cost Inputs (1 col on mobile, 2 cols on sm+) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Item Cost (COGS)</label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="shopify-rev-cogs" className="text-xs font-bold text-zinc-900 block mb-1">Item Cost (COGS)</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
+                          id="shopify-rev-cogs"
                           type="number"
+                          inputMode="decimal"
                           value={cogsStr}
                           onChange={(e) => setCogsStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -434,11 +438,13 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                       </div>
                     </div>
                     <div>
-                      <label className="text-xs font-bold text-zinc-900 block mb-1">Carrier Shipping</label>
-                      <div className="relative flex items-center min-h-10 rounded-lg border border-zinc-300 bg-white px-2.5 transition-all focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
+                      <label htmlFor="shopify-rev-shipping" className="text-xs font-bold text-zinc-900 block mb-1">Carrier Shipping</label>
+                      <div className="relative flex items-center h-11 rounded-lg border border-zinc-300 bg-white px-2.5 transition-colors focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600">
                         <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                         <input
+                          id="shopify-rev-shipping"
                           type="number"
+                          inputMode="decimal"
                           value={shippingCostStr}
                           onChange={(e) => setShippingCostStr(e.target.value)}
                           className="h-full w-full bg-transparent font-mono font-bold text-sm text-zinc-950 focus:outline-hidden"
@@ -472,23 +478,27 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
 
               {/* Marketing Ad Spend (CAC) Flat Row */}
               <div className="pt-3 border-t border-zinc-100 space-y-2.5">
-                <div className="flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={includeAds}
+                  aria-label="Include Ad Spend per Order (CAC)"
+                  onClick={() => setIncludeAds(!includeAds)}
+                  className="w-full min-h-11 py-1 text-left flex items-center justify-between gap-3 cursor-pointer rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
+                >
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-zinc-900 block truncate">
                       Include Ad Spend per Order (CAC)
                     </span>
-                    <span className="text-[11px] text-zinc-500 font-sans block truncate">
+                    <span className="text-xs text-zinc-500 font-sans block truncate">
                       Meta, Google &amp; TikTok customer acquisition
                     </span>
                   </div>
 
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={includeAds}
-                    onClick={() => setIncludeAds(!includeAds)}
+                  <span
+                    aria-hidden="true"
                     className={cn(
-                      "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden",
+                      "relative inline-flex h-5 w-9 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out",
                       includeAds ? "bg-blue-600" : "bg-zinc-200"
                     )}
                   >
@@ -498,20 +508,22 @@ Calculated via CalcDial (https://calcdial.com/tools/shopify-profit-calculator)`;
                         includeAds ? "translate-x-4" : "translate-x-0"
                       )}
                     />
-                  </button>
-                </div>
+                  </span>
+                </button>
 
                 {/* CAC input if active */}
                 {includeAds && (
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    <span className="text-zinc-600 font-medium">Ad Spend per Order:</span>
-                    <div className="relative flex items-center w-28 h-9 rounded-lg border border-zinc-300 bg-white px-2.5 focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
+                  <div className="flex items-center justify-between text-xs pt-1 min-h-11">
+                    <label htmlFor="shopify-ad-spend" className="text-zinc-600 font-medium">Ad Spend per Order:</label>
+                    <div className="relative flex items-center w-28 h-10 rounded-lg border border-zinc-300 bg-white px-2.5 focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950">
                       <span className="text-xs font-mono font-bold text-zinc-500 select-none mr-1">{curr.symbol}</span>
                       <input
+                        id="shopify-ad-spend"
                         type="number"
+                        inputMode="decimal"
                         value={adSpendStr}
                         onChange={(e) => setAdSpendStr(e.target.value)}
-                        className="w-full bg-transparent font-mono font-bold text-xs text-zinc-950 focus:outline-hidden"
+                        className="h-full w-full bg-transparent font-mono font-bold text-xs text-zinc-950 focus:outline-hidden"
                       />
                     </div>
                   </div>
