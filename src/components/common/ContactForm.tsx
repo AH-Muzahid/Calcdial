@@ -2,14 +2,17 @@
 
 import React, { useState } from "react";
 import { CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { submitForm, buildMailtoFallbackUrl } from "@/lib/forms/submit";
 
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("Report Fee Schedule Change / Outdated Rate");
   const [message, setMessage] = useState("");
+  const [botcheck, setBotcheck] = useState("");
 
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const [submitError, setSubmitError] = useState<{ message: string; showMailto: boolean } | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -32,7 +35,7 @@ export function ContactForm() {
     return newErrors;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const newErrors = validate();
     if (Object.keys(newErrors).length > 0) {
@@ -41,16 +44,32 @@ export function ContactForm() {
     }
 
     setErrors({});
+    setSubmitError(null);
     setIsSubmitting(true);
 
-    // Simulate reliable submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      setName("");
-      setEmail("");
-      setMessage("");
-    }, 600);
+    const res = await submitForm({
+      kind: "contact",
+      name: name.trim(),
+      email: email.trim(),
+      subject,
+      message: message.trim(),
+      botcheck,
+    });
+
+    setIsSubmitting(false);
+
+    if (!res.ok) {
+      setSubmitError({
+        message: res.error || "Failed to send message. Please try again.",
+        showMailto: res.provider === "unconfigured",
+      });
+      return;
+    }
+
+    setIsSubmitted(true);
+    setName("");
+    setEmail("");
+    setMessage("");
   };
 
   if (isSubmitted) {
@@ -78,6 +97,16 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-7 shadow-xs">
+      <input
+        type="text"
+        name="botcheck"
+        value={botcheck}
+        onChange={(e) => setBotcheck(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
       {/* Name Input */}
       <div>
         <label htmlFor="contact-name" className="block text-xs font-semibold text-zinc-700 cursor-pointer">
@@ -190,11 +219,28 @@ export function ContactForm() {
         )}
       </div>
 
+      {submitError && (
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50/80 p-3.5 text-xs text-rose-800 space-y-2">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="size-4 text-rose-600 shrink-0 mt-0.5" />
+            <span>{submitError.message}</span>
+          </div>
+          {submitError.showMailto && (
+            <a
+              href={buildMailtoFallbackUrl({ name, email, subject, message })}
+              className="inline-flex min-h-8 items-center font-semibold text-[#2b5cfd] hover:underline"
+            >
+              Send via your email app (support@calcdial.com) &rarr;
+            </a>
+          )}
+        </div>
+      )}
+
       {/* Submit Button */}
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-11 rounded-xl bg-zinc-950 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-zinc-800 active:scale-[0.99] cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
+        className="w-full min-h-11 rounded-xl bg-zinc-950 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-zinc-800 active:scale-[0.99] cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {isSubmitting ? (
           <span>Sending...</span>

@@ -1,11 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, CheckCircle2 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { CobaltSprite } from "@/components/home/CobaltSprite";
+import { submitForm } from "@/lib/forms/submit";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { cn } from "@/lib/utils";
+
+const CobaltSprite = dynamic(
+  () => import("@/components/home/CobaltSprite").then((m) => m.CobaltSprite),
+  { ssr: false }
+);
 
 interface EmailCaptureProps {
   source: "calculator-result" | "guide-footer" | "homepage";
@@ -25,16 +31,42 @@ export function EmailCapture({
   className = "",
 }: EmailCaptureProps) {
   const [email, setEmail] = useState("");
+  const [botcheck, setBotcheck] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes("@")) return;
+    const trimmed = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    setErrorMessage(null);
+    setIsSubmitting(true);
+
+    const res = await submitForm({
+      kind: "newsletter",
+      email: trimmed,
+      source,
+      toolSlug,
+      botcheck,
+    });
+
+    setIsSubmitting(false);
+
+    if (!res.ok) {
+      setErrorMessage(res.error || "Unable to subscribe right now. Please try again.");
+      return;
+    }
 
     trackEvent({
       name: "email_signup",
       params: { source, tool_slug: toolSlug },
     });
+    setEmail("");
     setSubmitted(true);
   };
 
@@ -49,9 +81,9 @@ export function EmailCapture({
         {/* Left Side: Editorial & Subscription Form */}
         <div className="w-full lg:max-w-xl text-left">
           {/* Main Headline */}
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 font-sans leading-snug">
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 font-sans leading-snug">
             {headline}
-          </h3>
+          </h2>
 
           {/* Subtitle */}
           <p className="mt-2 text-sm text-zinc-600 font-normal leading-normal max-w-lg">
@@ -71,27 +103,60 @@ export function EmailCapture({
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-md">
-                {/* Compact Email Input */}
-                <div className="relative flex items-center flex-1 h-10 rounded-xl border border-zinc-300 bg-white px-3.5 shadow-2xs focus-within:border-[#2b5cfd] focus-within:ring-1 focus-within:ring-[#2b5cfd] transition-all">
-                  <Mail className="size-4 text-zinc-400 shrink-0 mr-2 select-none" />
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    required
-                    className="w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none font-sans font-medium"
-                  />
+              <form onSubmit={handleSubmit} className="space-y-2 max-w-md" noValidate>
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={botcheck}
+                  onChange={(e) => setBotcheck(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  {/* Compact Email Input */}
+                  <div
+                    className={cn(
+                      "relative flex items-center w-full sm:flex-1 h-10 min-h-10 rounded-xl border bg-white px-3.5 shadow-2xs focus-within:ring-1 transition-colors",
+                      errorMessage
+                        ? "border-rose-400 focus-within:border-rose-500 focus-within:ring-rose-500"
+                        : "border-zinc-300 focus-within:border-[#2b5cfd] focus-within:ring-[#2b5cfd]"
+                    )}
+                  >
+                    <Mail className="size-4 text-zinc-400 shrink-0 mr-2 select-none" />
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errorMessage) setErrorMessage(null);
+                      }}
+                      placeholder="Enter your email address"
+                      aria-invalid={!!errorMessage}
+                      disabled={isSubmitting}
+                      required
+                      className="h-full w-full bg-transparent text-sm text-zinc-950 placeholder:text-zinc-400 focus:outline-none font-sans font-medium disabled:opacity-60"
+                    />
+                  </div>
+
+                  {/* Pixel Matrix Subscribe Button */}
+                  <PixelButton
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="h-10 px-5 rounded-xl font-semibold text-sm shrink-0 justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    <span>{isSubmitting ? "Subscribing..." : buttonText}</span>
+                  </PixelButton>
                 </div>
 
-                {/* Pixel Matrix Subscribe Button */}
-                <PixelButton
-                  type="submit"
-                  className="h-10 px-5 rounded-xl font-semibold text-sm shrink-0 justify-center"
-                >
-                  <span>{buttonText}</span>
-                </PixelButton>
+                {errorMessage && (
+                  <p role="alert" className="flex items-center gap-1.5 text-xs text-rose-600 font-medium">
+                    <AlertCircle className="size-3.5 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </p>
+                )}
               </form>
             )}
 
