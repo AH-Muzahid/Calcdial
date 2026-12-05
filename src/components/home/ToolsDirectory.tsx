@@ -2,7 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight, BookOpen } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { CalculatorCard } from "./CalculatorCard";
 import { GuideCard } from "./GuideCard";
 import { HeroShowcaseCard } from "./HeroShowcaseCard";
@@ -52,47 +53,98 @@ const POPULAR_CALCULATORS = [
     href: "/tools/stripe-vs-paypal-fee-calculator",
     icon: <ToolIcon slug="stripe-paypal" size="md" />,
   },
+  {
+    id: "ebay",
+    title: "eBay Fee Calculator",
+    subtitle: "2026 FVF tiers, $0.40 fixed fee & promoted ads.",
+    href: "/tools/ebay-fee-calculator",
+    icon: <ToolIcon slug="ebay" size="md" />,
+  },
 ];
 
 const FEATURED_GUIDES = [
   {
     slug: "how-much-does-etsy-take-from-a-25-dollar-sale",
     title: "How Much Does Etsy Take From a $25 Sale?",
+    description:
+      "Line-by-line US fee math ($2.83 total), shipping cuts, and Offsite Ads tiers.",
     readTime: "10 min read",
     type: "etsy" as const,
   },
   {
     slug: "how-much-does-shopify-take-per-sale",
     title: "How Much Does Shopify Take Per Sale?",
+    description:
+      "Basic 2.9% + $0.30 processing rates vs. the 2% third-party gateway surcharge.",
     readTime: "9 min read",
     type: "shopify" as const,
   },
   {
     slug: "tiktok-shop-fees-2026",
     title: "TikTok Shop Fees for Sellers 2026",
+    description:
+      "6% referral fee, 1.8% + $0.30 processing, and creator affiliate margin examples.",
     readTime: "9 min read",
     type: "tiktok" as const,
   },
   {
-    slug: "how-to-calculate-etsy-fees-2026",
-    title: "Etsy Fees Explained (2026 Guide)",
-    readTime: "8 min read",
-    type: "etsy" as const,
+    slug: "etsy-vs-shopify-vs-tiktok-shop-comparison",
+    title: "Etsy vs. Shopify vs. TikTok Shop Margins",
+    description:
+      "Head-to-head net payout comparison weighing per-order fees against ad costs.",
+    readTime: "10 min read",
+    type: "comparison" as const,
   },
 ];
 
 const MORE_GUIDES = [
   {
-    slug: "etsy-vs-shopify-vs-tiktok-shop-comparison",
-    title: "Etsy vs. Shopify vs. TikTok Shop: Which Platform Leaves Higher Margins?",
+    slug: "how-to-calculate-etsy-fees-2026",
+    title: "Etsy Fees Explained (2026 Complete Breakdown)",
+    tag: "Etsy",
+    readTime: "8 min",
   },
   {
     slug: "pod-pricing-strategy-offsite-ads",
     title: "Print-on-Demand Pricing Strategy: Avoiding Offsite Ads Losses",
+    tag: "POD",
+    readTime: "7 min",
   },
   {
     slug: "pass-payment-processing-fees-to-clients",
     title: "Passing Processing Fees to Clients (Gross-Up Guide)",
+    tag: "Payments",
+    readTime: "6 min",
+  },
+  {
+    slug: "etsy-regulatory-operating-fee-by-country-2026",
+    title: "Etsy Regulatory Operating Fee by Country (2026)",
+    tag: "Etsy",
+    readTime: "7 min",
+  },
+  {
+    slug: "etsy-10000-offsite-ads-threshold-guide",
+    title: "Etsy $10,000 Offsite Ads Mandatory Lock-In Math",
+    tag: "Etsy",
+    readTime: "7 min",
+  },
+  {
+    slug: "printify-vs-printful-profit-margin-2026",
+    title: "Printify vs. Printful Profit Margins (2026)",
+    tag: "POD",
+    readTime: "7 min",
+  },
+  {
+    slug: "tiktok-shop-refund-fee-and-return-losses-2026",
+    title: "TikTok Shop Refund Fees & Return Math (2026)",
+    tag: "TikTok",
+    readTime: "6 min",
+  },
+  {
+    slug: "shopify-paypal-2-percent-transaction-fee-trap",
+    title: "Shopify PayPal 2% Fee Trap & Break-Even Math",
+    tag: "Shopify",
+    readTime: "6 min",
   },
 ];
 
@@ -162,10 +214,10 @@ export function ToolsDirectory() {
                   window.dispatchEvent(new CustomEvent("open-command-menu"));
                 }
               }}
-              className="flex items-center w-full rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.18)] border border-white/80 p-1.5 pl-4 gap-2 transition-shadow hover:shadow-[0_16px_36px_rgba(0,0,0,0.22)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#2b5cfd]/30 cursor-pointer text-left group"
+              className="flex items-center w-full rounded-2xl bg-white shadow-[0_12px_32px_rgba(0,0,0,0.18)] border border-white/80 p-2 pl-4 gap-2 transition-shadow hover:shadow-[0_16px_36px_rgba(0,0,0,0.22)] focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-[#2b5cfd]/30 cursor-pointer text-left group"
               aria-label="Open search command palette"
             >
-              <span className="flex-1 min-w-0 py-1.5 text-sm text-zinc-500 font-normal font-sans truncate select-none">
+              <span className="flex-1 min-w-0 py-2 text-sm text-zinc-500 font-normal font-sans truncate select-none">
                 Search seller calculators (Etsy, Shopify, TikTok)...
               </span>
               <div className="hidden sm:inline-flex items-center gap-1 mr-1 px-2 py-1 rounded-lg bg-zinc-100 border border-zinc-200/80 text-xs font-mono font-semibold text-zinc-500">
@@ -203,7 +255,7 @@ export function ToolsDirectory() {
           <Link
             href="/calculators"
             prefetch={false}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-start sm:self-end transition-colors group"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg py-2 px-1 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-start sm:self-end transition-colors group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           >
             <span>View all calculators</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -244,7 +296,7 @@ export function ToolsDirectory() {
           <Link
             href="/guides"
             prefetch={false}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-start sm:self-end transition-colors group"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg py-2 px-1 text-xs font-semibold text-[#2b5cfd] hover:text-[#2554f6] shrink-0 self-start sm:self-end transition-colors group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2b5cfd]/40"
           >
             <span>View all guides</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -257,28 +309,67 @@ export function ToolsDirectory() {
               key={guide.slug}
               slug={guide.slug}
               title={guide.title}
+              description={guide.description}
               readTime={guide.readTime}
               type={guide.type}
             />
           ))}
         </div>
 
-        {/* Additional Pillar Guides Links */}
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mr-1">
-            More Guides:
-          </span>
-          {MORE_GUIDES.map((guide) => (
-            <Link
-              key={guide.slug}
-              href={`/guides/${guide.slug}`}
-              prefetch={false}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:border-[#2b5cfd] hover:text-[#2b5cfd] transition-colors"
-            >
-              <span>{guide.title}</span>
-              <ArrowRight className="size-3 text-zinc-400" />
-            </Link>
-          ))}
+        {/* Structured Playbook Index */}
+        <div className="mt-6 rounded-xl border border-zinc-200/80 bg-white overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="px-4 sm:px-6 py-4 border-b border-zinc-200/80 bg-zinc-50/80 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <BookOpen className="size-4 text-zinc-500" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-zinc-900">
+                More Seller Guides
+              </h3>
+            </div>
+            <span className="text-xs font-mono tabular-nums text-zinc-500">
+              {MORE_GUIDES.length} guides
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {MORE_GUIDES.map((guide, index) => {
+              const isLastMobile = index === MORE_GUIDES.length - 1;
+              const isLastDesktopRow = index >= MORE_GUIDES.length - 2;
+              const isLeftColumn = index % 2 === 0;
+
+              return (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  prefetch={false}
+                  className={cn(
+                    "group flex items-center justify-between gap-4 px-4 sm:px-6 py-4 border-b border-zinc-100 hover:bg-zinc-50/80 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2b5cfd]/40",
+                    isLeftColumn && "md:border-r md:border-zinc-100",
+                    isLastMobile && "border-b-0",
+                    isLastDesktopRow && "md:border-b-0"
+                  )}
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-20 shrink-0 text-center rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-1 text-xs font-medium text-zinc-600 group-hover:border-[#2b5cfd]/30 group-hover:bg-[#2b5cfd]/5 group-hover:text-[#2b5cfd] transition-colors">
+                      {guide.tag}
+                    </span>
+                    <span className="text-sm font-medium text-zinc-800 group-hover:text-[#2b5cfd] transition-colors leading-snug">
+                      {guide.title}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="hidden sm:inline text-xs font-mono tabular-nums text-zinc-500">
+                      {guide.readTime}
+                    </span>
+                    <ArrowRight
+                      className="size-4 text-zinc-400 group-hover:text-[#2b5cfd] transition-transform duration-150 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
