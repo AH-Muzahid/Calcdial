@@ -67,7 +67,7 @@ Modern e-commerce fees are rarely a single flat percentage. A seller pricing a $
   <tr>
     <td width="50%" valign="top">
       <a href="https://calcdial.com/" title="Open CalcDial Seller Calculator Hub">
-        <img src="assets/calcdial-homepage-preview.png" alt="CalcDial Homepage — Instant Seller Fee & Profit Calculator Hub" width="100%" />
+        <img src="assets/calcdial-homepage-showcase.png" alt="CalcDial Homepage — Framed Showcase of Instant Seller Fee & Profit Calculator Hub" width="100%" />
       </a>
       <p align="center">
         <strong><a href="https://calcdial.com/">CalcDial Homepage &amp; Instant Dial</a></strong><br />
@@ -76,18 +76,18 @@ Modern e-commerce fees are rarely a single flat percentage. A seller pricing a $
     </td>
     <td width="50%" valign="top">
       <a href="https://calcdial.com/tools/etsy-fee-calculator/" title="Open 2026 Etsy Fee & Profit Calculator">
-        <img src="assets/etsy-fee-calculator-preview.png" alt="CalcDial 2026 Etsy Fee Calculator with Itemized Breakdown and Worked Examples" width="100%" />
+        <img src="assets/etsy-calculator-showcase.png" alt="CalcDial 2026 Etsy Fee Calculator Desktop & Mobile Framed Showcase" width="100%" />
       </a>
       <p align="center">
-        <strong><a href="https://calcdial.com/tools/etsy-fee-calculator/">Etsy Fee &amp; Offsite Ads Calculator</a></strong><br />
-        <sub>Country-specific processing, regulatory operating fees, Reverse Target Price &amp; itemized margin split.</sub>
+        <strong><a href="https://calcdial.com/tools/etsy-fee-calculator/">Etsy Fee &amp; Offsite Ads Calculator (Desktop + Mobile)</a></strong><br />
+        <sub>Country-specific processing, regulatory operating fees, Reverse Target Price &amp; sticky mobile profit bar.</sub>
       </p>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
       <a href="https://calcdial.com/tools/etsy-vs-shopify-vs-tiktok-shop-calculator/" title="Compare Etsy vs. Shopify vs. TikTok Shop Net Profit">
-        <img src="assets/marketplace-comparison-preview.png" alt="CalcDial Side-by-Side Comparison: Shopify vs. Etsy vs. TikTok Shop Net Profit" width="88%" />
+        <img src="assets/marketplace-comparison-showcase.png" alt="CalcDial Side-by-Side Comparison Showcase: Shopify vs. Etsy vs. TikTok Shop Net Profit" width="88%" />
       </a>
       <p align="center">
         <strong><a href="https://calcdial.com/tools/etsy-vs-shopify-vs-tiktok-shop-calculator/">Etsy vs. Shopify vs. TikTok Shop Side-by-Side Comparison</a></strong><br />
